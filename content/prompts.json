@@ -159,7 +159,7 @@
       "name": "Feelings",
       "place": "Weather Meadow",
       "blurb": "Naming feelings, including the hard ones.",
-      "tip": "Name what you hear and resist solving it.",
+      "tip": "Say back the feeling you hear, and hold off on fixing it.",
       "cards": [
         { "id": "feelings-01", "age": "5-8", "depth": 1, "prompt": "What makes you happy all the way down to your toes?", "followUps": ["When did that last happen?"] },
         { "id": "feelings-02", "age": "5-8", "depth": 1, "prompt": "What does your body feel like when you are mad?", "followUps": ["Where do you feel it first?", "What helps it go away?"] },
@@ -195,7 +195,7 @@
       "name": "Friends and people",
       "place": "Treehouse Village",
       "blurb": "Friendship, kindness, conflict, and who they look up to.",
-      "tip": "Stay curious about their people, even the ones you're not sure about.",
+      "tip": "Stay curious about the people in their life, even ones you're not sure about.",
       "cards": [
         { "id": "friends-01", "age": "5-8", "depth": 1, "prompt": "Who is the funniest kid you know?", "followUps": ["What do they do?", "Can you show me?"] },
         { "id": "friends-02", "age": "5-8", "depth": 1, "prompt": "What makes someone a good friend?", "followUps": ["Who does that for you?", "Do you do it too?"] },
@@ -267,7 +267,7 @@
       "name": "Future you",
       "place": "Seedling Ridge",
       "blurb": "Growing up, goals, and the world ahead.",
-      "tip": "Stay curious about their plans and hold back your opinion of them.",
+      "tip": "Ask about their plans, and keep your opinion of them to yourself.",
       "cards": [
         { "id": "future-01", "age": "5-8", "depth": 1, "prompt": "What do you want to be when you grow up?", "followUps": ["What would you do all day?", "What would you wear?"] },
         { "id": "future-02", "age": "5-8", "depth": 1, "prompt": "What will you be able to do when you are ten?", "followUps": ["What are you most excited to be able to do?"] },
@@ -303,7 +303,7 @@
       "name": "You and me",
       "place": "Hearth Hollow",
       "blurb": "The relationship itself, and the deepest place in the woods.",
-      "tip": "When they tell you something hard to hear, the only reply is \"thank you.\"",
+      "tip": "When they tell you something hard to hear, say \"thank you for telling me\" before anything else.",
       "cards": [
         { "id": "you-and-me-01", "age": "5-8", "depth": 1, "prompt": "What is your favorite thing we do together?", "followUps": ["Can we do it this week?"] },
         { "id": "you-and-me-02", "age": "5-8", "depth": 1, "prompt": "What is the funniest thing I ever did?", "followUps": ["Should I do it again?"] },
