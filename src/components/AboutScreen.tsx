@@ -85,11 +85,7 @@ export function AboutScreen({ onBack, onPlay }: { onBack: () => void; onPlay: ()
           to ask you, and small tips to help grown-ups keep the conversation going. Talking like this is how we got
           closer.
         </p>
-        <p className="note-sig">
-          <span className="misreg" data-text="— Jason">
-            — Jason
-          </span>
-        </p>
+        <p className="note-sig">— Jason</p>
       </article>
 
       <section className="about-section" aria-labelledby="how">

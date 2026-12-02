@@ -811,15 +811,7 @@ button {
 }
 .note-sig {
   text-align: right;
-  font-family: var(--display);
-  font-style: italic;
-  font-size: 1.7rem;
-  line-height: 1;
-  margin: 0.4em 0 0 !important;
-}
-.note-sig .misreg {
-  color: var(--ink);
-  --accent: var(--rust);
+  margin: 0 !important;
 }
 
 .about-section {
