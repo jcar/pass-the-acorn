@@ -10,9 +10,10 @@ type Props = {
   update: (fn: (s: Saved) => Saved) => void;
   forgetEverything: () => void;
   onClose: () => void;
+  onAbout: () => void;
 };
 
-export function WhoSheet({ saved, update, forgetEverything, onClose }: Props) {
+export function WhoSheet({ saved, update, forgetEverything, onClose, onAbout }: Props) {
   const [adding, setAdding] = useState(false);
   const [confirmForget, setConfirmForget] = useState(false);
   const band = bandOf(saved);
@@ -43,6 +44,14 @@ export function WhoSheet({ saved, update, forgetEverything, onClose }: Props) {
         <h2 id="who-title" className="sheet-title">
           Who's at the table?
         </h2>
+        {saved.kids.length === 0 && !band && (
+          <p className="sheet-intro">
+            Conversation cards for a kid and a grown-up.{" "}
+            <button className="link-btn" onClick={onAbout}>
+              New here? See how it works.
+            </button>
+          </p>
+        )}
 
         {saved.kids.length > 0 && (
           <div className="kid-list" role="radiogroup" aria-label="Who's picking">

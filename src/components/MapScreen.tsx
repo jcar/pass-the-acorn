@@ -1,8 +1,13 @@
 import { motion } from "motion/react";
+import { useEffect } from "react";
 import { MAP_SPOTS, PLACES, type Place } from "../data";
 import { Art } from "./Art";
 
-export function MapScreen({ onOpen, who }: { onOpen: (p: Place) => void; who: React.ReactNode }) {
+export function MapScreen({ onOpen, onAbout, who }: { onOpen: (p: Place) => void; onAbout: () => void; who: React.ReactNode }) {
+  // Coming back from a long page shouldn't land halfway down the map.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
   const surprise = () => onOpen(PLACES[Math.floor(Math.random() * PLACES.length)]);
   return (
     <div className="map-screen">
@@ -11,6 +16,9 @@ export function MapScreen({ onOpen, who }: { onOpen: (p: Place) => void; who: Re
           <span className="misreg" data-text="Pass the Acorn">Pass the Acorn</span>
         </h1>
         <p className="map-sub">Pick a place in the wood.</p>
+        <button className="about-link" onClick={onAbout}>
+          How it works, and why
+        </button>
       </header>
 
       <div className="map">

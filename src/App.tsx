@@ -2,6 +2,7 @@ import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { BANDS, PLACES, type Card, type Place } from "./data";
 import { activeKidOf, bandOf, useSaved } from "./store";
+import { AboutScreen } from "./components/AboutScreen";
 import { Art } from "./components/Art";
 import { MapScreen } from "./components/MapScreen";
 import { PlaceScreen } from "./components/PlaceScreen";
@@ -23,7 +24,15 @@ export function App() {
   const [place, setPlace] = useState<Place | null>(linked?.place ?? null);
   const band = bandOf(saved) ?? linked?.card.age ?? null;
   const kid = activeKidOf(saved);
-  const [whoOpen, setWhoOpen] = useState(!band && !linked);
+  const [about, setAbout] = useState(() => location.hash === "#about");
+  const [whoOpen, setWhoOpen] = useState(!band && !linked && !about);
+
+  // #about is linkable, so the page can be shared on its own.
+  const showAbout = (on: boolean) => {
+    history.replaceState(null, "", on ? "#about" : location.pathname);
+    setAbout(on);
+    if (on) setWhoOpen(false);
+  };
 
   // Without a profile, "seen" lasts for this sitting only. With one, it's kept per kid.
   const sessionSeen = useRef(new Set<string>());
@@ -54,7 +63,17 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait">
-        {place && band ? (
+        {about ? (
+          <motion.main key="about" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <AboutScreen
+              onBack={() => showAbout(false)}
+              onPlay={() => {
+                showAbout(false);
+                if (!band) setWhoOpen(true);
+              }}
+            />
+          </motion.main>
+        ) : place && band ? (
           <motion.main key={place.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <PlaceScreen
               key={`${place.id}-${band}-${kid?.id ?? ""}`}
@@ -76,12 +95,12 @@ export function App() {
           </motion.main>
         ) : (
           <motion.main key="map" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <MapScreen onOpen={(p) => (band ? setPlace(p) : setWhoOpen(true))} who={who} />
+            <MapScreen onOpen={(p) => (band ? setPlace(p) : setWhoOpen(true))} onAbout={() => showAbout(true)} who={who} />
           </motion.main>
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {whoOpen && <WhoSheet saved={saved} update={update} forgetEverything={forgetEverything} onClose={() => setWhoOpen(false)} />}
+        {whoOpen && <WhoSheet saved={saved} update={update} forgetEverything={forgetEverything} onClose={() => setWhoOpen(false)} onAbout={() => showAbout(true)} />}
       </AnimatePresence>
     </MotionConfig>
   );
