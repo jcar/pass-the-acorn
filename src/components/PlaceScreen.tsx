@@ -62,6 +62,7 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
   };
 
   const answering = turn === 0 ? first : other(first);
+  const asker = answering === "kid" ? "the grown-up" : (kid?.name ?? "the kid");
   const kidName = kid?.name ?? "the kid";
   const caption =
     place.asker === "kid" && turn === 0
@@ -149,6 +150,7 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
               )}
 
               <div className="followups">
+                {shown > 0 && <p className="followups-label">Follow-up for {asker} to ask</p>}
                 <AnimatePresence initial={false}>
                   {chosen.followUps.slice(0, shown).map((f) => (
                     <motion.p key={f} className="followup" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
@@ -157,13 +159,13 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
                   ))}
                   {shown >= chosen.followUps.length && shown > 0 && (
                     <motion.p key="own" className="followup followup-own" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      Now make up your own.
+                      Now ask your own follow-up about what they said.
                     </motion.p>
                   )}
                 </AnimatePresence>
                 {shown < chosen.followUps.length && (
                   <button className="btn btn-quiet" onClick={() => setShown((n) => n + 1)}>
-                    Dig a little deeper
+                    {shown === 0 ? "Show a follow-up question" : "Show another follow-up"}
                   </button>
                 )}
               </div>
