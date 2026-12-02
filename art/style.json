@@ -1,0 +1,64 @@
+{
+  "note": "The style guide. Every render gets `base` + the place's `inks` + `rules`, plus the style reference images.",
+  "base": "Hand-pulled linocut and woodblock relief-print illustration for a folk-tale picture book. Bold simplified shapes, visible carving marks and gouge lines, fine parallel hatching for texture and fur, slight ink misregistration between color layers, printed on warm cream paper with visible grain. Decorative patterning in leaves, grass and bark. Charming, warm, hand-made.",
+  "rules": "Use only the listed inks plus the cream paper. Absolutely no text, letters, words, numbers, signs, or labels anywhere in the image. No 3D rendering, no gradients, no glossy digital effects, no photorealism. Animals are anthropomorphic woodland characters with friendly, expressive faces. Characters always keep their true colors from the character sheets (russet-red squirrel and fox fur, black-and-white badger, grey-brown mouse, brown owl, and their clothing colors) even when that means using rust red ink in a place whose palette lacks it.",
+  "refs": [
+    "art/refs/style/folk-hero.jpg",
+    "art/refs/style/folk-vignette.jpg"
+  ],
+  "defaultInks": "deep forest green, rust red, mustard yellow, ink blue",
+  "places": {
+    "warmups": {
+      "place": "Mushroom Fair",
+      "inks": "tomato red, mustard yellow, forest green, ink blue",
+      "setting": "a woodland carnival built among giant spotted toadstools, strings of little lanterns, leaf bunting, a Ferris wheel made of twigs, striped stalls"
+    },
+    "day": {
+      "place": "Stepping-Stone Brook",
+      "inks": "teal, sky blue, moss green, sunflower yellow",
+      "setting": "a bright, babbling forest brook crossed by round stepping stones, reeds, dragonflies, morning sunlight"
+    },
+    "remember": {
+      "place": "Lantern Oak",
+      "inks": "amber, honey gold, umber brown, deep green",
+      "setting": "an ancient hollow oak whose branches hold dozens of glowing glass jars, each holding a tiny memory scene"
+    },
+    "lore": {
+      "place": "Badger's Burrow",
+      "inks": "rust red, ochre, earth brown, ember orange",
+      "setting": "a cozy underground burrow with root-beamed ceilings, a big story armchair, shelves of old books, framed pictures, a crackling hearth"
+    },
+    "feelings": {
+      "place": "Weather Meadow",
+      "inks": "violet, rain blue, sunflower yellow, rose pink",
+      "setting": "an open wildflower meadow under a dramatic sky that holds sun, rain clouds, a rainbow and a little storm all at once"
+    },
+    "friends": {
+      "place": "Treehouse Village",
+      "inks": "leaf green, cherry red, sky blue, mustard yellow",
+      "setting": "a cluster of treehouses in great trees joined by rope bridges, ladders and pulleys, little round windows"
+    },
+    "big": {
+      "place": "Owl's Observatory",
+      "inks": "midnight blue, indigo, pale silver grey, star gold",
+      "setting": "a domed wooden observatory on a hilltop with a brass telescope, under a sky thick with stars and constellations"
+    },
+    "future": {
+      "place": "Seedling Ridge",
+      "inks": "dawn pink, peach, sage green, pale blue",
+      "setting": "a ridge of young saplings at sunrise, winding paths leading toward distant hills and a far horizon"
+    },
+    "you-and-me": {
+      "place": "Hearth Hollow",
+      "inks": "amber, ember red, plum, warm brown",
+      "setting": "a snug fireside nook inside a hollow tree, two worn armchairs, a knitted blanket, a kettle, firelight"
+    }
+  },
+  "cast": {
+    "hazel": "Hazel is a young red SQUIRREL: short rounded face, tufted ears, exactly one big curled bushy squirrel tail, mustard neckerchief, no hat.",
+    "bramble": "Bramble is a BADGER: black-and-white striped face, stocky grey-and-black body (never purple or blue, whatever the place's inks), green waistcoat over a white shirt.",
+    "fern": "Fern is a red FOX, not a squirrel: long pointed muzzle, tall pointed ears without tufts, slim legs, exactly one straight bushy fox tail with a white tip, blue-and-mustard striped sweater.",
+    "pip": "Pip is a tiny grey-brown MOUSE: round ears, long thin tail, rust-red pompom cap. Only Pip wears the red cap.",
+    "olwen": "Olwen is an elderly brown OWL: round face, round spectacles, mustard shawl."
+  }
+}

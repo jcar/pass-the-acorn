@@ -1,0 +1,2 @@
+# Cards that look off-model by eye but the automatic check may miss. Re-rendered along with
+# anything art:qa flags (see scripts/art/redo-list.mjs). One id per line.

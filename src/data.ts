@@ -1,0 +1,80 @@
+import library from "../content/prompts.json";
+
+export type Band = "5-8" | "9-12" | "13+";
+export type Card = { id: string; age: Band; depth: number; prompt: string; followUps: string[] };
+export type Place = {
+  id: string;
+  name: string;
+  place: string;
+  blurb: string;
+  tip: string;
+  asker?: "kid";
+  cards: Card[];
+};
+
+export const PLACES = library.categories as Place[];
+export const HOUSE_RULES = library.houseRules as { title: string; body: string }[];
+export const BANDS: { id: Band; label: string }[] = [
+  { id: "5-8", label: "5–8" },
+  { id: "9-12", label: "9–12" },
+  { id: "13+", label: "13+" },
+];
+
+/** Each place's signature ink, pulled from its palette in art/style.json. */
+export const ACCENT: Record<string, string> = {
+  warmups: "#c4442c",
+  day: "#23807f",
+  remember: "#b97a1f",
+  lore: "#9b4426",
+  feelings: "#6d559c",
+  friends: "#3b7d3a",
+  big: "#2c3a76",
+  future: "#c46f6a",
+  "you-and-me": "#a5462b",
+};
+
+/** Where each place's badge sits on the map backdrop, as % of its width and height. */
+export const MAP_SPOTS: Record<string, { x: number; y: number }> = {
+  warmups: { x: 31, y: 84 },
+  friends: { x: 68, y: 67.5 },
+  remember: { x: 29, y: 58 },
+  day: { x: 74, y: 46 },
+  feelings: { x: 44, y: 40 },
+  lore: { x: 22, y: 31.5 },
+  "you-and-me": { x: 74, y: 29 },
+  future: { x: 32, y: 18.5 },
+  big: { x: 64, y: 11 },
+};
+
+const YOUNGER: Record<Band, Band | null> = { "5-8": null, "9-12": "5-8", "13+": "9-12" };
+
+/**
+ * Deals three cards for a place. The age band filters the deck, with cards from one band
+ * younger mixed in less often. Early in a sitting it leans toward light cards, later toward
+ * deeper ones, but any depth can turn up. Cards already seen are rare until the deck runs dry.
+ */
+export function deal(place: Place, band: Band, seen: Set<string>, dealsSoFar: number, avoid: string[] = []): Card[] {
+  const depthWeight = (d: number) =>
+    dealsSoFar < 2 ? [1, 0.55, 0.25][d - 1] : dealsSoFar < 5 ? [1, 1, 0.6][d - 1] : [0.8, 1, 1][d - 1];
+  const pool = place.cards
+    .filter((c) => c.age === band || c.age === YOUNGER[band])
+    .filter((c) => !avoid.includes(c.id))
+    .map((c) => ({
+      c,
+      w: (c.age === band ? 1 : 0.35) * depthWeight(c.depth) * (seen.has(c.id) ? 0.04 : 1),
+    }));
+  const hand: Card[] = [];
+  while (hand.length < 3 && pool.length) {
+    const total = pool.reduce((n, p) => n + p.w, 0);
+    let r = Math.random() * total;
+    const i = pool.findIndex((p) => (r -= p.w) <= 0);
+    hand.push(pool.splice(i < 0 ? pool.length - 1 : i, 1)[0].c);
+  }
+  return hand;
+}
+
+/** Who holds the acorn first: usually the kid, about one card in four the grown-up. */
+export function firstAnswerer(place: Place): "kid" | "grownup" {
+  if (place.asker === "kid") return "grownup";
+  return Math.random() < 0.25 ? "grownup" : "kid";
+}

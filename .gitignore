@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+art/_raw/
+art/_cache/
+*.log
+*.tsbuildinfo
+
+# Review contact sheets are regenerated on demand
+art/review/*
+!art/review/suspects.txt

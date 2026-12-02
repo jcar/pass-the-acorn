@@ -1,0 +1,47 @@
+{
+  "note": "Same two subjects rendered in each candidate style so they compare side by side. Styles are described by medium and technique, never by naming a living artist.",
+  "subjects": [
+    {
+      "id": "hero",
+      "aspectRatio": "3:4",
+      "prompt": "A young red squirrel with a bushy tail proudly holds up a large glossy acorn with both paws, standing at the entrance of a woodland 'Mushroom Fair': a carnival built from giant toadstools, strings of tiny lanterns, bunting made of leaves, and a little Ferris wheel made of twigs. Dusk, warm lantern glow. In the background a friendly badger and a tiny field mouse wave. Full scene, storybook frontispiece composition, no text or lettering anywhere."
+    },
+    {
+      "id": "vignette",
+      "aspectRatio": "1:1",
+      "prompt": "Small spot illustration for a picture-book page: a tiny, sleepy, round baby dragon curled up in a teacup-sized nest of moss and acorn caps, a young red squirrel kneeling beside it, offering it a blueberry. Isolated vignette on a plain warm paper background with soft fading edges, lots of breathing room, no text or lettering anywhere."
+    }
+  ],
+  "styles": [
+    {
+      "id": "gouache",
+      "label": "Gouache picture book",
+      "prompt": "Traditional gouache and watercolor picture-book illustration. Opaque matte gouache over soft watercolor washes, visible cold-press paper grain, dry-brush edges, gentle hand-painted texture. Warm natural palette of moss green, russet, honey, cream and dusky blue. Cozy, timeless, hand-made; not glossy, not 3D, not digital-looking."
+    },
+    {
+      "id": "pencil-wash",
+      "label": "Colored pencil and wash",
+      "prompt": "Delicate colored-pencil drawing over light transparent watercolor washes, like a classic nature-journal picture book. Fine pencil hatching, soft pastel palette, lots of white paper showing through, gentle and airy. Hand-made and intimate; not glossy, not 3D."
+    },
+    {
+      "id": "lush-painterly",
+      "label": "Lush painterly",
+      "prompt": "Rich painterly storybook illustration in thick gouache and oil-like brushwork, dramatic golden-hour light with glowing highlights and deep warm shadows, saturated autumn palette, cinematic depth and atmosphere, visible brushstrokes and canvas texture. Enchanting and immersive; not 3D, not plastic."
+    },
+    {
+      "id": "folk-print",
+      "label": "Folk relief print",
+      "prompt": "Hand-pulled linocut and woodblock relief-print illustration with a limited palette of five inks (deep forest green, rust red, mustard, ink blue, cream paper), visible carving marks, slight ink misregistration and paper texture. Folk-tale storybook charm, bold shapes, decorative patterns in leaves and grass."
+    },
+    {
+      "id": "ink-wash",
+      "label": "Ink line and watercolor",
+      "prompt": "Loose, lively ink line drawing with flat transparent watercolor washes, mid-century picture-book feel. Expressive wobbly linework, playful proportions, limited warm palette with pops of tomato red and teal, generous paper white. Witty and charming; not 3D."
+    },
+    {
+      "id": "pastel-dream",
+      "label": "Chalk pastel dream",
+      "prompt": "Soft chalk-pastel and colored-pencil illustration on toned paper, dreamy diffused light, velvety textures, glowing warm highlights against cool twilight shadows, gently rounded shapes. Calm, magical, bedtime-story mood; hand-made, not glossy, not 3D."
+    }
+  ]
+}

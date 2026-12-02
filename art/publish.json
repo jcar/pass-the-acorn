@@ -1,0 +1,5 @@
+{
+  "note": "Which rendered art ships. Each id ships v1 unless picks names another variant. Run npm run art:publish after changing this.",
+  "sources": [{ "dir": "world" }, { "dir": "cards" }],
+  "picks": {}
+}

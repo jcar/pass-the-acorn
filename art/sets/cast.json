@@ -1,0 +1,13 @@
+{
+  "note": "Character reference sheets. Once approved, each sheet is copied to art/refs/cast/<id>.jpg and passed as a reference whenever that character appears.",
+  "aspectRatio": "3:2",
+  "inks": "deep forest green, rust red, mustard yellow, ink blue",
+  "template": "Character reference sheet for a picture book, on plain cream paper, with no background scenery. The same character drawn four times, evenly spaced: full body front view standing, full body three-quarter view, full body side view, and a row of four small head studies showing happy, curious, sad, and laughing. Keep proportions, markings and clothing identical in every drawing. The character: {character}",
+  "jobs": [
+    { "id": "hazel", "character": "Hazel, a young red squirrel, about the size and energy of a 7-year-old: big bright eyes, tufted ears, an enormous fluffy curled tail, cream belly, wearing a mustard-yellow neckerchief. Holds a large acorn in some poses. Curious, brave, a little mischievous." },
+    { "id": "bramble", "character": "Bramble, a grown-up badger: sturdy and round, classic black-and-white striped face, kind crinkly eyes, wearing a forest-green waistcoat with brass buttons and rolled-up shirt sleeves. Warm, steady, a natural storyteller." },
+    { "id": "fern", "character": "Fern, a teenage fox: lanky and long-legged, russet fur with white chest and dark socks, a long brush tail, wearing an ink-blue striped knit sweater with sleeves pulled over the paws. Cool, a bit wry, secretly very kind." },
+    { "id": "pip", "character": "Pip, a tiny field mouse, the littlest of the family: round ears, long thin tail, soft brown fur, wearing a little rust-red knitted cap with a pompom. Small, wide-eyed, enthusiastic, always carrying something." },
+    { "id": "olwen", "character": "Olwen, an elderly tawny owl, the grandparent figure: round and fluffy, big wise eyes behind small round spectacles, wearing a soft knitted mustard shawl. Gentle, thoughtful, amused." }
+  ]
+}

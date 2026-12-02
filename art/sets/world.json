@@ -1,0 +1,213 @@
+{
+  "note": "The world: one map backdrop, nine place scenes (shown when you enter a place), nine place badges (tappable spots on the map). Badges and the backdrop are composed in code so hit areas are exact.",
+  "template": "{scene}",
+  "jobs": [
+    {
+      "id": "map",
+      "aspectRatio": "9:16",
+      "inks": "deep forest green, moss green, rust red, mustard yellow, ink blue",
+      "scene": "A tall storybook map of an enchanted woodland seen from a high, gentle three-quarter angle. A single winding dirt footpath snakes in wide S-curves from the bottom edge to the top edge through the forest, passing nine small empty grassy clearings spaced evenly along it. A little brook crosses the path near the middle, rolling hills and a starry hilltop near the top, dense decorative trees, ferns and mushrooms filling the spaces between. The clearings are empty: no buildings, no characters, no landmarks in them. Decorative folk-print border of leaves and acorns. No text, no compass labels, no legend."
+    },
+    {
+      "id": "hero-warmups",
+      "place": "warmups",
+      "aspectRatio": "3:4",
+      "cast": [
+        "hazel",
+        "pip",
+        "fern"
+      ],
+      "scene": "Full-page picture-book scene at dusk. Hazel the young red squirrel (mustard neckerchief) whoops with joy in a swinging basket on the twig Ferris wheel, Pip the tiny mouse in a red pompom cap waves from the next basket, and Fern the teen fox in a blue-and-mustard striped sweater laughs below holding a paper cone of roasted nuts. Joyful, silly, full of movement. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-day",
+      "place": "day",
+      "aspectRatio": "3:4",
+      "cast": [
+        "hazel",
+        "pip"
+      ],
+      "scene": "Full-page picture-book scene on a bright morning. Hazel the young red squirrel (mustard neckerchief) leaps mid-air from one round stepping stone to the next across a sparkling brook, arms out for balance, while Pip the tiny mouse in a red pompom cap floats alongside on a leaf boat, steering with a twig. Breezy and cheerful. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-remember",
+      "place": "remember",
+      "aspectRatio": "3:4",
+      "cast": [
+        "hazel",
+        "bramble"
+      ],
+      "scene": "Full-page picture-book scene at golden evening. Hazel the young red squirrel (mustard neckerchief) sits on Bramble the badger's shoulders (green waistcoat, rolled sleeves), reaching up toward one of dozens of glowing glass jars hanging from the branches of a huge ancient oak; inside each jar a tiny glowing scene of a remembered day (a birthday cake, a seaside, a snowman). Nostalgic, warm, tender. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-lore",
+      "place": "lore",
+      "aspectRatio": "3:4",
+      "cast": [
+        "bramble",
+        "hazel",
+        "pip"
+      ],
+      "scene": "Full-page picture-book scene inside a cozy underground burrow. Bramble the badger (green waistcoat) sits in a big patched story armchair by a crackling hearth, holding an old photo album open and gesturing as a story is told, while Hazel the young red squirrel and Pip the tiny mouse in a red cap sit on a rug at Bramble's feet, utterly captivated. Root beams, shelves of books, framed pictures (no faces or writing in them). Warm firelight. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-feelings",
+      "place": "feelings",
+      "aspectRatio": "3:4",
+      "cast": [
+        "hazel",
+        "fern"
+      ],
+      "scene": "Full-page picture-book scene in a wildflower meadow. Hazel the young red squirrel (mustard neckerchief) and Fern the teen fox (blue-and-mustard striped sweater) lie side by side in the tall grass gazing up at an extraordinary sky that holds every weather at once: a warm sun, a small rain cloud dripping on one side, a rainbow arching across, and a tiny rumbling storm cloud in the corner. Thoughtful and calm. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-friends",
+      "place": "friends",
+      "aspectRatio": "3:4",
+      "cast": [
+        "hazel",
+        "fern",
+        "pip"
+      ],
+      "scene": "Full-page picture-book scene in a treehouse village high in great trees. Hazel the young red squirrel, Fern the teen fox and Pip the tiny mouse cross a swaying rope bridge between two round-windowed treehouses, while woodland neighbours (a hedgehog, a rabbit, a pair of sparrows) wave from balconies, ladders and a pulley basket. Lively, friendly, bustling. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-big",
+      "place": "big",
+      "aspectRatio": "3:4",
+      "cast": [
+        "olwen",
+        "hazel"
+      ],
+      "scene": "Full-page picture-book scene on a hilltop at night. Olwen the elderly owl (round spectacles, mustard shawl) stands beside a big brass telescope poking out of a small domed wooden observatory, one wing pointing up, as Hazel the young red squirrel peers through the eyepiece. Above them a vast sky thick with stars and swirling constellations shaped like animals. Wonder and quiet awe. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-future",
+      "place": "future",
+      "aspectRatio": "3:4",
+      "cast": [
+        "hazel",
+        "fern"
+      ],
+      "scene": "Full-page picture-book scene at sunrise on a ridge of young saplings. Hazel the young red squirrel (mustard neckerchief) pats the soil around a freshly planted seedling while Fern the teen fox (blue-and-mustard striped sweater) stands beside, shading eyes with a paw and looking out where many winding paths lead away toward distant hills and a glowing horizon. Hopeful and open. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-you-and-me",
+      "place": "you-and-me",
+      "aspectRatio": "3:4",
+      "cast": [
+        "bramble",
+        "hazel"
+      ],
+      "scene": "Full-page picture-book scene in a snug fireside nook inside a hollow tree. Bramble the badger (green waistcoat) and Hazel the young red squirrel (mustard neckerchief) share one big knitted blanket in two worn armchairs pulled close together, each holding a steaming mug, turned toward each other mid-conversation and smiling. A kettle on the hearth, firelight glowing. Intimate, safe, loving. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "badge-warmups",
+      "place": "warmups",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a tiny toadstool carnival with a twig Ferris wheel, striped tent and lantern string"
+    },
+    {
+      "id": "badge-day",
+      "place": "day",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a little brook with a line of round stepping stones, reeds and a dragonfly, morning sun"
+    },
+    {
+      "id": "badge-remember",
+      "place": "remember",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "an ancient oak tree hung with small glowing glass jars"
+    },
+    {
+      "id": "badge-lore",
+      "place": "lore",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a round wooden burrow door set into a grassy bank under tree roots, warm light glowing from a little window, a curl of chimney smoke"
+    },
+    {
+      "id": "badge-feelings",
+      "place": "feelings",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a wildflower meadow under a sky with a sun, a small rain cloud and a rainbow together"
+    },
+    {
+      "id": "badge-friends",
+      "place": "friends",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "two little treehouses joined by a rope bridge in a big leafy tree"
+    },
+    {
+      "id": "badge-big",
+      "place": "big",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a small domed observatory with a brass telescope on a hilltop under a starry night sky and crescent moon"
+    },
+    {
+      "id": "badge-future",
+      "place": "future",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a single young sapling on a ridge with a winding path leading to a rising sun over far hills"
+    },
+    {
+      "id": "badge-you-and-me",
+      "place": "you-and-me",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "two cozy armchairs facing each other beside a small glowing hearth with a kettle"
+    },
+    {
+      "id": "avatar-hazel",
+      "aspectRatio": "1:1",
+      "cast": [
+        "hazel"
+      ],
+      "template": "Round portrait medallion for a player avatar: {scene}, head and shoulders, facing the viewer. Circular composition with a simple printed ring border, isolated on plain cream paper. Only this one character, no text.",
+      "scene": "Hazel the young red squirrel in a mustard neckerchief, bright-eyed and grinning"
+    },
+    {
+      "id": "avatar-bramble",
+      "aspectRatio": "1:1",
+      "cast": [
+        "bramble"
+      ],
+      "template": "Round portrait medallion for a player avatar: {scene}, head and shoulders, facing the viewer. Circular composition with a simple printed ring border, isolated on plain cream paper. Only this one character, no text.",
+      "scene": "Bramble the badger in a green waistcoat, warm gentle smile"
+    },
+    {
+      "id": "avatar-fern",
+      "aspectRatio": "1:1",
+      "cast": [
+        "fern"
+      ],
+      "template": "Round portrait medallion for a player avatar: {scene}, head and shoulders, facing the viewer. Circular composition with a simple printed ring border, isolated on plain cream paper. Only this one character, no text.",
+      "scene": "Fern the teen fox in a blue-and-mustard striped sweater, a wry friendly half-smile"
+    },
+    {
+      "id": "avatar-pip",
+      "aspectRatio": "1:1",
+      "cast": [
+        "pip"
+      ],
+      "template": "Round portrait medallion for a player avatar: {scene}, head and shoulders, facing the viewer. Circular composition with a simple printed ring border, isolated on plain cream paper. Only this one character, no text.",
+      "scene": "Pip the tiny grey-brown mouse in a rust-red pompom cap, delighted"
+    },
+    {
+      "id": "avatar-olwen",
+      "aspectRatio": "1:1",
+      "cast": [
+        "olwen"
+      ],
+      "template": "Round portrait medallion for a player avatar: {scene}, head and shoulders, facing the viewer. Circular composition with a simple printed ring border, isolated on plain cream paper. Only this one character, no text.",
+      "scene": "Olwen the elderly brown owl with round spectacles and a mustard shawl, kindly amused"
+    }
+  ]
+}

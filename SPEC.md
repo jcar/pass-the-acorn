@@ -1,0 +1,127 @@
+# Pass the Acorn — v1 spec
+
+A free conversation-prompt app for families. It takes a 243-card library and puts it in an illustrated woodland world. Static site on GitHub Pages at `jcar.github.io/pass-the-acorn`. No accounts, no tracking, no ads.
+
+## What makes it better than a paper deck
+
+- Every card has its own illustration, so it feels like a collectible storybook, not a stack of text.
+- Cards know their age band and depth, so a 6-year-old never draws a card written for a teenager.
+- Follow-ups open one at a time, the way the research says conversation works: back and forth, not a quiz.
+- Turn-taking is a game mechanic (the acorn), not a rule someone has to remember.
+- Optional local profiles avoid repeats and remember who's at the table.
+
+## Product rules (from the library's house rules)
+
+| House rule | What the app does |
+|---|---|
+| Use the follow-ups | Follow-ups open one at a time after the first answer, with a nudge to make up your own |
+| Take turns | The acorn passes after every card; sometimes the grown-up goes first |
+| The kid picks and can pass | The kid picks the place and the card. **Pass** is always visible and guilt-free (the acorn just rolls on), with no count shown |
+| Listen, don't fix | The first time each place opens, a short note shows that place's tip ("Name what you hear and resist solving it") |
+| Tell your own stories | Family lore cards flip the roles: the kid asks and the grown-up answers |
+| Stay calm if something heavy comes up | Depth-3 cards carry a gentle reminder for the grown-up |
+
+Left out on purpose, as in the library: grades, chores, behavior. No streaks, scores, or "you've answered 40 cards!" pressure.
+
+## The world
+
+The home screen is an illustrated map of the woodland. Each of the nine categories is a place on it.
+
+| Category | Place | Mood |
+|---|---|---|
+| Warm-ups | **Mushroom Fair**: a toadstool carnival with lantern strings and a tiny Ferris wheel | silly, bright |
+| Your day, sideways | **Stepping-Stone Brook**: each stone is a moment from today | breezy, morning light |
+| Remember when | **Lantern Oak**: an ancient oak hung with glowing memory jars | golden, nostalgic |
+| Family lore | **Badger's Burrow**: a cozy den with a story chair, old photos, and maps | warm firelight, earthy |
+| Feelings | **Weather Meadow**: a meadow whose sky changes with feelings (sun, rain, rainbow, storm) | shifting skies |
+| Friends and people | **Treehouse Village**: homes joined by rope bridges | lively, dappled green |
+| Big questions | **Owl's Observatory**: a hilltop telescope under the stars | deep blue, starry |
+| Future you | **Seedling Ridge**: saplings and winding paths toward a far horizon | dawn, hopeful |
+| You and me | **Hearth Hollow**: a fireside nook with two chairs | intimate, amber |
+
+### The cast
+
+A mixed-species found family, so any family shape can see itself in them without the art picking a skin tone, culture, or household structure.
+
+- **Hazel**: a young red squirrel, the acorn-holder and the app's face
+- **Bramble**: a badger, steady grown-up and storyteller (Badger's Burrow)
+- **Fern**: a fox, the older sibling with teen energy
+- **Pip**: a tiny field mouse, the littlest
+- **Olwen**: an owl, the grandparent figure who keeps the observatory
+
+Cast sheets are approved and live in `art/refs/cast/`. Every render that shows a character attaches its sheet.
+
+## Core loop: the acorn ritual
+
+1. **Map.** The kid taps a place, or "Surprise me" picks one.
+2. **Pick.** Three face-down cards fan out (illustrated backs in that place's style). The kid taps one.
+3. **Flip.** The card flips to show its vignette, the prompt, and its depth (one to three acorns).
+4. **Acorn.** The acorn shows who answers first. It's usually the kid; about one card in four, the grown-up goes first. Family lore cards flip this: the kid reads the question to the grown-up.
+5. **Follow-ups.** "Dig a little deeper" opens follow-ups one at a time. After the last one: "Now make up your own."
+6. **Pass the acorn.** One tap hands the turn over and the other person answers the same card.
+7. **Next.** Back to three new cards in the same place, or back to the map. **Pass** is available at every step and just deals a new card.
+
+### Age and depth
+
+- **Age band** (5–8, 9–12, 13+) filters the deck. Without profiles, a one-tap picker sits on the map ("Who's here?"). Cards from one band younger are mixed in at a lower rate, since most prompts also work one band up.
+- **Depth** is always shown on the card as one to three acorns. All depths are available and the kid chooses. Each set of three face-down cards leans toward depth 1 early in a sitting and toward deeper cards as it goes on, but never hides any.
+
+### Profiles (optional, on-device only)
+
+- Add a kid with a nickname, age band, and the animal they pick as their avatar. No birthdays, no last names, no photos.
+- Remembers which cards each kid has seen or passed and avoids repeats until the deck runs out.
+- Stored in `localStorage` on the device only. "Forget everything" is one tap in settings.
+- With no profiles, nothing is stored except the last age band picked.
+
+## Data
+
+`content/prompts.json` is the source of truth. Each card:
+
+```json
+{ "id": "warmups-05", "age": "5-8", "depth": 1, "asker": "grownup",
+  "prompt": "What would you name a pet dragon?",
+  "followUps": ["Where would it sleep?", "What would it eat?"] }
+```
+
+IDs are permanent: art files and saved history key off them. New cards get new IDs and are never renumbered. `asker` is `kid` for Family lore and `grownup` for everything else.
+
+## Art direction
+
+**Style:** folk relief print (linocut and woodblock): bold carved shapes, gouge marks and hatching, slight ink misregistration, a few inks per place on cream paper. Chosen from six Gemini explorations; the style bible is `art/style.json` plus the reference images in `art/refs/`.
+
+**Assets for v1:**
+
+| Asset | Count | Notes |
+|---|---|---|
+| Style explorations | 4 to 6 | Pick one, which becomes the style bible |
+| Cast sheet | 5 characters | Turnaround and expression references used for consistency in all later art |
+| Woodland map | 1 | Home screen, with nine places laid out |
+| Place scenes | 9 | Hero art for each place, plus a card-back pattern per place |
+| Card vignettes | 243 | One per prompt, showing what it asks about |
+| Title lockup and app icon | 2 to 3 | |
+
+**Pipeline** (`art/` and `scripts/art/`, run locally, never in CI):
+
+1. **Briefs.** A Gemini text model drafts a one-line vignette brief for each card (subject, which cast member, place), saved to `art/briefs.json` for review and hand edits.
+2. **Generate.** A Gemini image model renders each brief using the style bible prompt plus approved cast and style reference images, so 243 images look like one artist made them. Raw output goes to git-ignored `art/_raw/`.
+3. **Review.** A local contact-sheet page shows every image to approve or send back with a note, and re-runs only what was sent back.
+4. **Publish.** Approved images are cropped and compressed to WebP/AVIF at two sizes into `public/art/`, which is what ships.
+
+The only thing sent to Gemini is prompt text, briefs, and reference images. The API key is read from `GEMINI_API_KEY` (shell env or git-ignored `.env`) and is never committed or shipped to the browser.
+
+## Tech
+
+- Vite + React + TypeScript, with Motion for the card fan, flip, and acorn animations
+- Pure static build. GitHub Actions builds and deploys to Pages on push to `main`
+- Mobile-first: one phone at a table is the main use. Works on tablets and desktop
+- Respects reduced-motion settings, and the cards stay readable at large text sizes
+- No analytics, cookies, or third-party scripts at runtime
+
+## Not in v1 (planned later)
+
+Read-aloud voices, setting modes (dinner, car, bedtime), offline install (PWA), printable deck, translations.
+
+## License
+
+- Code: MIT
+- Prompts and art: CC BY-NC-SA 4.0. Anyone can use, share, and remix with credit, but not sell.
