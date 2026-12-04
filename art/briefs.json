@@ -188,6 +188,69 @@
       "pip"
     ]
   },
+  "warmups-28": {
+    "scene": "Under a canopy of glowing mushroom-fair lanterns, Pip in his rust-red pompom cap leaps joyously from a spotted toadstool wearing a pair of strapped-on oak-leaf wings. Beside him, Hazel in her mustard neckerchief balances with ease along a narrow twig fence, using her grand, bushy tail to steady herself.",
+    "cast": [
+      "pip",
+      "hazel"
+    ]
+  },
+  "warmups-29": {
+    "scene": "At a brightly lit toadstool carnival stall, Pip in his rust-red pompom cap trips over a curled root, sending a skewer of candied berries tumbling through the air. Fern, wearing her blue-and-mustard striped sweater, lunges forward with outstretched paws, caught in the breathless split-second just before the treat hits the moss.",
+    "cast": [
+      "pip",
+      "fern"
+    ]
+  },
+  "warmups-30": {
+    "scene": "Under a canopy of glowing paper lanterns at the Mushroom Fair, Fern in her blue-and-mustard striped sweater gestures toward a lively grasshopper fiddler on a mossy stump, while Hazel in his mustard neckerchief eagerly tugs her sleeve toward a tiny leaf-curtained marionette booth.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "warmups-31": {
+    "scene": "At a striped stall beneath a spotted toadstool, Pip in his rust-red pompom cap giggles as he holds a pair of broad bark-antlers to his head, while Bramble in his green waistcoat smiles warmly and angles a shiny acorn-mirror for him.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "warmups-32": {
+    "scene": "Hazel in a mustard neckerchief stretches up on tiptoes, pointing eagerly toward a dazzling, oversized golden prize displayed on the highest shelf of a striped carnival stall, while Fern in a blue-and-mustard striped sweater leans against the counter with an amused grin.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
+  "warmups-33": {
+    "scene": "Beneath glowing leaf bunting at the Mushroom Fair, Fern in her blue-and-mustard striped sweater rests her chin in her paw in deep deliberation before a striped food stall, while Bramble in his green waistcoat chuckles and holds out two empty birchbark platters toward an enticing display of sizzling mushroom skewers.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "warmups-34": {
+    "scene": "Along a carnival path beneath hanging acorn lanterns, tiny Pip in his rust-red pompom cap goose-steps with comically high knees, while big Bramble in his green waistcoat crouches low right behind him, playfully mimicking every wobbling stride.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "warmups-35": {
+    "scene": "Under the glow of carnival lantern strings, Pip in his rust-red pompom cap slouches comically against a toadstool, eyes glaze-locked onto a smooth river slate as one paw taps it in exaggerated absentmindedness. Fern, wearing her blue-and-mustard striped sweater, leans over to watch, stifling an amused grin at the deadpan pantomime.",
+    "cast": [
+      "pip",
+      "fern"
+    ]
+  },
+  "warmups-36": {
+    "scene": "Beneath festive leaf bunting, Fern in her blue-and-mustard striped sweater and Hazel in his mustard neckerchief sit face-to-face across a spotted toadstool table, squinting playfully at one another as they furiously scribble with charcoal sticks on rough slabs of birch bark.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
   "day-01": {
     "scene": "At the sunlit brook, Pip in his rust-red pompom cap teeters on a round stepping stone as a round little green frog perches right atop his pompom. On the grassy bank, Hazel in her mustard neckerchief covers her snout with both paws, doubled over with laughter.",
     "cast": [
@@ -372,6 +435,62 @@
     "cast": [
       "fern",
       "hazel"
+    ]
+  },
+  "day-28": {
+    "scene": "Hazel in her mustard neckerchief balances brightly on a stepping stone, holding up a dew-glistening morning flower, while Fern in a blue-and-mustard striped sweater reclines lazily on the warm, sun-drenched riverbank with paws trailing in the water.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
+  "day-29": {
+    "scene": "Hazel, wearing her mustard neckerchief, bounds mid-leap across the sunny stepping stones, while Bramble in his green waistcoat sits quietly on a mossy boulder, pausing to watch a tiny snail inch along a reed.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "day-30": {
+    "scene": "Midway across Stepping-Stone Brook, Fern perches on a round sunlit rock in her blue-and-mustard striped sweater, while Hazel in her mustard neckerchief squeezes onto the very same stone beside her, bumping their shoulders together as dragonflies hover above the reeds.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "day-31": {
+    "scene": "Balancing on a round stepping stone in the sunlit brook, Pip in his rust-red pompom cap clamps both paws over his mouth to hold back an enormous giggle. On the bank, Bramble in his green waistcoat leans forward with an amused, questioning smile, waiting to share the joke.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "day-32": {
+    "scene": "Hazel, wearing a mustard neckerchief, balances triumphantly on one foot atop a mossy stepping stone mid-stream, grinning as she holds up a dripping, perfectly round river pebble for Fern, who watches from the grassy bank in a blue-and-mustard striped sweater with an amused, curious tilt of the head.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
+  "day-33": {
+    "scene": "Perched on a sunny stepping stone, Fern rests her chin heavily in one paw with half-lidded eyes in her blue-and-mustard striped sweater, waiting with deadpan patience while little Pip in his rust-red pompom cap meticulously inspects every single tiny pebble before placing it into an enormous wicker basket.",
+    "cast": [
+      "fern",
+      "pip"
+    ]
+  },
+  "day-34": {
+    "scene": "Crouched together on a wide, sunlit stepping stone along the babbling brook, Pip in his rust-red pompom cap and Bramble in his green waistcoat each use a slender twig to scratch simple pictures into a flat patch of damp sand.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "day-35": {
+    "scene": "Kneeling by the sunlit brook, Hazel, wearing her mustard neckerchief, uses a smooth stick to score three neat connected squares into the damp mud bank. Beside her, Fern in his blue-and-mustard striped sweater carefully places a different woodland treasure into each framed box: an empty snail shell, a yellow leaf, and a polished river stone.",
+    "cast": [
+      "hazel",
+      "fern"
     ]
   },
   "remember-01": {
@@ -561,6 +680,104 @@
     "cast": [
       "bramble",
       "fern"
+    ]
+  },
+  "remember-28": {
+    "scene": "Beside the roots of the Lantern Oak, Bramble in his green waistcoat gently tilts two glowing glass jars for Hazel in her mustard neckerchief to see—one jar warm with golden light over a dried daisy, the other sparkling cool blue around a frosted pinecone.",
+    "cast": [
+      "bramble",
+      "hazel"
+    ]
+  },
+  "remember-29": {
+    "scene": "Inside the Lantern Oak, Fern in her blue-and-mustard striped sweater smiles warmly as she cradles a jar glowing with golden sunlight, while Bramble in his green waistcoat gently places a swirling, rainy jar onto a quiet high shelf.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "remember-30": {
+    "scene": "Beneath the Lantern Oak, Fern in her blue-and-mustard striped sweater gazes thoughtfully at two softly glowing jars resting on her knees—one holding a tiny hillside burrow, the other a pair of friendly silhouettes—while Bramble in his green waistcoat sits beside her, resting a steady, comforting paw on her shoulder.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "remember-31": {
+    "scene": "Beneath the warm amber glow of a hanging jar lantern, Bramble in his green waistcoat holds open a fluffy towel for Pip, who stands cheerfully drenched in his dripping rust-red pompom cap, shaking water droplets across the mossy floor.",
+    "cast": [
+      "bramble",
+      "pip"
+    ]
+  },
+  "remember-32": {
+    "scene": "Beneath a low bough hung with a softly glowing jar, Pip in his rust-red pompom cap waddles comically across a log with an empty acorn cup stuck onto one foot. Sitting beside him, Fern in her blue-and-mustard striped sweater presses both paws over her snout as she doubles over in quiet giggles.",
+    "cast": [
+      "pip",
+      "fern"
+    ]
+  },
+  "remember-33": {
+    "scene": "Beneath the soft glow of a glass lantern hanging from an oak bough, Pip in his rust-red pompom cap squints his eyes tight and wrinkles his whole snout in a comical pucker after biting a tiny yellow crabapple. Sitting beside him on the moss, Hazel in her mustard neckerchief holds a berry basket and covers a cheerful giggle with her paws.",
+    "cast": [
+      "pip",
+      "hazel"
+    ]
+  },
+  "remember-34": {
+    "scene": "Under the warm glow of a Lantern Oak jar, Bramble in his green waistcoat and Pip in his rust-red pompom cap happily clink together two cracked, lopsided berry tarts before taking a bite. Beside them, their tipped-over picnic basket has been propped up with flat stones to make an impromptu little table draped in wild fern fronds.",
+    "cast": [
+      "bramble",
+      "pip"
+    ]
+  },
+  "remember-35": {
+    "scene": "Beneath the twisted roots of the Lantern Oak, Bramble in his green waistcoat lifts a woven wicker basket to reveal a warmly glowing glass jar, while Hazel in her mustard neckerchief clasps her paws to her cheeks in breathless delight.",
+    "cast": [
+      "bramble",
+      "hazel"
+    ]
+  },
+  "remember-36": {
+    "scene": "Fern, wearing her blue-and-mustard striped sweater, pauses halfway up a steep spiral branch of the Lantern Oak to catch her breath, determinedly hoisting a heavy glowing jar upward while Bramble in his green waistcoat offers an encouraging paw just below.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "remember-37": {
+    "scene": "Sitting on an upturned wooden bucket, Fern in her blue-and-mustard striped sweater wryly wrings rainwater from her soaked brush tail, while Bramble in his green waistcoat pegs a row of dripping, mud-splattered wool socks beneath the golden glow of a hanging glass jar.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "remember-38": {
+    "scene": "Beneath the glowing boughs of the Lantern Oak, Fern in her blue-and-mustard striped sweater stares down in wide-eyed shock at a glass jar she has just deftly caught on the toe of her boot without breaking it. Nearby, Bramble in his green waistcoat pauses mid-step, his paws frozen in quiet, admiring wonder.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "remember-39": {
+    "scene": "Perched together on a sprawling root beneath the Lantern Oak, Olwen, in her round spectacles, lifts a warmly glowing glass jar to show Fern, who smiles quietly while securing a twine knot around her own jar in her blue-and-mustard striped sweater.",
+    "cast": [
+      "fern",
+      "olwen"
+    ]
+  },
+  "remember-40": {
+    "scene": "Under the soft golden glow of a hanging jar, Hazel in her mustard neckerchief sketches rolling hills onto a flat slate stone with a charcoal twig, while Bramble in his green waistcoat leans down with a warm, pondering smile to study her marks.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "remember-41": {
+    "scene": "Beside a glowing glass jar resting among the Lantern Oak's roots, Fern in her blue-and-mustard striped sweater uses a stick of charcoal to sketch a cozy bedroom scene onto a smooth wooden plank. Pip, wearing his rust-red pompom cap, sits close beside her, intently watching the drawn hearth and quilt take shape.",
+    "cast": [
+      "fern",
+      "pip"
     ]
   },
   "lore-01": {
@@ -753,6 +970,118 @@
       "olwen"
     ]
   },
+  "lore-28": {
+    "scene": "By the burrow hearth, Fern in her blue-and-mustard striped sweater inspects her reflection in an oval mirror, stifling a grin at an awkwardly lopsided tuft of crown fur. Behind her, Bramble in his green waistcoat warmheartedly tries to smooth the stray tuft down with a small wooden comb.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "lore-29": {
+    "scene": "In the cozy burrow beside a crackling hearth, Bramble in his green waistcoat playfully cranks the handle of an antique brass-horned gramophone, while Fern in her blue-and-mustard striped sweater covers her ears with an amused, knowing grin.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "lore-30": {
+    "scene": "Beside the burrow's crackling hearth, Fern in her blue-and-mustard striped sweater lounges sprawled on the rug, intensely focused on balancing an impossibly tall, wobbly tower of smooth pebbles. Bramble, wearing his green waistcoat, smiles warmly from the deep armchair as he watches her precarious creation.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "lore-31": {
+    "scene": "Beside the burrow's crackling hearth, Bramble, wearing his green waistcoat, winds the brass key of an intricate mechanical music box, while Fern, in a blue-and-mustard striped sweater, leans in close to watch the tiny whirring gears with wide, curious eyes.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "lore-32": {
+    "scene": "Beside the crackling burrow hearth, Bramble in his green waistcoat playfully shoots double finger-guns with a proud, beaming grin. Curled in the big story armchair, Fern tugs the cuffs of her blue-and-mustard striped sweater and watches him with an amused, wry smirk.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "lore-33": {
+    "scene": "By the glowing hearth of the burrow, Fern in her blue-and-mustard striped sweater proudly inspects a steaming, slightly charred skillet of skillet-bread, blowing gently on a fresh piece while Bramble in his green waistcoat watches warmly from his armchair.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "lore-34": {
+    "scene": "By the warm burrow hearth, Bramble in his green waistcoat sets out carved wooden checkers on a polished tree-slice board, while Hazel in her mustard neckerchief pauses at the open root-doorway holding a jump rope of braided wild grass.",
+    "cast": [
+      "bramble",
+      "hazel"
+    ]
+  },
+  "lore-35": {
+    "scene": "Hazel, wearing her mustard neckerchief, tiptoes carefully across the burrow rug with an extra berry pastry tucked behind her back, while Bramble in his green waistcoat peers over the top of the big armchair with an amused, knowing gaze.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "lore-36": {
+    "scene": "Beside a wooden chest in the burrow, Fern in a blue-and-mustard striped sweater tests their reflection while wearing an extravagantly feathered party hat. Nearby in his story armchair, Bramble in his green waistcoat smiles gently as he turns a very plain, perfectly ordinary wool cap over in his paws.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "lore-37": {
+    "scene": "By the burrow's crackling hearth, Bramble in his green waistcoat with rolled sleeves gently wipes a streak of berry jam from Pip's whiskers, while the tiny mouse in his rust-red pompom cap happily wiggles sticky purple paws.",
+    "cast": [
+      "bramble",
+      "pip"
+    ]
+  },
+  "lore-38": {
+    "scene": "Sprawled on a braided rug before the crackling hearth, Pip clutches his tummy in helpless giggles as his rust-red pompom cap slips askew over one ear. Beside him, Bramble in his green waistcoat buries his snout in both paws, his broad shoulders shaking with shared, unstoppable laughter.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "lore-39": {
+    "scene": "Beside the burrow hearth, Bramble in his green waistcoat lifts down a delightfully crooked toy cart built from river bark and acorn caps, showing it to Hazel in her mustard neckerchief as she gently spins one of its lopsided twig wheels.",
+    "cast": [
+      "bramble",
+      "hazel"
+    ]
+  },
+  "lore-40": {
+    "scene": "Curled up together in the big story armchair beside a crackling hearth, Bramble in his green waistcoat gently opens a carved keepsake box, showing Hazel, bright-eyed in her mustard neckerchief, a polished pinecone medal strung on a weathered ribbon.",
+    "cast": [
+      "bramble",
+      "hazel"
+    ]
+  },
+  "lore-41": {
+    "scene": "Beside the burrow's crackling hearth, Bramble in his green waistcoat pulls a weathered concertina from an old trunk, while Fern in her blue-and-mustard striped sweater looks up from the rug in astonished delight.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "lore-42": {
+    "scene": "By the warm hearth in the burrow, Bramble in his green waistcoat shows an old brass compass resting on his palm to Fern, who sits forward in her blue-and-mustard striped sweater to trace its needle.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "lore-43": {
+    "scene": "Beside the hearth in the cozy burrow, Bramble in his green waistcoat unrolls a broad sheet of parchment across the rug, while Hazel in her mustard neckerchief carefully arranges smooth river stones and curved pine twigs across the paper to plot out little hills and paths.",
+    "cast": [
+      "bramble",
+      "hazel"
+    ]
+  },
   "feelings-01": {
     "scene": "Under a sun-shower in the wildflower meadow, Bramble in his green waistcoat holds a giant dock-leaf umbrella over Pip, who wears a rust-red pompom cap and gleefully squishes bare toes into a warm, petal-strewn puddle.",
     "cast": [
@@ -937,6 +1266,186 @@
   },
   "feelings-27": {
     "scene": "Under a dramatic meadow sky of sun and sudden rain, Fern in her blue-and-mustard striped sweater looks dubiously at a tiny dock leaf that cannot quite shelter her from the drops. Beside her, Bramble in his green waistcoat gently leans in with a wide rhubarb leaf to cover them both.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "feelings-28": {
+    "scene": "In a sunlit meadow of tall buttercups, Fern, wearing her blue-and-mustard striped sweater, squints wryly upward as a single, tiny stray raincloud sprinkles drops directly onto her nose while the rest of the field remains bright and dry.",
+    "cast": [
+      "fern"
+    ]
+  },
+  "feelings-29": {
+    "scene": "Perched on a mossy boulder in the breezy meadow under sunlit raindrops, Fern, in her blue-and-mustard striped sweater, tilts her head back with closed eyes as she plucks a quiet tune on a little wooden lute. Nearby in the clover, Pip in his rust-red pompom cap sways gently on a mushroom, tapping one small paw to her rhythm.",
+    "cast": [
+      "fern",
+      "pip"
+    ]
+  },
+  "feelings-30": {
+    "scene": "At the edge of a breezy meadow shower, Fern in her blue-and-mustard striped sweater bounds across mossy stepping stones with effortless confidence, catching a windblown wildflower mid-air while Hazel, wearing her mustard neckerchief, watches in wide-eyed admiration.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "feelings-31": {
+    "scene": "In a blooming corner of the meadow, Fern in a blue-and-mustard striped sweater rests quietly against a mossy hummock with knees drawn up, watching with a fond, quiet smile as energetic Hazel in a mustard neckerchief bounds over with two woven clover crowns.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "feelings-32": {
+    "scene": "In the sun-dappled grass of the meadow beneath a distant rainbow, Fern in a blue-and-mustard striped sweater sits completely doubled over clutching their stomach in helpless laughter, while Bramble in his green waistcoat tips his head back with paws on his hips, wiping a tear of mirth from his eye.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "feelings-33": {
+    "scene": "On a knoll in the wildflower meadow, Fern in her blue-and-mustard striped sweater sits beside Bramble in his green waistcoat, both leaning forward in quiet anticipation as a golden patch of sunlight sweeps across the grass toward their paws.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "feelings-34": {
+    "scene": "Kneeling in the wind-blown meadow grass beneath a fading rain cloud, Fern in her blue-and-mustard striped sweater holds up a small, carved wooden acorn retrieved safely from a tangled briar. Beside her, Hazel in her mustard neckerchief lets her shoulders drop with a wide, breathless grin of relief, both paws pressed over her heart as a bright rainbow arches overhead.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "feelings-35": {
+    "scene": "Mid-leap through the blossoming Weather Meadow, Hazel in her mustard neckerchief kicks up her heels with outstretched paws and pure joy, while Fern in her blue-and-mustard striped sweater dashes close behind, grinning as a vibrant rainbow breaks through the sunlit clouds.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
+  "feelings-36": {
+    "scene": "Fern, wearing a blue-and-mustard striped sweater, lies sprawled comfortably on a woven blanket in the open meadow, hands resting behind the head while gazing up at a sunlit rainbow. Curled against Fern's side, Pip dozes peacefully with a rust-red pompom cap pulled low, hugging a soft clover bloom.",
+    "cast": [
+      "fern",
+      "pip"
+    ]
+  },
+  "feelings-37": {
+    "scene": "Under a sun shower in the meadow, Hazel in her mustard neckerchief sits quietly beneath a wide clover leaf, while Bramble in his green waistcoat sits a gentle arm's-length away, smiling warmly and holding open a soft checkered blanket.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "feelings-38": {
+    "scene": "In the meadow beneath drifting sunbeams and a sudden rain shower, Fern in her blue-and-mustard striped sweater slumps chin-in-paws against a mossy boulder, absently shredding a blade of grass in restless boredom. A few paces away, Hazel in her mustard neckerchief teeters hesitantly on the edge of a high fallen log, clutching her paws tight to her chest as she works up the nerve to leap across a muddy puddle.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "feelings-39": {
+    "scene": "In the blustery meadow under a sudden downpour, Hazel in her mustard neckerchief stands atop a flat boulder and dramatically shouts up at a dark raincloud with both paws flung wide. Just beside her beneath a giant dock leaf, Fern hugs her knees inside her blue-and-mustard striped sweater, tucking her snout quietly into her collar.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
+  "feelings-40": {
+    "scene": "In the open wildflower meadow, Hazel in her mustard neckerchief holds a broad dock leaf like an umbrella over Pip, who smiles from beneath his rust-red pompom cap as sunbeams and a sprinkle of raindrops fall together.",
+    "cast": [
+      "hazel",
+      "pip"
+    ]
+  },
+  "feelings-41": {
+    "scene": "In the sun-drenched meadow grass, Pip in his rust-red pompom cap hops straight up in the air with paws clutched to his chest in bubbly excitement. Bramble in his green waistcoat kneels beside him, smiling warmly as he holds up a bright wooden kite ready to catch the fresh breeze.",
+    "cast": [
+      "bramble",
+      "pip"
+    ]
+  },
+  "feelings-42": {
+    "scene": "At the edge of a sunlit meadow puddle beneath drifting rain clouds, tiny Pip in his rust-red pompom cap takes a resolute, giant leap from one stone to the next, holding tightly to the steady, outstretched paw of Bramble in his green waistcoat.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "feelings-43": {
+    "scene": "In the sunlit, rain-drizzled meadow, Hazel in her mustard neckerchief lifts a speckled mushroom cap and gasps in wide-eyed surprise at a cluster of bright blue berries nestled beneath. Beside her, tiny Pip in his rust-red pompom cap throws his paws up in startled delight as rainbow light glints across the damp grass.",
+    "cast": [
+      "hazel",
+      "pip"
+    ]
+  },
+  "feelings-44": {
+    "scene": "In the wildflower meadow, Fern in her blue-and-mustard striped sweater sits on a mossy rock, holding a broad dock-leaf umbrella over her head while extending one open paw into a patch of bright sunlight. Beside her, Bramble in his green waistcoat tilts his snout toward the shifting breeze, watching the sudden scatter of dandelion seeds together.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "feelings-45": {
+    "scene": "Hazel, wearing a mustard neckerchief, wobbles along the top rail of a wooden pasture fence with outstretched paws, flashing a wide, giddy grin while scrunching her nose in nervous suspense, as Bramble in his green waistcoat waits close beside her with gentle, cupped paws under a meadow sunshower.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "feelings-46": {
+    "scene": "In the windblown meadow beneath a sudden drizzle, Hazel in her mustard neckerchief looks wistfully at a collapsed wildflower kite tangled in the clover, while Bramble in his green waistcoat crouches beside her to share his wide leaf umbrella with a warm, steady smile.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "feelings-47": {
+    "scene": "Sitting together on a grassy knoll amid nodding bluebells, Hazel in her mustard neckerchief blows fluffy seeds from a dandelion into the wind, while Fern in her blue-and-mustard striped sweater watches them drift toward a soft rainbow on the horizon.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
+  "feelings-48": {
+    "scene": "Sitting on a wildflower ridge beneath drifting rain and sudden sunbeams, Fern in her blue-and-mustard striped sweater thoughtfully lines up smooth river stones along a mossy log. Beside her, Bramble in his green waistcoat holds out an open paw with a few more pebbles, waiting with a gentle smile to see if she wants to add another.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "feelings-49": {
+    "scene": "Sitting among windblown meadow buttercups beneath a patch of sun and distant rain, Fern, wearing her blue-and-mustard striped sweater, quietly tucks her hands into her sleeves and shares a secret, satisfied grin with herself as she gazes at a tall, impossibly balanced stack of smooth river stones.",
+    "cast": [
+      "fern"
+    ]
+  },
+  "feelings-50": {
+    "scene": "In the Weather Meadow under low storm clouds, Bramble in his green waistcoat holds a broad burdock leaf as an umbrella over Fern in her blue-and-mustard striped sweater, both pausing to watch a bright patch of sunlight and a rainbow sweep across the damp grass.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "feelings-51": {
+    "scene": "In the sun-dappled meadow beneath a passing raincloud, Fern in her blue-and-mustard striped sweater tries to cross her arms in mild exasperation, unable to suppress a fond grin as Hazel, wearing his mustard neckerchief, proudly balances a towering, lopsided crown of buttercups atop her head.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "feelings-52": {
+    "scene": "In the sunlit grass of the meadow, Pip in his rust-red pompom cap stands on tiptoes with his chest puffed out, proudly gesturing to a teetering tower of colorful river stones he has balanced all by himself. Beside him, Bramble in his green waistcoat kneels down warmly, softly clapping his big paws in pure admiration.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "feelings-53": {
+    "scene": "Sitting knee-to-knee among meadow wildflowers under a swirling sky of sun and storm, Fern in a blue-and-mustard striped sweater and Bramble in a green waistcoat lean intently over flat river stones, each gripping a chunky stick of charcoal to scratch out bold, spirited marks.",
     "cast": [
       "fern",
       "bramble"
@@ -1131,6 +1640,118 @@
       "bramble"
     ]
   },
+  "friends-28": {
+    "scene": "On a treehouse rope bridge, Bramble in his green waistcoat solemnly tests the tension of a pulley rope, entirely oblivious to the fluffy dandelion seed-head stuck directly to his nose. Leaning out from a nearby round window, Fern in her blue-and-mustard striped sweater presses a paw over her mouth to stifle a laugh.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "friends-29": {
+    "scene": "Fern, wearing a blue-and-mustard striped sweater, leans out of a round treehouse window holding an acorn-cup telephone to one ear with a warm grin. Across the wooden rope bridge, Hazel, in her mustard neckerchief, chatters eagerly into the other end of the taut string.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "friends-30": {
+    "scene": "Perched on a rope bridge between two round-windowed treehouses, Fern in her blue-and-mustard striped sweater rests her chin in her paws with an amused, long-suffering eye-roll, while Olwen in her mustard shawl holds forth with an animated, wagging wing.",
+    "cast": [
+      "fern",
+      "olwen"
+    ]
+  },
+  "friends-31": {
+    "scene": "Fern in a blue-and-mustard striped sweater and Hazel in a mustard neckerchief lean toward each other over a wooden stump on a treehouse landing, each dramatically pointing at a different patterned acorn cap with mock-serious, grinning expressions.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "friends-32": {
+    "scene": "On a sunny treehouse platform, Bramble in his green waistcoat patiently guides Fern's posture with a reassuring tap on the shoulder as Fern, wearing a blue-and-mustard striped sweater, tries out a balancing stance along a sturdy timber beam.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "friends-33": {
+    "scene": "High on a wooden treehouse platform, Fern in her blue-and-mustard striped sweater leans back against a heap of soft cushions, passing a steaming clay mug to Hazel in his mustard neckerchief, who sits comfortably cross-legged beneath a warm, round window.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "friends-34": {
+    "scene": "On a suspended treehouse platform, Fern in her blue-and-mustard striped sweater balances two inverted acorn cups over her eyes like silly goggles, striking a goofy theatrical pose. Nearby, Hazel, wearing her mustard neckerchief, clutches her belly and doubles over in helpless, rib-tickling laughter.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "friends-35": {
+    "scene": "Sitting cross-legged knee-to-knee on a wooden treehouse landing, Fern in her blue-and-mustard striped sweater and Hazel in her mustard neckerchief puff out their cheeks, trying desperately not to laugh during an intense staring contest.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
+  "friends-36": {
+    "scene": "On a sunny treehouse balcony, Bramble in his green waistcoat sits quietly whittling a smooth wooden peg, while tiny Pip in a rust-red pompom cap energetically tries to roll a massive pinecone twice his size across the planks.",
+    "cast": [
+      "bramble",
+      "pip"
+    ]
+  },
+  "friends-37": {
+    "scene": "On a cozy treehouse platform, Hazel in her mustard neckerchief and Pip in his rust-red pompom cap sit knee-to-knee, carefully balancing pinecone scales into a shared tower. Behind them, a wide rope bridge connects to other round-windowed treehouses bustling across the treetops.",
+    "cast": [
+      "hazel",
+      "pip"
+    ]
+  },
+  "friends-38": {
+    "scene": "On a sunny rope bridge between two treehouses, Fern in her blue-and-mustard striped sweater and Hazel in his mustard neckerchief sit knee-to-knee sharing a single warm roasted acorn, while five matching clay mugs sit waiting in a friendly circle on the wooden porch behind them.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "friends-39": {
+    "scene": "On a sunlit treehouse balcony, Pip in his rust-red pompom cap proudly presents a wildly lopsided wooden acorn he just carved, while Fern, wearing her blue-and-mustard striped sweater, tilts her head with a thoughtful, affectionate grimace, gently weighing her reaction.",
+    "cast": [
+      "pip",
+      "fern"
+    ]
+  },
+  "friends-40": {
+    "scene": "On a sunny treehouse porch, Bramble in his green waistcoat kneels with an amused, warm grin as Hazel, wearing a mustard neckerchief, proudly holds out a wild bouquet of clover and a pair of braided grass bracelets to show him.",
+    "cast": [
+      "bramble",
+      "hazel"
+    ]
+  },
+  "friends-41": {
+    "scene": "Sitting beside a round treehouse window, Fern in her blue-and-mustard striped sweater balances an acorn cap comically on her snout, while Hazel in her mustard neckerchief doubles over with laughter on the wooden bench.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "friends-42": {
+    "scene": "Sitting side by side on a treehouse rope bridge, Fern in her blue-and-mustard striped sweater splits a warm roasted pastry to share with Hazel, who tugs happily at his mustard neckerchief.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "friends-43": {
+    "scene": "On a wooden rope bridge between two treehouses, Hazel in her mustard neckerchief bounces on tiptoes waving both paws, while tiny Pip in his rust-red pompom cap cheerfully tips his cap in return from a round doorway.",
+    "cast": [
+      "hazel",
+      "pip"
+    ]
+  },
   "big-01": {
     "scene": "Beneath the observatory dome, Hazel in his mustard neckerchief innocently whistles toward the brass telescope with his paws behind his back, secretly concealing a lumpy, brightly tied surprise gift from Bramble, who looks on with a warm, knowing twinkle in his green waistcoat.",
     "cast": [
@@ -1314,6 +1935,69 @@
   },
   "big-27": {
     "scene": "Under the observatory's open dome of stars, Fern in a blue-and-mustard striped sweater carefully adjusts the heavy brass telescope to Olwen's height, while the elderly owl in her mustard shawl places a warm, steaming mug into the teenager's free paw.",
+    "cast": [
+      "fern",
+      "olwen"
+    ]
+  },
+  "big-28": {
+    "scene": "On the wooden observatory deck under a canopy of stars, Fern in her blue-and-mustard striped sweater waits patiently in a single-file line behind Bramble in his green waistcoat to step through an open doorway frame, ignoring the wide-open terrace on either side.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "big-29": {
+    "scene": "Beneath the open dome of the observatory, Fern in a blue-and-mustard striped sweater sits cross-legged on the floor, patiently guided by Olwen in round spectacles as they carefully mend a torn woolen mitten with a bone needle and yarn.",
+    "cast": [
+      "fern",
+      "olwen"
+    ]
+  },
+  "big-30": {
+    "scene": "Beneath the open dome of the starlit observatory, Fern in a blue-and-mustard striped sweater carefully packs an ordinary acorn and a twist of knotted twine into a brass time-capsule canister, while Olwen in round spectacles leans over the worktable with a quizzical, amused tilt of her head.",
+    "cast": [
+      "fern",
+      "olwen"
+    ]
+  },
+  "big-31": {
+    "scene": "Beneath the observatory's starry skylight, Bramble in his green waistcoat gestures grandly toward an intricate contraption of spinning brass spheres, nodding with solemn authority. Fern, curled on a stool in her blue-and-mustard striped sweater, props her chin on her paws and watches him with an amused, knowing smirk.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "big-32": {
+    "scene": "Inside the starlit observatory, Fern in her blue-and-mustard striped sweater sits back on a stool, watching with amused fascination as Olwen, wrapped in her mustard shawl, deftly balances a spinning brass gyroscope on the tip of one talon.",
+    "cast": [
+      "fern",
+      "olwen"
+    ]
+  },
+  "big-33": {
+    "scene": "Under the observatory's starry skylight, Fern, in a blue-and-mustard striped sweater, playfully tips an antique brass balance scale by nudging a tiny pebble onto one pan. Beside the brass telescope, Olwen adjusts her round spectacles, watching the shift in balance with amused curiosity.",
+    "cast": [
+      "fern",
+      "olwen"
+    ]
+  },
+  "big-34": {
+    "scene": "Inside the domed wooden observatory, Fern in her blue-and-mustard striped sweater gently boosts tiny Pip in his rust-red pompom cap high into the air so he can press his eye against the tall brass telescope. Starlight glints across the lens as the little mouse stretches upward, supported securely by the older fox.",
+    "cast": [
+      "fern",
+      "pip"
+    ]
+  },
+  "big-35": {
+    "scene": "Under the open dome of the starlit observatory, Fern in her blue-and-mustard striped sweater pauses her precise tuning of the brass telescope to gently lift little Pip, snug in his rust-red pompom cap, up to the eyepiece so he can gaze at the stars first.",
+    "cast": [
+      "fern",
+      "pip"
+    ]
+  },
+  "big-36": {
+    "scene": "Beneath the observatory's starlit dome, Fern in her blue-and-mustard striped sweater pauses with one paw hovering over the brass telescope's eyepiece, sharing an amused, thoughtful look with Olwen in her mustard shawl, who holds a neatly wrapped mystery parcel between them.",
     "cast": [
       "fern",
       "olwen"
@@ -1507,6 +2191,62 @@
       "bramble"
     ]
   },
+  "future-28": {
+    "scene": "High on a grassy ridge dotted with young saplings, Hazel in her mustard neckerchief fastens a tiny woven-twig platform into the fork of a slender tree, while Pip in his rust-red pompom cap crouches beside a rain puddle to launch a leaf-sailed walnut boat.",
+    "cast": [
+      "hazel",
+      "pip"
+    ]
+  },
+  "future-29": {
+    "scene": "Along a winding ridge path at sunrise, Fern in her blue-and-mustard striped sweater thoughtfully hefts a heavy basket brimming with polished, gleaming golden acorns, watching Hazel in her mustard neckerchief happily whittle a tiny wooden flute amid curled shavings on a stump.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "future-30": {
+    "scene": "At sunrise on the crest of Seedling Ridge, Fern in a blue-and-mustard striped sweater tightens the straps of a travel knapsack while gazing toward the misty, distant hills. Beside her, Bramble in a green waistcoat with rolled sleeves sits warmly on an oak log, holding out a steaming tin cup for her to share.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "future-31": {
+    "scene": "On Seedling Ridge at sunrise, Hazel, wearing her mustard neckerchief, stands proudly on tiptoe atop a mossy stump and peers toward the distant hills through a rolled-bark spyglass. Beside her, Bramble in his green waistcoat steadies the base with one big paw, watching her with a warm, knowing smile.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "future-32": {
+    "scene": "Atop Seedling Ridge in the warm glow of sunrise, Bramble in his green waistcoat shows Hazel a tiny cottage whittled from tree bark, while Hazel, wearing her mustard neckerchief, points eagerly down a winding path that curls toward the distant hills.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "future-33": {
+    "scene": "At sunrise on Seedling Ridge, Bramble in his green waistcoat rests a warm paw on the shoulder of Fern, who wears a blue-and-mustard striped sweater while gazing out along a winding path toward distant hills.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "future-34": {
+    "scene": "On a dew-kissed hill of slender saplings at sunrise, Hazel, wearing her mustard neckerchief, sits cross-legged using a burnt twig to sketch a tall, broad figure onto a flat slate stone. Beside her, Bramble in his green waistcoat crouches low with a warm grin, trying to doodle a tiny, bounding creature onto a curled piece of birch bark.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "future-35": {
+    "scene": "On the crest of a sunrise ridge lined with young saplings, Hazel, wearing her mustard neckerchief, carefully fits an acorn onto a whimsical twig-and-vine contraption resting on a tree stump, while Fern, in her blue-and-mustard striped sweater, watches with a proud, encouraging smile.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
   "you-and-me-01": {
     "scene": "By the warm glow of the Hearth Hollow fire, Bramble in his green waistcoat gently guides Hazel's paws, who wears her mustard neckerchief, as they stir a steaming copper kettle together with a long wooden spoon.",
     "cast": [
@@ -1694,6 +2434,209 @@
     "cast": [
       "bramble",
       "fern"
+    ]
+  },
+  "you-and-me-28": {
+    "scene": "In Hearth Hollow by the glowing hearth, Bramble in his green waistcoat leans forward with an earnest, wagging finger, while across from him, Fern in her blue-and-mustard striped sweater counts playfully on her claws with an affectionate, knowing smirk.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-29": {
+    "scene": "By the warm hearth in a hollow tree, Bramble in his green waistcoat with rolled sleeves offers a steaming wooden tasting spoon to Fern, who leans forward in her blue-and-mustard striped sweater to savor the aroma.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-30": {
+    "scene": "Curled together in the firelit hollow, Fern, wearing a blue-and-mustard striped sweater, holds out a loop of twine between nimble paws to demonstrate a string figure, while Bramble in his green waistcoat leans forward with focused warmth to hook the next loop.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "you-and-me-31": {
+    "scene": "Curled in a worn armchair by the fireside, Fern in her blue-and-mustard striped sweater cradles a warm mug and looks up thoughtfully, waiting to speak. Across the hearth, Bramble in his green waistcoat pauses mid-pour with the steaming kettle, tilting his head with gentle, attentive curiosity.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "you-and-me-32": {
+    "scene": "Curled in worn armchairs by the warm firelight, Fern, wearing a blue-and-mustard striped sweater, catches Bramble's eye and claps both paws over a grinning snout, while Bramble in his green waistcoat muffles a sudden belly-laugh behind a steaming teacup.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-33": {
+    "scene": "Late in the evening by the glowing hearth, Bramble in his green waistcoat tilts a steaming kettle to pour tea into a mug held by Fern, who leans back in a deep armchair wearing her blue-and-mustard striped sweater as they share a quiet, attentive glance.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-34": {
+    "scene": "By the warm hearth, Fern in a blue-and-mustard striped sweater and Hazel in a mustard neckerchief catch each other's eye, clamping their paws over their snouts to stifle sudden, bursting giggles.",
+    "cast": [
+      "hazel",
+      "fern"
+    ]
+  },
+  "you-and-me-35": {
+    "scene": "Curled in a fireside armchair, Bramble in his green waistcoat stares in gentle bewilderment at a comically tangled nest of yarn stuck to his knitting needles, while Fern in a blue-and-mustard striped sweater watches from across the hearth with an affectionate, stifled grin.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-36": {
+    "scene": "Curled in a worn armchair by the hearth, Fern in her blue-and-mustard striped sweater holds up three raised fingers with a conspiratorial smirk. Across from her, Hazel in her mustard neckerchief sits bolt upright on a braided rug, placing one earnest paw over her heart.",
+    "cast": [
+      "fern",
+      "hazel"
+    ]
+  },
+  "you-and-me-37": {
+    "scene": "Curled up in worn armchairs by the warm hearthlight, Bramble in his green waistcoat and Fern in her blue-and-mustard striped sweater lean in toward a stool between them, each holding a wooden fork poised over a single steaming blackberry tart.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-38": {
+    "scene": "In a firelit armchair, Bramble in his green waistcoat holds a thick cloth-bound storybook on his lap, while Pip in a rust-red pompom cap eagerly balances a small stack of plain, unmarked wooden blocks beside it.",
+    "cast": [
+      "bramble",
+      "pip"
+    ]
+  },
+  "you-and-me-39": {
+    "scene": "On the hearth rug, Fern in her blue-and-mustard striped sweater frowns with deep concentration over a snarled knot of wool, while Bramble in his green waistcoat leans forward from his worn armchair with a gentle paw hovering just above the yarn, waiting to see what she will do.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "you-and-me-40": {
+    "scene": "In a worn armchair by the hearth, Fern sits bundled in her blue-and-mustard striped sweater, quietly cupping a warm mug of tea. Beside her, Bramble in his green waistcoat pauses with the kettle in hand, offering a patient, open smile without interrupting her thoughts.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-41": {
+    "scene": "Perched on a knitted blanket by the warm hearth fire, Pip in his rust-red pompom cap gleefully stacks wild berries and roasted pumpkin seeds into a towering, wobbly dinner pyramid on a wooden plate. Settled in a worn armchair nearby, Bramble in his green waistcoat chuckles as he leans forward to steady the teetering feast.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "you-and-me-42": {
+    "scene": "Curled in a fireside armchair in Hearth Hollow, Bramble in his green waistcoat smiles warmly as tiny Pip, wearing his rust-red pompom cap, leans close to playfully tap the tip of the badger's snout. The firelight casts a cozy glow over the knitted blanket tucked around them as Pip giggles with delighted anticipation.",
+    "cast": [
+      "bramble",
+      "pip"
+    ]
+  },
+  "you-and-me-43": {
+    "scene": "By the cozy glow of the hearth fire, Bramble in his green waistcoat warmly clasps the paw of Fern in her blue-and-mustard striped sweater, presenting her with a carefully woven wreath of golden autumn oak leaves.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-44": {
+    "scene": "By the dying ember-glow of Hearth Hollow, Bramble slumbers deeply in the worn armchair in his green waistcoat, tucked under a knitted blanket. Past his chair, Hazel tiptoes quietly in her mustard neckerchief, balancing a stack of polished river stones and wearing a mischievous grin.",
+    "cast": [
+      "bramble",
+      "hazel"
+    ]
+  },
+  "you-and-me-45": {
+    "scene": "In the cozy fireside glow of Hearth Hollow, Fern in a blue-and-mustard striped sweater sits pensively in a worn armchair while Bramble, wearing a green waistcoat, gently wraps a warm knitted blanket around Fern's shoulders and offers a steaming mug.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-46": {
+    "scene": "Curled under a knitted blanket in a fireside armchair, Fern in her blue-and-mustard striped sweater pauses to watch Bramble with a quiet, appreciative smile as the big badger, wearing his green waistcoat, carefully balances a steaming brass kettle onto the hearth.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "you-and-me-47": {
+    "scene": "Beside the glowing hearth inside the hollow tree, Hazel in her mustard neckerchief stands on tiptoe to gently drape a knitted blanket over Bramble, who smiles warmly from his worn armchair in his green waistcoat.",
+    "cast": [
+      "hazel",
+      "bramble"
+    ]
+  },
+  "you-and-me-48": {
+    "scene": "Beside the warm hearth fire, Pip, wearing his rust-red pompom cap, stands on tiptoe to balance one final acorn atop an impressively tall, teetering tower. Sitting in a worn armchair, Bramble, in his green waistcoat, leans forward with paws on his knees, watching the tiny builder with proud, delighted eyes.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "you-and-me-49": {
+    "scene": "Curled up in a wide armchair by the gentle hearth fire, Bramble in his green waistcoat shares a thick knitted blanket with little Pip, who beams from beneath his rust-red pompom cap as he warms his tiny paws.",
+    "cast": [
+      "bramble",
+      "pip"
+    ]
+  },
+  "you-and-me-50": {
+    "scene": "By the warm glow of the Hearth Hollow fire, Fern in her blue-and-mustard striped sweater absentmindedly balances a tall, impossibly precarious tower of smooth river stones along the arm of a worn wooden chair without even looking. Nearby, Bramble in his green waistcoat pauses with his steaming teacup, watching her effortless balance in quiet wonder.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "you-and-me-51": {
+    "scene": "By the warm hearth fire, Fern in her blue-and-mustard striped sweater gently drapes a thick knitted blanket over the shoulders of Bramble, who sits resting in a worn armchair in his green waistcoat.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-52": {
+    "scene": "Curled in matching worn armchairs by the warm hearth, Fern in her blue-and-mustard striped sweater and Bramble in his green waistcoat simultaneously dip crusty biscuits into their steaming mugs, grinning as they catch each other mirroring the exact same quirky habit.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-53": {
+    "scene": "By the warm hearthlight, Bramble in his green waistcoat steadily whittles a smooth wooden peg, while Fern, wearing a blue-and-mustard striped sweater, sits mirror-posed opposite him, unconsciously copying the exact grip and tilt of the badger's paws.",
+    "cast": [
+      "bramble",
+      "fern"
+    ]
+  },
+  "you-and-me-54": {
+    "scene": "Curled in a fireside armchair in her blue-and-mustard striped sweater, Fern discovers a neat leaf-shaped patch freshly stitched over a fray on her satchel strap, looking up in quiet realization. Across the cozy hearth, Bramble in his green waistcoat tends the whistling kettle with an unassuming, gentle smile.",
+    "cast": [
+      "fern",
+      "bramble"
+    ]
+  },
+  "you-and-me-55": {
+    "scene": "Perched proudly on the arm of a worn armchair, tiny Pip wears his rust-red pompom cap and brandishes a carved wooden spoon like a sceptre, while Bramble in his green waistcoat sits cross-legged on the hearthrug, warmly saluting his miniature leader.",
+    "cast": [
+      "pip",
+      "bramble"
+    ]
+  },
+  "you-and-me-56": {
+    "scene": "On the braided fireside rug, tiny Pip in his rust-red pompom cap carefully arranges acorn caps and a curved twig into an inventive little course, pointing with grand gestures to explain each obstacle to Bramble, who kneels in his green waistcoat and listens with warm, delighted curiosity.",
+    "cast": [
+      "pip",
+      "bramble"
     ]
   }
 }

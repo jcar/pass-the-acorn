@@ -1,7 +1,21 @@
 import library from "../content/prompts.json";
 
 export type Band = "5-8" | "9-12" | "13+";
-export type Card = { id: string; age: Band; depth: number; prompt: string; followUps: string[] };
+export type Kind = "choice" | "guess" | "story" | "draw" | "act" | "starter" | "checkin" | "ask" | "boss";
+export type Card = { id: string; age: Band; depth: number; kind?: Kind; prompt: string; followUps: string[]; cue?: string };
+
+/** Cards that aren't a plain question: the label printed on the card, and how to play it. */
+export const KINDS: Record<Kind, { label: string; how: string }> = {
+  choice: { label: "This or that", how: "Pick one, then say why." },
+  guess: { label: "Guess first", how: "Guess their answer. Then hear the real one, and swap." },
+  story: { label: "Tell the story", how: "Tell it from the start. Listener: add a detail you remember, or ask for more." },
+  draw: { label: "Draw it", how: "Grab paper and something to draw with. Both of you draw." },
+  act: { label: "Act it", how: "Show it with your face and body before you explain it." },
+  starter: { label: "Finish this", how: "Say the first ending that comes to mind." },
+  checkin: { label: "Check-in", how: "Give a quick answer first. The why can come after." },
+  ask: { label: "You ask", how: "Whoever holds the acorn makes up the questions." },
+  boss: { label: "You're the boss", how: "Grown-up: say what you see, copy what they do, and ask no questions." },
+};
 export type Place = {
   id: string;
   name: string;

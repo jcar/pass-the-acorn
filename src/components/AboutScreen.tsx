@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ACCENT, HOUSE_RULES, PLACES } from "../data";
+import { ACCENT, HOUSE_RULES, KINDS, PLACES } from "../data";
 import { Depth } from "./Acorn";
 import { Art } from "./Art";
 
@@ -116,6 +116,16 @@ export function AboutScreen({ onBack, onPlay, onHelp }: { onBack: () => void; on
             <b>Anyone can pass.</b> Nobody has to answer a card. Tap <i>Pass</i> for three new ones.
           </li>
         </ol>
+        <h3 className="about-h3">Cards with a label</h3>
+        <p className="about-lede">Most cards are a question. Some have a label that tells you to do something else.</p>
+        <dl className="kinds">
+          {Object.values(KINDS).map((k) => (
+            <div key={k.label}>
+              <dt>{k.label}</dt>
+              <dd>{k.how}</dd>
+            </div>
+          ))}
+        </dl>
         <p className="about-aside">A few cards is plenty. Try it at dinner, on a walk, or at bedtime instead of a book.</p>
       </section>
 

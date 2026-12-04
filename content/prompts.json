@@ -42,7 +42,16 @@
         { "id": "warmups-24", "age": "13+", "depth": 1, "prompt": "What should I watch so I understand your world better?", "followUps": ["What will I get wrong about it?", "Which character should I watch closely?"] },
         { "id": "warmups-25", "age": "13+", "depth": 1, "prompt": "Which fictional character would make the worst roommate?", "followUps": ["Which would be the best?", "What house rule would they break first?"] },
         { "id": "warmups-26", "age": "13+", "depth": 1, "prompt": "What do adults think is cool that really isn't?", "followUps": ["Which of those do I do?", "What is actually cool right now?"] },
-        { "id": "warmups-27", "age": "13+", "depth": 2, "prompt": "What small thing makes a bad day better?", "followUps": ["When did you last need it?", "What do you think mine is?"] }
+        { "id": "warmups-27", "age": "13+", "depth": 2, "prompt": "What small thing makes a bad day better?", "followUps": ["When did you last need it?", "What do you think mine is?"] },
+        { "id": "warmups-28", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "Would you rather have a tail or wings?", "followUps": ["What would you do with it first?", "What would be annoying about it?"] },
+        { "id": "warmups-29", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Would you rather be able to pause time or rewind it?", "followUps": ["When would you use it first?", "What would go wrong?"] },
+        { "id": "warmups-30", "age": "13+", "depth": 1, "kind": "choice", "prompt": "Would you rather lose music or lose shows for a year?", "followUps": ["What would you miss most?", "What would you do with the quiet?"] },
+        { "id": "warmups-31", "age": "5-8", "depth": 1, "kind": "guess", "prompt": "Guess which animal I would want to be.", "followUps": ["What made you guess that?", "Which animal would you be?"] },
+        { "id": "warmups-32", "age": "9-12", "depth": 1, "kind": "guess", "prompt": "Guess what I would buy first if I won a million dollars.", "followUps": ["How close were you?", "What would you buy first?"] },
+        { "id": "warmups-33", "age": "13+", "depth": 1, "kind": "guess", "prompt": "Guess what I would order if we could eat anywhere tonight.", "followUps": ["How well do you know my order?", "Where would you pick?"] },
+        { "id": "warmups-34", "age": "5-8", "depth": 1, "kind": "act", "prompt": "Show me your best silly walk. I'll copy it.", "followUps": ["What is this walk called?", "Who walks like that?"] },
+        { "id": "warmups-35", "age": "9-12", "depth": 1, "kind": "act", "prompt": "Act out how I look when I'm on my phone.", "followUps": ["What do I miss when I do that?", "Now I'll do you."] },
+        { "id": "warmups-36", "age": "13+", "depth": 1, "kind": "draw", "prompt": "Draw me in ten seconds. I'll draw you.", "followUps": ["What did you get right?", "What should we title them?"] }
       ]
     },
     {
@@ -78,7 +87,15 @@
         { "id": "day-24", "age": "13+", "depth": 2, "prompt": "What did you spend time on today that felt like a waste?", "followUps": ["Whose choice was it?", "What would you rather have done?"] },
         { "id": "day-25", "age": "13+", "depth": 2, "prompt": "When did you feel most like yourself today?", "followUps": ["When did you feel least like yourself?", "What was different about those two moments?"] },
         { "id": "day-26", "age": "13+", "depth": 2, "prompt": "What did you handle well this week that nobody saw?", "followUps": ["How did you figure out what to do?", "Who do you wish had seen it?"] },
-        { "id": "day-27", "age": "13+", "depth": 2, "prompt": "What is stressing your friends out right now?", "followUps": ["Is it stressing you too?", "What do you say to them?"] }
+        { "id": "day-27", "age": "13+", "depth": 2, "prompt": "What is stressing your friends out right now?", "followUps": ["Is it stressing you too?", "What do you say to them?"] },
+        { "id": "day-28", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "Which was better today: the morning or the afternoon?", "followUps": ["What happened in it?", "What would have made the other one better?"] },
+        { "id": "day-29", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Was today more of a fast day or a slow day?", "followUps": ["What made it that way?", "Which kind do you like better?"] },
+        { "id": "day-30", "age": "13+", "depth": 1, "kind": "choice", "prompt": "Did today need more people or fewer people?", "followUps": ["Who would you add or take out?", "What do you do when you need a break from people?"] },
+        { "id": "day-31", "age": "5-8", "depth": 1, "kind": "guess", "prompt": "Guess what made me laugh today.", "followUps": ["What made you guess that?", "What made you laugh?"] },
+        { "id": "day-32", "age": "9-12", "depth": 1, "kind": "guess", "prompt": "Guess the best part of my day.", "followUps": ["What made you guess that?", "What would I guess for yours?"] },
+        { "id": "day-33", "age": "13+", "depth": 1, "kind": "guess", "prompt": "Guess the most boring part of my day.", "followUps": ["What gave it away?", "What was yours?"] },
+        { "id": "day-34", "age": "5-8", "depth": 1, "kind": "draw", "prompt": "Draw one thing you saw today. I'll draw one too.", "followUps": ["Tell me about your picture.", "What happened right after?"] },
+        { "id": "day-35", "age": "9-12", "depth": 1, "kind": "draw", "prompt": "Draw today as a comic with three boxes.", "followUps": ["Which box matters most?", "What happens in box four?"] }
       ]
     },
     {
@@ -114,7 +131,21 @@
         { "id": "remember-24", "age": "13+", "depth": 2, "prompt": "What is the best decision you have made so far?", "followUps": ["How did you know?", "What almost stopped you?"] },
         { "id": "remember-25", "age": "13+", "depth": 2, "prompt": "Looking back, what were you like at ten?", "followUps": ["What would you tell that kid?", "What would that kid think of you now?"] },
         { "id": "remember-26", "age": "13+", "depth": 3, "prompt": "When did something go badly and teach you something?", "followUps": ["What did it teach you?", "Would you do it differently, or was it worth it?"] },
-        { "id": "remember-27", "age": "13+", "depth": 3, "prompt": "What hard time for our family do you remember?", "followUps": ["What helped you then?", "What do you wish had been different?"] }
+        { "id": "remember-27", "age": "13+", "depth": 3, "prompt": "What hard time for our family do you remember?", "followUps": ["What helped you then?", "What do you wish had been different?"] },
+        { "id": "remember-28", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "Which do you like remembering more: summer or winter?", "followUps": ["What is the best thing you did then?", "What do you want to do next time?"] },
+        { "id": "remember-29", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Would you rather relive your best day or skip your worst one?", "followUps": ["Which day is it?", "What would you do differently?"] },
+        { "id": "remember-30", "age": "13+", "depth": 1, "kind": "choice", "prompt": "Do you get more homesick for a place or for a person?", "followUps": ["Which one?", "What would you do first if you were back?"] },
+        { "id": "remember-31", "age": "5-8", "depth": 1, "kind": "story", "prompt": "Tell the story of a time you got soaking wet.", "followUps": ["What happened right before?", "How did it end?"] },
+        { "id": "remember-32", "age": "5-8", "depth": 1, "kind": "story", "prompt": "Tell the story of the funniest thing an animal ever did.", "followUps": ["Where were you?", "What did everyone do?"] },
+        { "id": "remember-33", "age": "5-8", "depth": 1, "kind": "story", "prompt": "Tell the story of a time you tried a food and made a face.", "followUps": ["What did it taste like?", "Would you try it again?"] },
+        { "id": "remember-34", "age": "9-12", "depth": 1, "kind": "story", "prompt": "Tell the story of a plan that went wrong and turned out fine.", "followUps": ["When did it start going wrong?", "Who saved the day?"] },
+        { "id": "remember-35", "age": "9-12", "depth": 1, "kind": "story", "prompt": "Tell the story of the best surprise you remember.", "followUps": ["Who was in on it?", "What did your face do?"] },
+        { "id": "remember-36", "age": "9-12", "depth": 2, "kind": "story", "prompt": "Tell the story of a time you kept going when you wanted to quit.", "followUps": ["What almost stopped you?", "How did it feel at the end?"] },
+        { "id": "remember-37", "age": "13+", "depth": 1, "kind": "story", "prompt": "Tell the story of a trip or outing that went badly.", "followUps": ["When did you know it was going wrong?", "Is it funny yet?"] },
+        { "id": "remember-38", "age": "13+", "depth": 2, "kind": "story", "prompt": "Tell the story of a time you surprised yourself.", "followUps": ["What did you expect to happen?", "What did it change?"] },
+        { "id": "remember-39", "age": "13+", "depth": 2, "kind": "story", "prompt": "Tell the story of a day you would not want to forget.", "followUps": ["What detail would you lose first?", "Who else was there?"] },
+        { "id": "remember-40", "age": "5-8", "depth": 1, "kind": "draw", "prompt": "Draw a place you remember. I'll guess where it is.", "followUps": ["What happened there?", "Who was with you?"] },
+        { "id": "remember-41", "age": "9-12", "depth": 1, "kind": "draw", "prompt": "Draw the room you remember best from when you were little.", "followUps": ["What is in the corner?", "What did you do there?"] }
       ]
     },
     {
@@ -151,7 +182,23 @@
         { "id": "lore-24", "age": "13+", "depth": 2, "prompt": "What did you believe at my age that you don't now?", "followUps": ["What changed it?", "What do you still believe?"] },
         { "id": "lore-25", "age": "13+", "depth": 3, "prompt": "What is the hardest thing our family has faced?", "followUps": ["What has helped?", "What did it teach us?"] },
         { "id": "lore-26", "age": "13+", "depth": 3, "prompt": "What do you wish you had done differently in your twenties?", "followUps": ["What stopped you?", "What are you glad you did?"] },
-        { "id": "lore-27", "age": "13+", "depth": 3, "prompt": "What did raising me teach you about the people who raised you?", "followUps": ["Did you ever tell them?", "What do you hope I understand someday?"] }
+        { "id": "lore-27", "age": "13+", "depth": 3, "prompt": "What did raising me teach you about the people who raised you?", "followUps": ["Did you ever tell them?", "What do you hope I understand someday?"] },
+        { "id": "lore-28", "age": "13+", "depth": 1, "prompt": "What was the worst haircut or outfit you ever had?", "followUps": ["Is there a photo?", "Who let you leave home like that?"] },
+        { "id": "lore-29", "age": "13+", "depth": 1, "prompt": "What music did you play too loud at my age?", "followUps": ["Who hated it?", "Will you play me one song?"] },
+        { "id": "lore-30", "age": "13+", "depth": 1, "prompt": "What did you waste the most time on as a teenager?", "followUps": ["Was it really a waste?", "What do I do that reminds you of it?"] },
+        { "id": "lore-31", "age": "13+", "depth": 1, "prompt": "What technology blew your mind when you were my age?", "followUps": ["What did you do with it?", "What seems silly about it now?"] },
+        { "id": "lore-32", "age": "13+", "depth": 1, "prompt": "What slang did you use that nobody says anymore?", "followUps": ["Use it in a sentence.", "What do I say that sounds odd to you?"] },
+        { "id": "lore-33", "age": "13+", "depth": 1, "prompt": "What did you eat when you first cooked for yourself?", "followUps": ["Could you still make it?", "What was your worst kitchen disaster?"] },
+        { "id": "lore-34", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "When you were little, did you like inside games or outside games more?", "followUps": ["What was your favorite one?", "Who played with you?"] },
+        { "id": "lore-35", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Were you more of a rule-follower or a rule-breaker?", "followUps": ["What rule did you break?", "Which one am I?"] },
+        { "id": "lore-36", "age": "13+", "depth": 1, "kind": "choice", "prompt": "At my age, were you trying to stand out or to blend in?", "followUps": ["How did you do it?", "How did that go?"] },
+        { "id": "lore-37", "age": "5-8", "depth": 1, "kind": "story", "prompt": "Tell me a story about when you were little and got very messy.", "followUps": ["What did the grown-ups say?", "What did you do next time?"] },
+        { "id": "lore-38", "age": "5-8", "depth": 1, "kind": "story", "prompt": "Tell me a story about a time you laughed so hard you couldn't stop.", "followUps": ["Who was with you?", "What set it off?"] },
+        { "id": "lore-39", "age": "9-12", "depth": 1, "kind": "story", "prompt": "Tell me the story of something you made or built as a kid.", "followUps": ["What was it for?", "What happened to it?"] },
+        { "id": "lore-40", "age": "9-12", "depth": 2, "kind": "story", "prompt": "Tell me the story of a time you were brave as a kid.", "followUps": ["What were you afraid of?", "Who knew about it?"] },
+        { "id": "lore-41", "age": "13+", "depth": 2, "kind": "story", "prompt": "Tell me a story about you that I have never heard.", "followUps": ["Who else knows it?", "What made you pick that one?"] },
+        { "id": "lore-42", "age": "13+", "depth": 2, "kind": "story", "prompt": "Tell me the story of a choice that changed where your life went.", "followUps": ["What was the other option?", "When did you know it mattered?"] },
+        { "id": "lore-43", "age": "9-12", "depth": 1, "kind": "draw", "prompt": "Draw a map of where you lived when you were my age.", "followUps": ["Where did you spend the most time?", "What is not there anymore?"] }
       ]
     },
     {
@@ -187,7 +234,33 @@
         { "id": "feelings-24", "age": "13+", "depth": 2, "prompt": "What feeling do you wish you could switch off?", "followUps": ["What might you lose if you did?", "When is it loudest?"] },
         { "id": "feelings-25", "age": "13+", "depth": 3, "prompt": "What are you afraid people would think if they really knew you?", "followUps": ["Where did that fear come from?", "Who knows you best right now?"] },
         { "id": "feelings-26", "age": "13+", "depth": 3, "prompt": "When was the last time you felt truly lonely?", "followUps": ["What would have made it better?", "What helps when it comes back?"] },
-        { "id": "feelings-27", "age": "13+", "depth": 3, "prompt": "When have you felt like you weren't enough?", "followUps": ["Where do you think that idea comes from?", "What would you say to a friend who felt that way?"] }
+        { "id": "feelings-27", "age": "13+", "depth": 3, "prompt": "When have you felt like you weren't enough?", "followUps": ["Where do you think that idea comes from?", "What would you say to a friend who felt that way?"] },
+        { "id": "feelings-28", "age": "13+", "depth": 1, "prompt": "What is a small thing that annoyed you this week?", "followUps": ["How annoyed, from 1 to 10?", "What annoys me that wouldn't bother you?"] },
+        { "id": "feelings-29", "age": "13+", "depth": 1, "prompt": "What song matches your mood right now?", "followUps": ["What is it about that song?", "What would mine be?"] },
+        { "id": "feelings-30", "age": "13+", "depth": 1, "kind": "starter", "prompt": "Finish this: I'm at my best when…", "followUps": ["When did that last happen?", "What gets in the way?"] },
+        { "id": "feelings-31", "age": "13+", "depth": 1, "kind": "checkin", "prompt": "How much energy do you have for people today, from 1 to 10?", "followUps": ["Who is easy to be around at that number?", "What would move it up one?"] },
+        { "id": "feelings-32", "age": "13+", "depth": 1, "prompt": "What is the last thing that made you laugh until it hurt?", "followUps": ["Who was there?", "What made it so funny?"] },
+        { "id": "feelings-33", "age": "13+", "depth": 1, "prompt": "What are you looking forward to right now?", "followUps": ["What will the best part be?", "What is the waiting like?"] },
+        { "id": "feelings-34", "age": "9-12", "depth": 1, "prompt": "When did you last feel relieved?", "followUps": ["What were you dreading?", "What did you do right after?"] },
+        { "id": "feelings-35", "age": "9-12", "depth": 1, "prompt": "What is the most excited you have been this year?", "followUps": ["What did you do while you waited?", "How did it turn out?"] },
+        { "id": "feelings-36", "age": "9-12", "depth": 1, "kind": "starter", "prompt": "Finish this: I feel most relaxed when…", "followUps": ["Where are you?", "Who is around?"] },
+        { "id": "feelings-37", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "When you are sad, do you want a hug or some space?", "followUps": ["What should I say?", "What do you think I want?"] },
+        { "id": "feelings-38", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Which is worse: being bored or being nervous?", "followUps": ["What do you do about it?", "When did you last feel it?"] },
+        { "id": "feelings-39", "age": "13+", "depth": 1, "kind": "choice", "prompt": "When you are stressed, do you go quiet or get loud?", "followUps": ["How can people tell?", "Which do I do?"] },
+        { "id": "feelings-40", "age": "5-8", "depth": 1, "kind": "checkin", "prompt": "If today were weather, was it sunny, cloudy, rainy or stormy?", "followUps": ["What made it that way?", "What do you think my weather was?"] },
+        { "id": "feelings-41", "age": "5-8", "depth": 1, "prompt": "What are you excited about right now?", "followUps": ["What will the best part be?", "Where do you feel excited in your body?"] },
+        { "id": "feelings-42", "age": "5-8", "depth": 1, "kind": "starter", "prompt": "Finish this: I feel brave when…", "followUps": ["When did that last happen?", "What does brave feel like?"] },
+        { "id": "feelings-43", "age": "5-8", "depth": 1, "prompt": "What surprised you this week?", "followUps": ["What did your face do?", "What did you do next?"] },
+        { "id": "feelings-44", "age": "9-12", "depth": 1, "kind": "checkin", "prompt": "What is the weather inside your head today?", "followUps": ["What would change the forecast?", "What do you think my weather is?"] },
+        { "id": "feelings-45", "age": "9-12", "depth": 2, "prompt": "When did you feel two feelings at the same time?", "followUps": ["Which one was bigger?", "Which one did people see?"] },
+        { "id": "feelings-46", "age": "9-12", "depth": 2, "prompt": "When did you last feel disappointed?", "followUps": ["What had you hoped for?", "What helped it pass?"] },
+        { "id": "feelings-47", "age": "9-12", "depth": 2, "prompt": "Who do you miss right now?", "followUps": ["What do you miss doing with them?", "What would you tell them today?"] },
+        { "id": "feelings-48", "age": "13+", "depth": 1, "kind": "checkin", "prompt": "Give this week a rating out of 10.", "followUps": ["What would have made it one higher?", "What saved it from one lower?"] },
+        { "id": "feelings-49", "age": "13+", "depth": 2, "prompt": "When did you last feel proud and not tell anyone?", "followUps": ["What was it?", "What made you keep it quiet?"] },
+        { "id": "feelings-50", "age": "13+", "depth": 2, "prompt": "What gives you hope when things feel heavy?", "followUps": ["When did you last need it?", "Where did you learn that?"] },
+        { "id": "feelings-51", "age": "13+", "depth": 2, "prompt": "When have you felt two opposite things about the same person?", "followUps": ["Which feeling usually wins?", "What do you do with both?"] },
+        { "id": "feelings-52", "age": "5-8", "depth": 1, "kind": "draw", "prompt": "Draw a time you felt really proud.", "followUps": ["Tell me about your picture.", "Who did you want to tell?"] },
+        { "id": "feelings-53", "age": "9-12", "depth": 1, "kind": "draw", "prompt": "Draw what angry looks like. I'll draw mine.", "followUps": ["What color is it?", "What makes it shrink?"] }
       ]
     },
     {
@@ -223,7 +296,23 @@
         { "id": "friends-24", "age": "13+", "depth": 2, "prompt": "What makes a relationship healthy?", "followUps": ["Where have you seen a good one?", "What is a warning sign?"] },
         { "id": "friends-25", "age": "13+", "depth": 2, "prompt": "How is being a friend online different from in person?", "followUps": ["Which is easier for you?", "What gets lost online?"] },
         { "id": "friends-26", "age": "13+", "depth": 3, "prompt": "Have you ever had to walk away from a friend?", "followUps": ["How did you decide?", "How do you feel about it now?"] },
-        { "id": "friends-27", "age": "13+", "depth": 3, "prompt": "When have you felt pressure to be someone you're not?", "followUps": ["What did it cost you?", "Who lets you be yourself?"] }
+        { "id": "friends-27", "age": "13+", "depth": 3, "prompt": "When have you felt pressure to be someone you're not?", "followUps": ["What did it cost you?", "Who lets you be yourself?"] },
+        { "id": "friends-28", "age": "13+", "depth": 1, "prompt": "Who do you know that is funny without trying?", "followUps": ["What did they do lately?", "What makes your whole group laugh?"] },
+        { "id": "friends-29", "age": "13+", "depth": 1, "prompt": "Who do you talk to the most in a normal week?", "followUps": ["What do you talk about?", "Who do you wish you talked to more?"] },
+        { "id": "friends-30", "age": "13+", "depth": 1, "kind": "starter", "prompt": "Finish this: People my age are tired of hearing…", "followUps": ["Who says it most?", "What should they say instead?"] },
+        { "id": "friends-31", "age": "13+", "depth": 1, "prompt": "What do your friends argue about for fun?", "followUps": ["Which side are you on?", "Who wins?"] },
+        { "id": "friends-32", "age": "13+", "depth": 1, "prompt": "Which teacher or coach do people actually like?", "followUps": ["What do they do right?", "What do the others get wrong?"] },
+        { "id": "friends-33", "age": "13+", "depth": 1, "prompt": "Where do you and your friends feel most at home?", "followUps": ["What do you do there?", "What would ruin it?"] },
+        { "id": "friends-34", "age": "9-12", "depth": 1, "prompt": "Who makes you laugh the hardest?", "followUps": ["What is the last thing they did?", "Who do you make laugh?"] },
+        { "id": "friends-35", "age": "9-12", "depth": 1, "prompt": "What is the best game or joke your friends have right now?", "followUps": ["How did it start?", "Can you teach me?"] },
+        { "id": "friends-36", "age": "9-12", "depth": 1, "prompt": "Which friend is most different from you?", "followUps": ["What do they do that you don't?", "What do you like about that?"] },
+        { "id": "friends-37", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "Is it more fun to play with one friend or with lots of friends?", "followUps": ["What do you play?", "What is hard about the other way?"] },
+        { "id": "friends-38", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Would you rather have one best friend or five good friends?", "followUps": ["What would you miss either way?", "Which do you have now?"] },
+        { "id": "friends-39", "age": "13+", "depth": 1, "kind": "choice", "prompt": "Would you rather have a friend who is always honest or always kind?", "followUps": ["When has a friend been too honest?", "Which kind of friend are you?"] },
+        { "id": "friends-40", "age": "5-8", "depth": 1, "kind": "guess", "prompt": "Guess what I like most about your friends.", "followUps": ["What made you guess that?", "What do you like most about them?"] },
+        { "id": "friends-41", "age": "9-12", "depth": 1, "kind": "guess", "prompt": "Guess which of your friends I think is the funniest.", "followUps": ["How close were you?", "Who do you think is funniest?"] },
+        { "id": "friends-42", "age": "13+", "depth": 1, "kind": "guess", "prompt": "Guess what I think makes you a good friend.", "followUps": ["What did you expect me to say?", "What do you think makes me one?"] },
+        { "id": "friends-43", "age": "5-8", "depth": 1, "kind": "act", "prompt": "Show me how you and a friend say hello.", "followUps": ["Who made it up?", "What should our hello be?"] }
       ]
     },
     {
@@ -259,7 +348,16 @@
         { "id": "big-24", "age": "13+", "depth": 2, "prompt": "What does a good life look like?", "followUps": ["Who do you know that has one?", "What would yours need in it?"] },
         { "id": "big-25", "age": "13+", "depth": 2, "prompt": "Can you be a good person and still do bad things?", "followUps": ["Where is the line?", "Who gets to decide?"] },
         { "id": "big-26", "age": "13+", "depth": 3, "prompt": "What do you think happens after we die?", "followUps": ["Has what you think changed?", "What do you hope is true?"] },
-        { "id": "big-27", "age": "13+", "depth": 3, "prompt": "What do family members owe each other?", "followUps": ["Is that the same for kids and grown-ups?", "What do you think I'd say?"] }
+        { "id": "big-27", "age": "13+", "depth": 3, "prompt": "What do family members owe each other?", "followUps": ["Is that the same for kids and grown-ups?", "What do you think I'd say?"] },
+        { "id": "big-28", "age": "13+", "depth": 1, "prompt": "What is a rule everyone follows that makes no sense?", "followUps": ["Who would be upset if it went away?", "What rule should exist?"] },
+        { "id": "big-29", "age": "13+", "depth": 1, "prompt": "What should schools teach that they don't?", "followUps": ["Who would teach it?", "What would you drop to make room?"] },
+        { "id": "big-30", "age": "13+", "depth": 1, "prompt": "What will people in 100 years think was strange about us?", "followUps": ["What will they thank us for?", "What do you already find strange?"] },
+        { "id": "big-31", "age": "13+", "depth": 1, "prompt": "What is something adults pretend to understand?", "followUps": ["How can you tell?", "What do people your age pretend to understand?"] },
+        { "id": "big-32", "age": "13+", "depth": 1, "prompt": "What makes a person interesting?", "followUps": ["Who is the most interesting person you know?", "How do people get that way?"] },
+        { "id": "big-33", "age": "13+", "depth": 1, "prompt": "If you could change one law tomorrow, which one?", "followUps": ["Who would it help?", "Who would fight it?"] },
+        { "id": "big-34", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "Is it better to be the oldest or the youngest?", "followUps": ["What is the best part?", "What is not fair about it?"] },
+        { "id": "big-35", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Would you rather be really smart or really kind?", "followUps": ["What would you do with it?", "Which does the world need more?"] },
+        { "id": "big-36", "age": "13+", "depth": 1, "kind": "choice", "prompt": "Would you rather know how your life turns out, or be surprised?", "followUps": ["What would you do differently if you knew?", "What part would you peek at?"] }
       ]
     },
     {
@@ -295,7 +393,15 @@
         { "id": "future-24", "age": "13+", "depth": 2, "prompt": "What kind of parent or partner do you think you would be?", "followUps": ["What would you copy from how you were raised?", "What would you change?"] },
         { "id": "future-25", "age": "13+", "depth": 2, "prompt": "What do you want to be known for?", "followUps": ["Who is already known for that?", "What would you have to start doing?"] },
         { "id": "future-26", "age": "13+", "depth": 2, "prompt": "What would you try if you knew you couldn't fail?", "followUps": ["What is the smallest version you could try now?", "What makes failing feel so bad?"] },
-        { "id": "future-27", "age": "13+", "depth": 3, "prompt": "What worries you most about the future of the world?", "followUps": ["What could people your age do about it?", "What gives you hope?"] }
+        { "id": "future-27", "age": "13+", "depth": 3, "prompt": "What worries you most about the future of the world?", "followUps": ["What could people your age do about it?", "What gives you hope?"] },
+        { "id": "future-28", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "When you grow up, would you rather live in a treehouse or on a boat?", "followUps": ["Who lives there with you?", "What do you do when it rains?"] },
+        { "id": "future-29", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Would you rather have a job you love or a job that pays a lot?", "followUps": ["What job would that be?", "What if you could only pick once?"] },
+        { "id": "future-30", "age": "13+", "depth": 1, "kind": "choice", "prompt": "At 25, would you rather live near home or far away?", "followUps": ["What would a normal week look like?", "What would you miss?"] },
+        { "id": "future-31", "age": "5-8", "depth": 1, "kind": "guess", "prompt": "Guess what I think you will be great at when you are big.", "followUps": ["What made you guess that?", "What will I be great at when I'm old?"] },
+        { "id": "future-32", "age": "9-12", "depth": 1, "kind": "guess", "prompt": "Guess where I picture you living when you are grown.", "followUps": ["How close were you?", "Where do you picture me?"] },
+        { "id": "future-33", "age": "13+", "depth": 2, "kind": "guess", "prompt": "Guess what I hope for you most.", "followUps": ["What did you expect me to say?", "What do you hope for me?"] },
+        { "id": "future-34", "age": "5-8", "depth": 1, "kind": "draw", "prompt": "Draw yourself as a grown-up. I'll draw me as a kid.", "followUps": ["What are you doing in the picture?", "What did I get right about being a kid?"] },
+        { "id": "future-35", "age": "9-12", "depth": 1, "kind": "draw", "prompt": "Draw a machine you would like to invent.", "followUps": ["What does this part do?", "Who needs it most?"] }
       ]
     },
     {
@@ -331,7 +437,36 @@
         { "id": "you-and-me-24", "age": "13+", "depth": 2, "prompt": "What have you never asked me?", "followUps": ["Ask it now.", "What do you think I have never asked you?"] },
         { "id": "you-and-me-25", "age": "13+", "depth": 3, "prompt": "Is there something you have wanted to tell me but weren't sure how I'd react?", "followUps": ["What reaction were you afraid of?", "How would you want me to react?"] },
         { "id": "you-and-me-26", "age": "13+", "depth": 3, "prompt": "Is there something I did that hurt you that we never talked about?", "followUps": ["What would help now?", "What do you wish I had said then?"] },
-        { "id": "you-and-me-27", "age": "13+", "depth": 3, "prompt": "What should our relationship look like when you are 30?", "followUps": ["What should we start doing now?", "What should never change?"] }
+        { "id": "you-and-me-27", "age": "13+", "depth": 3, "prompt": "What should our relationship look like when you are 30?", "followUps": ["What should we start doing now?", "What should never change?"] },
+        { "id": "you-and-me-28", "age": "13+", "depth": 1, "prompt": "What is something I say way too often?", "followUps": ["Do your impression of me.", "What do you say too often?"] },
+        { "id": "you-and-me-29", "age": "13+", "depth": 1, "prompt": "What is the best meal I make?", "followUps": ["What should I never make again?", "What should we learn to cook?"] },
+        { "id": "you-and-me-30", "age": "13+", "depth": 1, "prompt": "What could you teach me in ten minutes?", "followUps": ["When do we start?", "What could I teach you?"] },
+        { "id": "you-and-me-31", "age": "13+", "depth": 1, "kind": "ask", "prompt": "What is a question you wish adults would ask you?", "followUps": ["Ask me that question.", "Now I'll ask you."] },
+        { "id": "you-and-me-32", "age": "13+", "depth": 1, "prompt": "What do we both find funny?", "followUps": ["When did we last laugh like that?", "What do I find funny that you don't?"] },
+        { "id": "you-and-me-33", "age": "13+", "depth": 1, "prompt": "Where do you and I talk best?", "followUps": ["What makes it easier there?", "When is the worst time to ask you things?"] },
+        { "id": "you-and-me-34", "age": "9-12", "depth": 1, "prompt": "What is our best inside joke?", "followUps": ["How did it start?", "Who else would get it?"] },
+        { "id": "you-and-me-35", "age": "9-12", "depth": 1, "prompt": "What am I surprisingly bad at?", "followUps": ["When did you find out?", "What are you surprisingly bad at?"] },
+        { "id": "you-and-me-36", "age": "9-12", "depth": 1, "kind": "ask", "prompt": "Ask me three questions I have to answer honestly.", "followUps": ["Which answer surprised you?", "What do you want to ask next?"] },
+        { "id": "you-and-me-37", "age": "9-12", "depth": 1, "prompt": "What is the best treat for the two of us to share?", "followUps": ["When did we last have it?", "What should we try next?"] },
+        { "id": "you-and-me-38", "age": "5-8", "depth": 1, "kind": "choice", "prompt": "Would you rather read together or play together tonight?", "followUps": ["What should we read or play?", "What do you think I would pick?"] },
+        { "id": "you-and-me-39", "age": "9-12", "depth": 1, "kind": "choice", "prompt": "Do you like it better when I help or when I let you figure it out?", "followUps": ["When did I get that wrong?", "How can I tell which one you want?"] },
+        { "id": "you-and-me-40", "age": "13+", "depth": 1, "kind": "choice", "prompt": "Would you rather I ask about your day or wait until you tell me?", "followUps": ["What is the best way to ask?", "What do you want to know about my day?"] },
+        { "id": "you-and-me-41", "age": "5-8", "depth": 1, "kind": "guess", "prompt": "Guess what I would eat for dinner every night if I could.", "followUps": ["How close were you?", "What would you eat every night?"] },
+        { "id": "you-and-me-42", "age": "5-8", "depth": 1, "kind": "guess", "prompt": "Guess my favorite thing about you.", "followUps": ["What made you guess that?", "What is your favorite thing about me?"] },
+        { "id": "you-and-me-43", "age": "9-12", "depth": 1, "kind": "guess", "prompt": "Guess what I'm proudest of you for this year.", "followUps": ["What did you think I'd say?", "What are you proudest of?"] },
+        { "id": "you-and-me-44", "age": "9-12", "depth": 1, "kind": "guess", "prompt": "Guess what I do when everyone else is asleep.", "followUps": ["What made you guess that?", "What would you do?"] },
+        { "id": "you-and-me-45", "age": "13+", "depth": 2, "kind": "guess", "prompt": "Guess what I worry about most when it comes to you.", "followUps": ["What did you get right?", "What do I worry about that I shouldn't?"] },
+        { "id": "you-and-me-46", "age": "13+", "depth": 1, "kind": "guess", "prompt": "Guess what I admire about you.", "followUps": ["What did you expect me to say?", "What do you admire about me?"] },
+        { "id": "you-and-me-47", "age": "5-8", "depth": 1, "prompt": "When did you see me being kind?", "followUps": ["What did I do?", "When did I see you being kind?"] },
+        { "id": "you-and-me-48", "age": "5-8", "depth": 1, "prompt": "What am I really good at?", "followUps": ["How do you know?", "What are you really good at?"] },
+        { "id": "you-and-me-49", "age": "5-8", "depth": 1, "prompt": "What is the best thing about being in our family?", "followUps": ["Who makes it that way?", "What would you tell a new person about us?"] },
+        { "id": "you-and-me-50", "age": "9-12", "depth": 1, "prompt": "What is something I am good at that I probably don't notice?", "followUps": ["When did you last see it?", "Want to hear mine about you?"] },
+        { "id": "you-and-me-51", "age": "9-12", "depth": 1, "prompt": "What did I do this week that helped you?", "followUps": ["How did it help?", "What did you do that helped me?"] },
+        { "id": "you-and-me-52", "age": "9-12", "depth": 2, "prompt": "What do you and I have in common that you like?", "followUps": ["Where do you think it comes from?", "How are we different?"] },
+        { "id": "you-and-me-53", "age": "13+", "depth": 2, "prompt": "What have you learned from watching me?", "followUps": ["What have you learned not to do?", "What do you think I have learned from you?"] },
+        { "id": "you-and-me-54", "age": "13+", "depth": 2, "prompt": "What is something I did for you that you only noticed later?", "followUps": ["What made you notice?", "What do you do that I might not notice?"] },
+        { "id": "you-and-me-55", "age": "5-8", "depth": 1, "kind": "boss", "prompt": "For five minutes, you are the boss of the game.", "followUps": ["What was the best part of being the boss?", "What should we play next time?"] },
+        { "id": "you-and-me-56", "age": "5-8", "depth": 1, "kind": "boss", "prompt": "Teach me a game you made up. You make the rules.", "followUps": ["What rule should we add?", "What should we call it?"], "cue": "Grown-up: follow their rules, even the odd ones." }
       ]
     }
   ]

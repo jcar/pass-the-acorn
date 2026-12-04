@@ -1,6 +1,6 @@
 # Pass the Acorn — v1 spec
 
-A free conversation-prompt app for families. It takes a 243-card library and puts it in an illustrated woodland world. Static site on GitHub Pages at `jcar.github.io/pass-the-acorn`. No accounts, no tracking, no ads.
+A free conversation-prompt app for families. It takes a 378-card library and puts it in an illustrated woodland world. Static site on GitHub Pages at `jcar.github.io/pass-the-acorn`. No accounts, no tracking, no ads.
 
 ## What makes it better than a paper deck
 
@@ -85,6 +85,13 @@ Cast sheets are approved and live in `art/refs/cast/`. Every render that shows a
 
 IDs are permanent: art files and saved history key off them. New cards get new IDs and are never renumbered. `asker` is `kid` for Family lore and `grownup` for everything else.
 
+Two optional fields mark cards that aren't a plain question:
+
+- `kind`: one of `choice` (this or that), `guess` (guess first), `story` (tell the story), `draw`, `act`, `starter` (finish this), `checkin`, `ask` (the acorn holder makes up the questions) or `boss` (the kid runs the game). The card shows the kind's label, and a one-line "how to play" appears under the acorn. Labels and lines live in `KINDS` in `src/data.ts`.
+- `cue`: a line for this card that replaces the kind's "how to play".
+
+Every card has at least two follow-ups, and at least one that can't be answered yes or no. Edit the library through `scripts/content/lib.mjs`, which keeps the one-card-per-line layout.
+
 ## Art direction
 
 **Style:** folk relief print (linocut and woodblock): bold carved shapes, gouge marks and hatching, slight ink misregistration, a few inks per place on cream paper. Chosen from six Gemini explorations; the style bible is `art/style.json` plus the reference images in `art/refs/`.
@@ -97,13 +104,13 @@ IDs are permanent: art files and saved history key off them. New cards get new I
 | Cast sheet | 5 characters | Turnaround and expression references used for consistency in all later art |
 | Woodland map | 1 | Home screen, with nine places laid out |
 | Place scenes | 9 | Hero art for each place, plus a card-back pattern per place |
-| Card vignettes | 243 | One per prompt, showing what it asks about |
+| Card vignettes | 378 | One per prompt, showing what it asks about |
 | Title lockup and app icon | 2 to 3 | |
 
 **Pipeline** (`art/` and `scripts/art/`, run locally, never in CI):
 
 1. **Briefs.** A Gemini text model drafts a one-line vignette brief for each card (subject, which cast member, place), saved to `art/briefs.json` for review and hand edits.
-2. **Generate.** A Gemini image model renders each brief using the style bible prompt plus approved cast and style reference images, so 243 images look like one artist made them. Raw output goes to git-ignored `art/_raw/`.
+2. **Generate.** A Gemini image model renders each brief using the style bible prompt plus approved cast and style reference images, so 378 images look like one artist made them. Raw output goes to git-ignored `art/_raw/`.
 3. **Review.** A local contact-sheet page shows every image to approve or send back with a note, and re-runs only what was sent back.
 4. **Publish.** Approved images are cropped and compressed to WebP/AVIF at two sizes into `public/art/`, which is what ships.
 

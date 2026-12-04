@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { hasArt, type Avatar } from "../art";
-import { ACCENT, deal, firstAnswerer, type Band, type Card, type Place } from "../data";
+import { ACCENT, deal, firstAnswerer, KINDS, type Band, type Card, type Place } from "../data";
 import type { Kid } from "../store";
 import { Acorn, Depth } from "./Acorn";
 import { Art } from "./Art";
@@ -65,8 +65,11 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
   const answering = turn === 0 ? first : other(first);
   const asker = answering === "kid" ? "the grown-up" : (kid?.name ?? "the kid");
   const kidName = kid?.name ?? "the kid";
+  const how = chosen?.cue ?? (chosen?.kind ? KINDS[chosen.kind].how : null);
   const caption =
-    place.asker === "kid" && turn === 0
+    chosen?.kind === "boss"
+      ? `${cap(kidName)} is the boss.`
+      : place.asker === "kid" && turn === 0
       ? `${cap(kidName)} asks. The grown-up answers.`
       : turn === 0
         ? `${answering === "kid" ? cap(kidName) : "The grown-up"} goes first.`
@@ -145,6 +148,8 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
               </motion.div>
 
               <Turn kid={kid} answering={answering} caption={caption} />
+
+              {how && <p className="how-note">{how}</p>}
 
               {chosen.depth === 3 && (
                 <p className="heavy-note">
@@ -235,6 +240,7 @@ function CardFront({ place, card }: { place: Place; card: Card }) {
         <span>{place.name}</span>
         <Depth depth={card.depth} />
       </div>
+      {card.kind && <p className="kind-tag">{KINDS[card.kind].label}</p>}
       <h2 className="prompt">{card.prompt}</h2>
     </article>
   );
