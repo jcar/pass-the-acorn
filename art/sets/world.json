@@ -1,12 +1,12 @@
 {
-  "note": "The world: one map backdrop, nine place scenes (shown when you enter a place), nine place badges (tappable spots on the map). Badges and the backdrop are composed in code so hit areas are exact.",
+  "note": "The world: one map backdrop, thirteen place scenes (shown when you enter a place), thirteen place badges (tappable spots on the map). Badges and the backdrop are composed in code so hit areas are exact.",
   "template": "{scene}",
   "jobs": [
     {
       "id": "map",
       "aspectRatio": "9:16",
       "inks": "deep forest green, moss green, rust red, mustard yellow, ink blue",
-      "scene": "A tall storybook map of an enchanted woodland seen from a high, gentle three-quarter angle. A single winding dirt footpath snakes in wide S-curves from the bottom edge to the top edge through the forest, passing nine small empty grassy clearings spaced evenly along it. A little brook crosses the path near the middle, rolling hills and a starry hilltop near the top, dense decorative trees, ferns and mushrooms filling the spaces between. The clearings are empty: no buildings, no characters, no landmarks in them. Decorative folk-print border of leaves and acorns. No text, no compass labels, no legend."
+      "scene": "A tall storybook map of an enchanted woodland seen from a high, gentle three-quarter angle. A winding dirt footpath snakes back and forth in wide S-curves from the bottom edge to the top edge through the forest, linking thirteen small empty round grassy clearings. The clearings are arranged in five evenly spaced rows from top to bottom: three clearings in the top row, two in the second row, three in the middle row, two in the fourth row and three in the bottom row, with the rows of two sitting in the gaps between the rows of three. Every clearing is the same size, a plain flat pale-green circle of grass. A little brook crosses the path near the middle, rolling hills and a starry hilltop at the very top, dense decorative trees, ferns and mushrooms filling the spaces between. The clearings are empty: no buildings, no characters, no landmarks in them. Decorative folk-print border of leaves and acorns. No text, no compass labels, no legend."
     },
     {
       "id": "hero-warmups",
@@ -102,6 +102,51 @@
       "scene": "Full-page picture-book scene in a snug fireside nook inside a hollow tree. Bramble the badger (green waistcoat) and Hazel the young red squirrel (mustard neckerchief) share one big knitted blanket in two worn armchairs pulled close together, each holding a steaming mug, turned toward each other mid-conversation and smiling. A kettle on the hearth, firelight glowing. Intimate, safe, loving. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
     },
     {
+      "id": "hero-wonder",
+      "place": "wonder",
+      "aspectRatio": "3:4",
+      "cast": [
+        "hazel",
+        "pip",
+        "fern"
+      ],
+      "scene": "Full-page picture-book scene in bright misty daylight. Hazel the young red squirrel (mustard neckerchief) holds a big magnifying glass up to a huge spiral shell fossil in a cliff face, Pip the tiny mouse in a red pompom cap stands inside the curl of the fossil with arms spread wide, and Fern the teen fox in a blue-and-mustard striped sweater looks up open-mouthed at a tall waterfall pouring past them, crystals glinting in a cave behind the water. Awe and curiosity. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-roots",
+      "place": "roots",
+      "aspectRatio": "3:4",
+      "cast": [
+        "olwen",
+        "bramble",
+        "hazel",
+        "pip"
+      ],
+      "scene": "Full-page picture-book scene on a warm late afternoon under a huge willow. Olwen the elderly owl (round spectacles, mustard shawl) sits at the head of a very long table laid with a patchwork cloth, passing a pie; Hazel the young red squirrel and Pip the tiny mouse in a red pompom cap squeeze together on a bench, and Bramble the badger (green waistcoat) carries one more chair to the table. Other woodland relatives (hedgehogs, rabbits, sparrows) fill the far seats, paper lanterns hang in the trailing branches. Crowded, noisy, loving. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-thanks",
+      "place": "thanks",
+      "aspectRatio": "3:4",
+      "cast": [
+        "bramble",
+        "hazel",
+        "pip"
+      ],
+      "scene": "Full-page picture-book scene on a golden morning in an orchard. Bramble the badger (green waistcoat, rolled sleeves) stands on a ladder against an apple tree handing a full basket down to Hazel the young red squirrel (mustard neckerchief), while Pip the tiny mouse in a red pompom cap tiptoes to a small round door to leave a jar of honey on the doorstep. Straw beehives, drifting bees, baskets of fruit in the grass. Generous and sunny. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
+      "id": "hero-screens",
+      "place": "screens",
+      "aspectRatio": "3:4",
+      "cast": [
+        "fern",
+        "hazel",
+        "pip"
+      ],
+      "scene": "Full-page picture-book scene at dusk inside a great hollow log lit by fireflies in glass lanterns. Fern the teen fox (blue-and-mustard striped sweater) and Hazel the young red squirrel (mustard neckerchief) lean over a wooden game table moving carved pieces, both laughing, while Pip the tiny mouse in a red pompom cap sits nose to nose with a small brass clockwork beetle. Behind them a magic-lantern show glows on a stretched leaf, showing simple shapes of a moon and a leaping fish. Playful and glowing. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
       "id": "badge-warmups",
       "place": "warmups",
       "aspectRatio": "1:1",
@@ -163,6 +208,34 @@
       "aspectRatio": "1:1",
       "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
       "scene": "two cozy armchairs facing each other beside a small glowing hearth with a kettle"
+    },
+    {
+      "id": "badge-wonder",
+      "place": "wonder",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a waterfall pouring over a cliff with one big spiral shell fossil in the rock and a few crystals"
+    },
+    {
+      "id": "badge-roots",
+      "place": "roots",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a big willow tree with a long table and little chairs beneath its hanging branches"
+    },
+    {
+      "id": "badge-thanks",
+      "place": "thanks",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a fruit tree with a straw beehive beneath it, a few bees and a basket of apples"
+    },
+    {
+      "id": "badge-screens",
+      "place": "screens",
+      "aspectRatio": "1:1",
+      "template": "Round emblem badge for a storybook map: {scene}. Circular composition with a simple printed ring border, isolated on plain cream paper. No characters, no text.",
+      "scene": "a hollow log with a round doorway glowing from inside, firefly lanterns hanging around it at dusk"
     },
     {
       "id": "avatar-hazel",

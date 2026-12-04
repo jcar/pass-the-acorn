@@ -1,6 +1,6 @@
 # Pass the Acorn
 
-Free conversation cards for families, set in an illustrated woodland. 378 cards across nine places, each with its own folk-print picture. A kid picks a place and a card, the acorn shows who answers first, and the follow-ups open one at a time.
+Free conversation cards for families, set in an illustrated woodland. 522 cards across thirteen places, each with its own folk-print picture. A kid picks a place and a card, the acorn shows who answers first, and the follow-ups open one at a time.
 
 **Play it:** https://jcar.github.io/pass-the-acorn/
 

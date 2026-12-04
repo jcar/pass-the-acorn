@@ -1,6 +1,6 @@
 # Pass the Acorn — v1 spec
 
-A free conversation-prompt app for families. It takes a 378-card library and puts it in an illustrated woodland world. Static site on GitHub Pages at `jcar.github.io/pass-the-acorn`. No accounts, no tracking, no ads.
+A free conversation-prompt app for families. It takes a 522-card library and puts it in an illustrated woodland world. Static site on GitHub Pages at `jcar.github.io/pass-the-acorn`. No accounts, no tracking, no ads.
 
 ## What makes it better than a paper deck
 
@@ -25,16 +25,20 @@ Left out on purpose, as in the library: grades, chores, behavior. No streaks, sc
 
 ## The world
 
-The home screen is an illustrated map of the woodland. Each of the nine categories is a place on it.
+The home screen is an illustrated map of the woodland. Each of the thirteen categories is a place on it.
 
 | Category | Place | Mood |
 |---|---|---|
 | Warm-ups | **Mushroom Fair**: a toadstool carnival with lantern strings and a tiny Ferris wheel | silly, bright |
 | Your day, sideways | **Stepping-Stone Brook**: each stone is a moment from today | breezy, morning light |
+| Wonder | **Fossil Falls**: a waterfall over a cliff full of fossils, with a crystal cave behind it | misty, wide-eyed |
 | Remember when | **Lantern Oak**: an ancient oak hung with glowing memory jars | golden, nostalgic |
 | Family lore | **Badger's Burrow**: a cozy den with a story chair, old photos, and maps | warm firelight, earthy |
+| Roots and relatives | **Gathering Willow**: a long table under a huge willow where everyone's relatives meet | crowded, loving |
 | Feelings | **Weather Meadow**: a meadow whose sky changes with feelings (sun, rain, rainbow, storm) | shifting skies |
+| Thanks and kindness | **Honeybee Orchard**: fruit trees, beehives, and baskets left on doorsteps | sunny, generous |
 | Friends and people | **Treehouse Village**: homes joined by rope bridges | lively, dappled green |
+| Screens, games and AI | **Firefly Arcade**: a hollow-log arcade lit by fireflies, with a magic-lantern show and a clockwork beetle | glowing, playful |
 | Big questions | **Owl's Observatory**: a hilltop telescope under the stars | deep blue, starry |
 | Future you | **Seedling Ridge**: saplings and winding paths toward a far horizon | dawn, hopeful |
 | You and me | **Hearth Hollow**: a fireside nook with two chairs | intimate, amber |
@@ -102,15 +106,15 @@ Every card has at least two follow-ups, and at least one that can't be answered 
 |---|---|---|
 | Style explorations | 4 to 6 | Pick one, which becomes the style bible |
 | Cast sheet | 5 characters | Turnaround and expression references used for consistency in all later art |
-| Woodland map | 1 | Home screen, with nine places laid out |
-| Place scenes | 9 | Hero art for each place, plus a card-back pattern per place |
-| Card vignettes | 378 | One per prompt, showing what it asks about |
+| Woodland map | 1 | Home screen, with thirteen places laid out |
+| Place scenes | 13 | Hero art for each place, plus a card-back pattern per place |
+| Card vignettes | 522 | One per prompt, showing what it asks about |
 | Title lockup and app icon | 2 to 3 | |
 
 **Pipeline** (`art/` and `scripts/art/`, run locally, never in CI):
 
 1. **Briefs.** A Gemini text model drafts a one-line vignette brief for each card (subject, which cast member, place), saved to `art/briefs.json` for review and hand edits.
-2. **Generate.** A Gemini image model renders each brief using the style bible prompt plus approved cast and style reference images, so 378 images look like one artist made them. Raw output goes to git-ignored `art/_raw/`.
+2. **Generate.** A Gemini image model renders each brief using the style bible prompt plus approved cast and style reference images, so 522 images look like one artist made them. Raw output goes to git-ignored `art/_raw/`.
 3. **Review.** A local contact-sheet page shows every image to approve or send back with a note, and re-runs only what was sent back.
 4. **Publish.** Approved images are cropped and compressed to WebP/AVIF at two sizes into `public/art/`, which is what ships.
 

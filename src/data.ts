@@ -38,26 +38,38 @@ export const BANDS: { id: Band; label: string }[] = [
 export const ACCENT: Record<string, string> = {
   warmups: "#c4442c",
   day: "#23807f",
+  wonder: "#3f7ba3",
   remember: "#b97a1f",
   lore: "#9b4426",
+  roots: "#7d5b34",
   feelings: "#6d559c",
+  thanks: "#7c8f1f",
   friends: "#3b7d3a",
+  screens: "#a8327e",
   big: "#2c3a76",
   future: "#c46f6a",
   "you-and-me": "#a5462b",
 };
 
-/** Where each place's badge sits on the map backdrop, as % of its width and height. */
+/**
+ * Where each place's badge sits on the map backdrop, as % of its width and height.
+ * Five rows of three, two, three, two, three. The lightest places are at the bottom of the
+ * path and the deepest at the top.
+ */
 export const MAP_SPOTS: Record<string, { x: number; y: number }> = {
-  warmups: { x: 31, y: 84 },
-  friends: { x: 68, y: 67.5 },
-  remember: { x: 29, y: 58 },
-  day: { x: 74, y: 46 },
-  feelings: { x: 44, y: 40 },
-  lore: { x: 22, y: 31.5 },
-  "you-and-me": { x: 74, y: 29 },
-  future: { x: 32, y: 18.5 },
-  big: { x: 64, y: 11 },
+  warmups: { x: 25, y: 83.5 },
+  day: { x: 50, y: 83.5 },
+  wonder: { x: 75, y: 83.5 },
+  screens: { x: 37.5, y: 67.5 },
+  friends: { x: 62.5, y: 67.5 },
+  remember: { x: 25, y: 50.7 },
+  thanks: { x: 50, y: 50.7 },
+  roots: { x: 75, y: 50.7 },
+  feelings: { x: 37.5, y: 35.2 },
+  lore: { x: 62.5, y: 35.2 },
+  future: { x: 24.5, y: 19.5 },
+  big: { x: 50, y: 19.5 },
+  "you-and-me": { x: 75, y: 19.5 },
 };
 
 const YOUNGER: Record<Band, Band | null> = { "5-8": null, "9-12": "5-8", "13+": "9-12" };

@@ -52,6 +52,26 @@
       "place": "Hearth Hollow",
       "inks": "amber, ember red, plum, warm brown",
       "setting": "a snug fireside nook inside a hollow tree, two worn armchairs, a knitted blanket, a kettle, firelight"
+    },
+    "wonder": {
+      "place": "Fossil Falls",
+      "inks": "slate blue, mineral turquoise, bone cream, moss green",
+      "setting": "a tall waterfall tumbling over a cliff whose rock layers are full of spiral shell fossils and old bones, crystals glinting in a cave behind the falling water, mist, ferns and mossy boulders"
+    },
+    "roots": {
+      "place": "Gathering Willow",
+      "inks": "bark brown, willow green, wheat gold, cornflower blue",
+      "setting": "a huge old willow whose trailing branches make a green room, with a very long wooden table underneath laid with a patchwork cloth, mismatched chairs and stools, bowls and pies, paper lanterns in the branches"
+    },
+    "thanks": {
+      "place": "Honeybee Orchard",
+      "inks": "apple green, honey gold, blossom white, bark brown",
+      "setting": "a sunny orchard of old fruit trees heavy with apples and pears, straw beehives on little stools, bees drifting about, ladders against the trunks, baskets of fruit left on doorsteps"
+    },
+    "screens": {
+      "place": "Firefly Arcade",
+      "inks": "night teal, firefly yellow, lantern magenta, charcoal",
+      "setting": "a games arcade inside a great hollow log at dusk, lit by hundreds of fireflies in glass lanterns, with wooden game tables, a puppet-theatre style magic-lantern show glowing on a stretched leaf, and a small brass clockwork beetle"
     }
   },
   "cast": {

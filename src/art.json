@@ -83,7 +83,35 @@
     ],
     "ratio": 1
   },
+  "badge-roots": {
+    "widths": [
+      200,
+      400
+    ],
+    "ratio": 1
+  },
+  "badge-screens": {
+    "widths": [
+      200,
+      400
+    ],
+    "ratio": 1
+  },
+  "badge-thanks": {
+    "widths": [
+      200,
+      400
+    ],
+    "ratio": 1
+  },
   "badge-warmups": {
+    "widths": [
+      200,
+      400
+    ],
+    "ratio": 1
+  },
+  "badge-wonder": {
     "widths": [
       200,
       400
@@ -146,7 +174,35 @@
     ],
     "ratio": 0.7467
   },
+  "hero-roots": {
+    "widths": [
+      600,
+      896
+    ],
+    "ratio": 0.7467
+  },
+  "hero-screens": {
+    "widths": [
+      600,
+      896
+    ],
+    "ratio": 0.7467
+  },
+  "hero-thanks": {
+    "widths": [
+      600,
+      896
+    ],
+    "ratio": 0.7467
+  },
   "hero-warmups": {
+    "widths": [
+      600,
+      896
+    ],
+    "ratio": 0.7467
+  },
+  "hero-wonder": {
     "widths": [
       600,
       896
@@ -413,6 +469,69 @@
     "ratio": 1.3393
   },
   "big-36": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-37": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-38": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-39": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-40": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-41": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-42": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-43": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-44": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "big-45": {
     "widths": [
       480,
       900
@@ -1336,6 +1455,27 @@
     ],
     "ratio": 1.3393
   },
+  "friends-44": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "friends-45": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "friends-46": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
   "future-01": {
     "widths": [
       480,
@@ -1575,6 +1715,48 @@
     "ratio": 1.3393
   },
   "future-35": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "future-36": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "future-37": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "future-38": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "future-39": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "future-40": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "future-41": {
     "widths": [
       480,
       900
@@ -1882,6 +2064,62 @@
     ],
     "ratio": 1.3393
   },
+  "lore-44": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "lore-45": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "lore-46": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "lore-47": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "lore-48": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "lore-49": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "lore-50": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "lore-51": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
   "remember-01": {
     "widths": [
       480,
@@ -2169,6 +2407,608 @@
     ],
     "ratio": 1.3393
   },
+  "remember-42": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "remember-43": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "remember-44": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "remember-45": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "remember-46": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-01": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-02": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-03": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-04": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-05": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-06": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-07": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-08": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-09": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-10": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-11": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-12": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-13": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-14": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-15": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-16": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-17": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-18": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-19": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-20": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-21": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-22": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-23": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-24": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-25": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-26": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "roots-27": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-01": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-02": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-03": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-04": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-05": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-06": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-07": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-08": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-09": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-10": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-11": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-12": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-13": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-14": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-15": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-16": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-17": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-18": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-19": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-20": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-21": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-22": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-23": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-24": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-25": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-26": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "screens-27": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-01": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-02": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-03": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-04": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-05": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-06": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-07": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-08": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-09": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-10": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-11": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-12": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-13": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-14": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-15": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-16": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-17": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-18": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-19": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-20": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-21": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-22": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-23": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-24": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-25": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-26": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "thanks-27": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
   "warmups-01": {
     "widths": [
       480,
@@ -2415,6 +3255,195 @@
     "ratio": 1.3393
   },
   "warmups-36": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-01": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-02": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-03": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-04": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-05": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-06": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-07": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-08": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-09": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-10": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-11": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-12": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-13": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-14": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-15": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-16": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-17": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-18": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-19": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-20": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-21": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-22": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-23": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-24": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-25": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-26": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "wonder-27": {
     "widths": [
       480,
       900
@@ -2807,6 +3836,41 @@
     "ratio": 1.3393
   },
   "you-and-me-56": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "you-and-me-57": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "you-and-me-58": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "you-and-me-59": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "you-and-me-60": {
+    "widths": [
+      480,
+      900
+    ],
+    "ratio": 1.3393
+  },
+  "you-and-me-61": {
     "widths": [
       480,
       900

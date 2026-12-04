@@ -98,7 +98,7 @@ export function AboutScreen({ onBack, onPlay, onHelp }: { onBack: () => void; on
             It’s saved on this device only.
           </li>
           <li>
-            <b>Pick a place in the wood.</b> Each of the nine places holds a different kind of question. Not sure? Tap{" "}
+            <b>Pick a place in the wood.</b> Each of the thirteen places holds a different kind of question. Not sure? Tap{" "}
             <i>Surprise me</i>.
           </li>
           <li>
@@ -131,7 +131,7 @@ export function AboutScreen({ onBack, onPlay, onHelp }: { onBack: () => void; on
 
       <section className="about-section" aria-labelledby="places">
         <h2 id="places" className="about-h2">
-          The nine places
+          The thirteen places
         </h2>
         <ul className="place-list">
           {PLACES.map((p) => (
