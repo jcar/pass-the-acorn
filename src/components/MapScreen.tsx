@@ -3,7 +3,9 @@ import { useEffect } from "react";
 import { MAP_SPOTS, PLACES, type Place } from "../data";
 import { Art } from "./Art";
 
-export function MapScreen({ onOpen, onAbout, who }: { onOpen: (p: Place) => void; onAbout: () => void; who: React.ReactNode }) {
+type Props = { onOpen: (p: Place) => void; onAbout: () => void; onHelp: () => void; who: React.ReactNode };
+
+export function MapScreen({ onOpen, onAbout, onHelp, who }: Props) {
   // Coming back from a long page shouldn't land halfway down the map.
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -16,9 +18,14 @@ export function MapScreen({ onOpen, onAbout, who }: { onOpen: (p: Place) => void
           <span className="misreg" data-text="Pass the Acorn">Pass the Acorn</span>
         </h1>
         <p className="map-sub">Pick a place in the wood.</p>
-        <button className="about-link" onClick={onAbout}>
-          How it works, and why
-        </button>
+        <p className="map-links">
+          <button className="about-link" onClick={onAbout}>
+            How it works, and why
+          </button>
+          <button className="about-link" onClick={onHelp}>
+            Need help?
+          </button>
+        </p>
       </header>
 
       <div className="map">

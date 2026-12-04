@@ -13,6 +13,7 @@ type Props = {
   seen: Set<string>;
   markSeen: (id: string) => void;
   nextDealNumber: () => number;
+  onHelp: () => void;
   tipRead: boolean;
   onTipRead: () => void;
   onBack: () => void;
@@ -22,7 +23,7 @@ type Props = {
 type Who = "kid" | "grownup";
 const other = (w: Who): Who => (w === "kid" ? "grownup" : "kid");
 
-export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, tipRead, onTipRead, onBack, initialCard }: Props) {
+export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, onHelp, tipRead, onTipRead, onBack, initialCard }: Props) {
   const [hand, setHand] = useState<Card[]>(() => (initialCard ? [initialCard] : deal(place, band, seen, nextDealNumber())));
   const [chosen, setChosen] = useState<Card | null>(initialCard ?? null);
   const tableRef = useRef<HTMLElement>(null);
@@ -146,7 +147,12 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
               <Turn kid={kid} answering={answering} caption={caption} />
 
               {chosen.depth === 3 && (
-                <p className="heavy-note">A deeper one. Listen first, and stay calm whatever comes up.</p>
+                <p className="heavy-note">
+                  A deeper one. Listen first, and stay calm whatever comes up.{" "}
+                  <button className="link-btn" onClick={onHelp}>
+                    If something serious comes up
+                  </button>
+                </p>
               )}
 
               <div className="followups">
@@ -192,6 +198,9 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
             Pass, deal three others
           </button>
         )}
+        <button className="about-link help-link" onClick={onHelp}>
+          Need help?
+        </button>
       </section>
     </div>
   );

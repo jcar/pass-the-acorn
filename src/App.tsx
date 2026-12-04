@@ -4,6 +4,7 @@ import { BANDS, PLACES, type Card, type Place } from "./data";
 import { activeKidOf, bandOf, useSaved } from "./store";
 import { AboutScreen } from "./components/AboutScreen";
 import { Art } from "./components/Art";
+import { HelpSheet } from "./components/HelpSheet";
 import { MapScreen } from "./components/MapScreen";
 import { PlaceScreen } from "./components/PlaceScreen";
 import { WhoSheet } from "./components/WhoSheet";
@@ -25,7 +26,13 @@ export function App() {
   const band = bandOf(saved) ?? linked?.card.age ?? null;
   const kid = activeKidOf(saved);
   const [about, setAbout] = useState(() => location.hash === "#about");
-  const [whoOpen, setWhoOpen] = useState(!band && !linked && !about);
+  const [helpOpen, setHelpOpen] = useState(() => location.hash === "#help");
+  const [whoOpen, setWhoOpen] = useState(!band && !linked && !about && !helpOpen);
+  const openHelp = useCallback(() => setHelpOpen(true), []);
+  const closeHelp = useCallback(() => {
+    if (location.hash === "#help") history.replaceState(null, "", location.pathname);
+    setHelpOpen(false);
+  }, []);
 
   // #about is linkable, so the page can be shared on its own.
   const showAbout = (on: boolean) => {
@@ -67,6 +74,7 @@ export function App() {
           <motion.main key="about" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <AboutScreen
               onBack={() => showAbout(false)}
+              onHelp={openHelp}
               onPlay={() => {
                 showAbout(false);
                 if (!band) setWhoOpen(true);
@@ -83,6 +91,7 @@ export function App() {
               seen={seen}
               markSeen={markSeen}
               nextDealNumber={nextDealNumber}
+              onHelp={openHelp}
               tipRead={saved.tipsRead.includes(place.id)}
               onTipRead={() => update((s) => ({ ...s, tipsRead: [...s.tipsRead, place.id] }))}
               onBack={() => {
@@ -95,13 +104,14 @@ export function App() {
           </motion.main>
         ) : (
           <motion.main key="map" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <MapScreen onOpen={(p) => (band ? setPlace(p) : setWhoOpen(true))} onAbout={() => showAbout(true)} who={who} />
+            <MapScreen onOpen={(p) => (band ? setPlace(p) : setWhoOpen(true))} onAbout={() => showAbout(true)} onHelp={openHelp} who={who} />
           </motion.main>
         )}
       </AnimatePresence>
       <AnimatePresence>
         {whoOpen && <WhoSheet saved={saved} update={update} forgetEverything={forgetEverything} onClose={() => setWhoOpen(false)} onAbout={() => showAbout(true)} />}
       </AnimatePresence>
+      <AnimatePresence>{helpOpen && <HelpSheet onClose={closeHelp} />}</AnimatePresence>
     </MotionConfig>
   );
 }

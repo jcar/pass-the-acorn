@@ -48,7 +48,7 @@ const WHY: Why[] = [
   },
 ];
 
-export function AboutScreen({ onBack, onPlay }: { onBack: () => void; onPlay: () => void }) {
+export function AboutScreen({ onBack, onPlay, onHelp }: { onBack: () => void; onPlay: () => void; onHelp: () => void }) {
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, []);
@@ -149,6 +149,11 @@ export function AboutScreen({ onBack, onPlay }: { onBack: () => void; onPlay: ()
             </li>
           ))}
         </ul>
+        <p className="about-aside">
+          <button className="about-link" onClick={onHelp}>
+            If something serious comes up: what to say, and who to call
+          </button>
+        </p>
         <p className="about-aside">Each place also opens with a short tip the first time you visit.</p>
       </section>
 

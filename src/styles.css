@@ -980,3 +980,63 @@ button {
 .about-foot p {
   margin: 0 0 6px;
 }
+
+/* ---------- Need help? ---------- */
+.map-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 22px;
+  margin: 2px 0 0;
+}
+.help-link {
+  margin-top: 26px;
+  color: var(--on-night-soft);
+}
+.heavy-note .link-btn {
+  color: var(--mustard);
+}
+.about-aside .about-link {
+  text-align: left;
+}
+.help {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.help-kid {
+  margin-bottom: 26px;
+  padding: 18px 18px 8px;
+  background: #fffaf0;
+  border: 2px solid var(--ink);
+  border-radius: var(--hand);
+  font-size: 1.1rem;
+}
+.help h3 {
+  margin: 22px 0 6px;
+  font-size: 1.08rem;
+}
+.help p {
+  margin: 0 0 12px;
+}
+.help ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.help li + li {
+  margin-top: 7px;
+}
+.help-lines {
+  list-style: none;
+  padding-left: 0 !important;
+}
+.help a {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.help .sheet-small a {
+  font-weight: 400;
+}
+.help a[href^="tel:"] {
+  white-space: nowrap;
+}
