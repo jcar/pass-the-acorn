@@ -6,7 +6,7 @@ A free conversation-prompt app for families. It takes a 522-card library and put
 
 - Every card has its own illustration, so it feels like a collectible storybook, not a stack of text.
 - Cards know their age band and depth, so a 6-year-old never draws a card written for a teenager.
-- Follow-ups open one at a time, the way the research says conversation works: back and forth, not a quiz.
+- Follow-ups for whoever is asking show as soon as the card turns over, so the grown-up reads them once and then looks up, and a kid who asks gets picture starters they can point at.
 - Turn-taking is a game mechanic (the acorn), not a rule someone has to remember.
 - Optional local profiles avoid repeats and remember who's at the table.
 
@@ -14,12 +14,12 @@ A free conversation-prompt app for families. It takes a 522-card library and put
 
 | House rule | What the app does |
 |---|---|
-| Use the follow-ups | Follow-ups open one at a time after the first answer, with a nudge to make up your own |
-| Take turns | The acorn passes after every card; sometimes the grown-up goes first |
-| The kid picks and can pass | The kid picks the place and the card. **Pass** is always visible and guilt-free (the acorn just rolls on), with no count shown |
+| Use the follow-ups | Follow-ups for the asker show with the card, with a nudge to make up your own. A kid asking also gets five picture starters (Why? / What happened next? / How did it feel? / Who was there? / Tell me more!) |
+| Take turns | The acorn passes after most cards; sometimes the grown-up goes first. A card's `swap` turns the question round for the second person, or keeps it to one answer |
+| The kid picks and can pass | The kid picks the place and the card. **None of these** and **Pass on this one** are always visible and guilt-free, with no count shown |
 | Listen, don't fix | The first time each place opens, a short note shows that place's tip ("Name what you hear and resist solving it") |
 | Tell your own stories | Family lore cards flip the roles: the kid asks and the grown-up answers |
-| Stay calm if something heavy comes up | Depth-3 cards carry a gentle reminder for the grown-up |
+| Stay calm if something heavy comes up | Depth-3 cards carry a gentle reminder for the grown-up. When the grown-up answers a depth-2 or 3 card: "Answer for real, at a size they can carry." |
 
 Left out on purpose, as in the library: grades, chores, behavior. No streaks, scores, or "you've answered 40 cards!" pressure.
 
@@ -61,9 +61,11 @@ Cast sheets are approved and live in `art/refs/cast/`. Every render that shows a
 2. **Pick.** Three face-down cards fan out (illustrated backs in that place's style). The kid taps one.
 3. **Flip.** The card flips to show its vignette, the prompt, and its depth (one to three acorns).
 4. **Acorn.** The acorn shows who answers first. It's usually the kid; about one card in four, the grown-up goes first. Family lore cards flip this: the kid reads the question to the grown-up.
-5. **Follow-ups.** "Dig a little deeper" opens follow-ups one at a time. After the last one: "Now make up your own."
-6. **Pass the acorn.** One tap hands the turn over and the other person answers the same card.
-7. **Next.** Back to three new cards in the same place, or back to the map. **Pass** is available at every step and just deals a new card.
+5. **Follow-ups.** The asker's follow-ups show under the card straight away, ending with "Then ask your own about what they said." A kid asking gets picture starters too.
+6. **Pass the acorn.** One tap hands the turn over. The other person answers the same card, or the card's turned-round `swap` question. Some cards have only one answer.
+7. **Next.** **Next card** deals three new cards in the same place. **Pass on this one** is there until the last answer, and **None of these** before a card is picked.
+8. **Lay it on the table.** Any card can open full-screen with nothing to press, the screen kept awake, and **Turn it around** to face the person across the table.
+9. **Put the acorn away.** After four finished cards, Hazel offers to stop ("That's a good sitting"), with **One more** beside it; she asks again every two cards after that. Stopping ends on one shared closing question. The count is never shown.
 
 ### Age and depth
 
@@ -89,12 +91,22 @@ Cast sheets are approved and live in `art/refs/cast/`. Every render that shows a
 
 IDs are permanent: art files and saved history key off them. New cards get new IDs and are never renumbered. `asker` is `kid` for Family lore and `grownup` for everything else.
 
-Two optional fields mark cards that aren't a plain question:
+Prompts are written in the asker's voice: "you" is whoever answers and "I" is whoever asks.
+
+`swap` says what happens when the acorn passes:
+
+- left out, or `"same"`: both answer the card as written. Most cards work both ways round
+- `"none"`: one answer only. Used for stories only the grown-up has (the day I came into your life), and for cards that would turn into the grown-up criticising the kid if turned round (what do I do that makes you mad?)
+- any other text: the question turned round for the second person, such as "What do you want to be when you grow up?" for a Family lore card about the grown-up's childhood
+
+Every Family lore card sets `swap` explicitly, and "You're the boss" cards are always `"none"`. The card's follow-ups go with its own words; a turned-round question gets the starters instead.
+
+Two more optional fields mark cards that aren't a plain question:
 
 - `kind`: one of `choice` (this or that), `guess` (guess first), `story` (tell the story), `draw`, `act`, `starter` (finish this), `checkin`, `ask` (the acorn holder makes up the questions) or `boss` (the kid runs the game). The card shows the kind's label, and a one-line "how to play" appears under the acorn. Labels and lines live in `KINDS` in `src/data.ts`.
 - `cue`: a line for this card that replaces the kind's "how to play".
 
-Every card has at least two follow-ups, and at least one that can't be answered yes or no. Edit the library through `scripts/content/lib.mjs`, which keeps the one-card-per-line layout.
+Every card has at least two follow-ups, and at least one that can't be answered yes or no. Edit the library through `scripts/content/lib.mjs`, which keeps the one-card-per-line layout. `npm run content:check` enforces these rules (plus prompt length, ids, bands, kinds and `swap`), and the deploy runs it before building.
 
 ## Art direction
 
@@ -126,6 +138,7 @@ The only thing sent to Gemini is prompt text, briefs, and reference images. The 
 - Pure static build. GitHub Actions builds and deploys to Pages on push to `main`
 - Mobile-first: one phone at a table is the main use. Works on tablets and desktop
 - Respects reduced-motion settings, and the cards stay readable at large text sizes
+- The rules of a card in play (turns, swaps, follow-ups, when to offer a rest) live in `src/play.ts` as plain functions and a reducer, tested with Vitest (`npm test`) alongside the deal and the card checker. The deploy runs the tests before building
 - No analytics, cookies, or third-party scripts at runtime
 
 ## Not in v1 (planned later)

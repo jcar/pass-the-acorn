@@ -2,7 +2,15 @@ import library from "../content/prompts.json";
 
 export type Band = "5-8" | "9-12" | "13+";
 export type Kind = "choice" | "guess" | "story" | "draw" | "act" | "starter" | "checkin" | "ask" | "boss";
-export type Card = { id: string; age: Band; depth: number; kind?: Kind; prompt: string; followUps: string[]; cue?: string };
+/**
+ * swap says what the second person answers once the acorn passes:
+ * - left out, or "same": the same words work both ways round, so both answer the card as written
+ * - "none": only one person answers (stories only a grown-up has, cards that would turn into criticism of the kid)
+ * - any other text: the question turned round for the other person, in the same voice as the prompt
+ * Prompts are written in the asker's voice: "you" is whoever answers and "I" is whoever asks.
+ */
+export type Swap = "none" | "same" | (string & {});
+export type Card = { id: string; age: Band; depth: number; kind?: Kind; prompt: string; followUps: string[]; cue?: string; swap?: Swap };
 
 /** Cards that aren't a plain question: the label printed on the card, and how to play it. */
 export const KINDS: Record<Kind, { label: string; how: string }> = {
@@ -79,7 +87,14 @@ const YOUNGER: Record<Band, Band | null> = { "5-8": null, "9-12": "5-8", "13+": 
  * younger mixed in less often. Early in a sitting it leans toward light cards, later toward
  * deeper ones, but any depth can turn up. Cards already seen are rare until the deck runs dry.
  */
-export function deal(place: Place, band: Band, seen: Set<string>, dealsSoFar: number, avoid: string[] = []): Card[] {
+export function deal(
+  place: Place,
+  band: Band,
+  seen: Set<string>,
+  dealsSoFar: number,
+  avoid: string[] = [],
+  rand: () => number = Math.random,
+): Card[] {
   const depthWeight = (d: number) =>
     dealsSoFar < 2 ? [1, 0.55, 0.25][d - 1] : dealsSoFar < 5 ? [1, 1, 0.6][d - 1] : [0.8, 1, 1][d - 1];
   const pool = place.cards
@@ -92,7 +107,7 @@ export function deal(place: Place, band: Band, seen: Set<string>, dealsSoFar: nu
   const hand: Card[] = [];
   while (hand.length < 3 && pool.length) {
     const total = pool.reduce((n, p) => n + p.w, 0);
-    let r = Math.random() * total;
+    let r = rand() * total;
     const i = pool.findIndex((p) => (r -= p.w) <= 0);
     hand.push(pool.splice(i < 0 ? pool.length - 1 : i, 1)[0].c);
   }
@@ -100,7 +115,7 @@ export function deal(place: Place, band: Band, seen: Set<string>, dealsSoFar: nu
 }
 
 /** Who holds the acorn first: usually the kid, about one card in four the grown-up. */
-export function firstAnswerer(place: Place): "kid" | "grownup" {
+export function firstAnswerer(place: Place, rand: () => number = Math.random): "kid" | "grownup" {
   if (place.asker === "kid") return "grownup";
-  return Math.random() < 0.25 ? "grownup" : "kid";
+  return rand() < 0.25 ? "grownup" : "kid";
 }

@@ -1,5 +1,6 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
 # The art pipeline never runs here: published art is committed in public/art/.
+# The card checker and tests run first, so a broken card or rule never reaches the live site.
 name: Deploy to GitHub Pages
 
 on:
@@ -26,6 +27,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run content:check
+      - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

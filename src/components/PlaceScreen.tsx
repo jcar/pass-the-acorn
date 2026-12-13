@@ -1,10 +1,13 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { hasArt, type Avatar } from "../art";
 import { ACCENT, deal, firstAnswerer, KINDS, type Band, type Card, type Place } from "../data";
+import { captionFor, currentTurn, isLastTurn, playReducer, questionsFor, startCard, startHand, turnsFor, type Who } from "../play";
 import type { Kid } from "../store";
 import { Acorn, Depth } from "./Acorn";
 import { Art } from "./Art";
+import { Starters } from "./Starters";
+import { TableMode } from "./TableMode";
 
 type Props = {
   place: Place;
@@ -17,19 +20,22 @@ type Props = {
   tipRead: boolean;
   onTipRead: () => void;
   onBack: () => void;
+  /** Counts a finished card toward the sitting; true when it's time to offer putting the acorn away. */
+  onCardDone: () => boolean;
+  onGoodnight: () => void;
   initialCard?: Card;
 };
 
-type Who = "kid" | "grownup";
-const other = (w: Who): Who => (w === "kid" ? "grownup" : "kid");
-
-export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, onHelp, tipRead, onTipRead, onBack, initialCard }: Props) {
-  const [hand, setHand] = useState<Card[]>(() => (initialCard ? [initialCard] : deal(place, band, seen, nextDealNumber())));
-  const [chosen, setChosen] = useState<Card | null>(initialCard ?? null);
+export function PlaceScreen(props: Props) {
+  const { place, band, kid, seen, markSeen, nextDealNumber, onHelp, tipRead, onTipRead, onBack, onCardDone, onGoodnight, initialCard } = props;
+  const [state, dispatch] = useReducer(playReducer, null, () =>
+    initialCard ? startCard(initialCard, turnsFor(initialCard, place, firstAnswerer(place))) : startHand(deal(place, band, seen, nextDealNumber())),
+  );
+  const { hand, chosen } = state;
+  const turn = currentTurn(state);
+  const [onTable, setOnTable] = useState(false);
+  const [resting, setResting] = useState(false);
   const tableRef = useRef<HTMLElement>(null);
-  const [first, setFirst] = useState<Who>("kid");
-  const [turn, setTurn] = useState<0 | 1>(0);
-  const [shown, setShown] = useState(0);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -37,43 +43,45 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
 
   // Bring the flipped card into view; the hero above it is tall on phones.
   useEffect(() => {
-    if (!chosen) return;
+    if (!chosen && !resting) return;
     const t = setTimeout(() => tableRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
     return () => clearTimeout(t);
-  }, [chosen]);
+  }, [chosen, resting]);
 
   const newHand = (avoid: string[]) => {
-    setChosen(null);
-    setTurn(0);
-    setShown(0);
-    setHand(deal(place, band, seen, nextDealNumber(), avoid));
+    // A shared #card= link has done its job once the next hand is dealt.
+    if (location.hash.startsWith("#card=")) history.replaceState(null, "", location.pathname);
+    dispatch({ type: "deal", hand: deal(place, band, seen, nextDealNumber(), avoid) });
   };
 
   const pick = (c: Card) => {
     markSeen(c.id);
-    setFirst(firstAnswerer(place));
-    setTurn(0);
-    setShown(0);
-    setChosen(c);
+    dispatch({ type: "pick", card: c, turns: turnsFor(c, place, firstAnswerer(place)) });
   };
 
-  const pass = () => {
+  const passOnCard = () => {
     if (chosen) markSeen(chosen.id);
     newHand(hand.map((c) => c.id));
   };
 
-  const answering = turn === 0 ? first : other(first);
-  const asker = answering === "kid" ? "the grown-up" : (kid?.name ?? "the kid");
+  const nextCard = () => {
+    if (!chosen) return;
+    if (onCardDone()) setResting(true);
+    else newHand([chosen.id]);
+  };
+
+  const oneMore = () => {
+    setResting(false);
+    newHand(chosen ? [chosen.id] : []);
+  };
+
+  const closeTable = useCallback(() => setOnTable(false), []);
+
   const kidName = kid?.name ?? "the kid";
+  const nameOf = (w: Who) => (w === "kid" ? kidName : "the grown-up");
+  const caption = turn && chosen ? captionFor(chosen, place, turn, state.step, state.turns.length, kidName) : "";
+  const asks = chosen && turn ? questionsFor(chosen, turn) : null;
   const how = chosen?.cue ?? (chosen?.kind ? KINDS[chosen.kind].how : null);
-  const caption =
-    chosen?.kind === "boss"
-      ? `${cap(kidName)} is the boss.`
-      : place.asker === "kid" && turn === 0
-      ? `${cap(kidName)} asks. The grown-up answers.`
-      : turn === 0
-        ? `${answering === "kid" ? cap(kidName) : "The grown-up"} goes first.`
-        : `Now ${answering === "kid" ? kidName : "the grown-up"}.`;
 
   return (
     <div className="place" style={{ "--accent": ACCENT[place.id] } as React.CSSProperties}>
@@ -109,7 +117,9 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
 
       <section className="table" aria-live="polite" ref={tableRef}>
         <AnimatePresence mode="popLayout">
-          {!chosen ? (
+          {resting ? (
+            <Rest key="rest" kid={kid} onAway={onGoodnight} onMore={oneMore} />
+          ) : !chosen || !turn ? (
             <motion.div key={hand.map((c) => c.id).join()} className="fan-wrap" exit={{ opacity: 0 }}>
               <p className="fan-hint">Pick a card.</p>
               <div className="fan">
@@ -130,6 +140,11 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
                   </motion.button>
                 ))}
               </div>
+              <div className="fan-foot">
+                <button className="btn btn-ghost" onClick={passOnCard}>
+                  None of these
+                </button>
+              </div>
             </motion.div>
           ) : (
             <motion.div key={chosen.id} className="play" exit={{ opacity: 0, y: 30 }}>
@@ -143,13 +158,21 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
                   <div className="face face-back">
                     <CardBack place={place} depth={chosen.depth} />
                   </div>
-                  <CardFront place={place} card={chosen} />
+                  <CardFront place={place} card={chosen} prompt={turn.prompt} />
                 </motion.div>
               </motion.div>
 
-              <Turn kid={kid} answering={answering} caption={caption} />
+              <button className="link-btn table-link" onClick={() => setOnTable(true)}>
+                Lay it on the table
+              </button>
 
-              {how && <p className="how-note">{how}</p>}
+              <TurnSeats kid={kid} answering={turn.answering} caption={caption} />
+
+              {how && state.step === 0 && <p className="how-note">{how}</p>}
+
+              {turn.answering === "grownup" && chosen.depth >= 2 && (
+                <p className="grownup-note">Answer for real, at a size they can carry.</p>
+              )}
 
               {chosen.depth === 3 && (
                 <p className="heavy-note">
@@ -160,58 +183,52 @@ export function PlaceScreen({ place, band, kid, seen, markSeen, nextDealNumber, 
                 </p>
               )}
 
-              <div className="followups">
-                {shown > 0 && <p className="followups-label">Follow-up for {asker} to ask</p>}
-                <AnimatePresence initial={false}>
-                  {chosen.followUps.slice(0, shown).map((f) => (
-                    <motion.p key={f} className="followup" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
-                      {f}
-                    </motion.p>
-                  ))}
-                  {shown >= chosen.followUps.length && shown > 0 && (
-                    <motion.p key="own" className="followup followup-own" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      Now ask your own follow-up about what they said.
-                    </motion.p>
-                  )}
+              {asks && (
+                <AnimatePresence mode="wait">
+                  <motion.div key={state.step} className="followups" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                    <p className="followups-label">For {nameOf(turn.asking)} to ask</p>
+                    {asks.followUps.map((f) => (
+                      <p key={f} className="followup">
+                        {f}
+                      </p>
+                    ))}
+                    {asks.starters && <Starters />}
+                    <p className="followup followup-own">Then ask your own about what they said.</p>
+                  </motion.div>
                 </AnimatePresence>
-                {shown < chosen.followUps.length && (
-                  <button className="btn btn-quiet" onClick={() => setShown((n) => n + 1)}>
-                    {shown === 0 ? "Show a follow-up question" : "Show another follow-up"}
-                  </button>
-                )}
-              </div>
+              )}
 
               <div className="actions">
-                {turn === 0 ? (
-                  <button className="btn btn-acorn" onClick={() => setTurn(1)}>
-                    <Acorn size={20} /> Pass the acorn
+                {isLastTurn(state) ? (
+                  <button className="btn btn-acorn" onClick={nextCard}>
+                    Next card
                   </button>
                 ) : (
-                  <button className="btn btn-acorn" onClick={() => newHand([chosen.id])}>
-                    Three new cards
+                  <button className="btn btn-acorn" onClick={() => dispatch({ type: "passAcorn" })}>
+                    <Acorn size={20} /> Pass the acorn
                   </button>
                 )}
-                <button className="btn btn-ghost" onClick={pass}>
-                  Pass
-                </button>
+                {/* Whoever answers first can always pass, and a passed card doesn't count toward the sitting. */}
+                {state.step === 0 && (
+                  <button className="btn btn-ghost" onClick={passOnCard}>
+                    Pass on this one
+                  </button>
+                )}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-        {!chosen && (
-          <button className="btn btn-ghost pass-fan" onClick={pass}>
-            Pass, deal three others
-          </button>
-        )}
         <button className="about-link help-link" onClick={onHelp}>
           Need help?
         </button>
       </section>
+
+      <AnimatePresence>
+        {onTable && chosen && turn && <TableMode place={place} card={chosen} prompt={turn.prompt} caption={caption} onClose={closeTable} />}
+      </AnimatePresence>
     </div>
   );
 }
-
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function CardBack({ place, depth }: { place: Place; depth: number }) {
   return (
@@ -226,7 +243,7 @@ function CardBack({ place, depth }: { place: Place; depth: number }) {
   );
 }
 
-function CardFront({ place, card }: { place: Place; card: Card }) {
+function CardFront({ place, card, prompt }: { place: Place; card: Card; prompt: string }) {
   return (
     <article className="face face-front card-front">
       <div className="vignette">
@@ -241,12 +258,16 @@ function CardFront({ place, card }: { place: Place; card: Card }) {
         <Depth depth={card.depth} />
       </div>
       {card.kind && <p className="kind-tag">{KINDS[card.kind].label}</p>}
-      <h2 className="prompt">{card.prompt}</h2>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.h2 key={prompt} className="prompt" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+          {prompt}
+        </motion.h2>
+      </AnimatePresence>
     </article>
   );
 }
 
-function Turn({ kid, answering, caption }: { kid: Kid | null; answering: Who; caption: string }) {
+function TurnSeats({ kid, answering, caption }: { kid: Kid | null; answering: Who; caption: string }) {
   const seat = (who: Who, avatar: Avatar, label: string) => (
     <div className={`seat ${answering === who ? "seat-on" : ""}`}>
       <div className="seat-acorn">
@@ -275,5 +296,26 @@ function Turn({ kid, answering, caption }: { kid: Kid | null; answering: Who; ca
       </div>
       <p className="turn-caption">{caption}</p>
     </div>
+  );
+}
+
+/** Hazel offers to stop while it still feels good. Stopping is the big button; one more is always there. */
+function Rest({ kid, onAway, onMore }: { kid: Kid | null; onAway: () => void; onMore: () => void }) {
+  return (
+    <motion.div className="rest" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+      <Art id="avatar-hazel" sizes="120px" className="rest-hazel" eager />
+      <h2 className="rest-title">That's a good sitting.</h2>
+      <p className="rest-body">
+        You could stop here, while it still feels good{kid ? `, ${kid.name}` : ""}. The acorn will be here next time.
+      </p>
+      <div className="actions">
+        <button className="btn btn-acorn" onClick={onAway}>
+          <Acorn size={20} /> Put the acorn away
+        </button>
+        <button className="btn btn-ghost" onClick={onMore}>
+          One more
+        </button>
+      </div>
+    </motion.div>
   );
 }

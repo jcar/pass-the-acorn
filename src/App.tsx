@@ -1,8 +1,10 @@
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { BANDS, PLACES, type Card, type Place } from "./data";
+import { restDue } from "./play";
 import { activeKidOf, bandOf, useSaved } from "./store";
 import { AboutScreen } from "./components/AboutScreen";
+import { Goodnight } from "./components/Goodnight";
 import { Art } from "./components/Art";
 import { HelpSheet } from "./components/HelpSheet";
 import { MapScreen } from "./components/MapScreen";
@@ -54,6 +56,23 @@ export function App() {
   const deals = useRef(0);
   const nextDealNumber = useCallback(() => deals.current++, []);
 
+  // A sitting: how many cards have been finished, and when Hazel last offered to stop. Never shown as a number.
+  const sitting = useRef<{ done: number; offeredAt: number | null }>({ done: 0, offeredAt: null });
+  const [goodnight, setGoodnight] = useState(false);
+  const onCardDone = useCallback(() => {
+    const s = sitting.current;
+    s.done += 1;
+    if (!restDue(s.done, s.offeredAt)) return false;
+    s.offeredAt = s.done;
+    return true;
+  }, []);
+  const startNewSitting = () => {
+    sitting.current = { done: 0, offeredAt: null };
+    deals.current = 0;
+    setGoodnight(false);
+    setPlace(null);
+  };
+
   const who = (
     <button className="who" onClick={() => setWhoOpen(true)} aria-label="Who's at the table">
       {kid ? (
@@ -70,7 +89,11 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait">
-        {about ? (
+        {goodnight ? (
+          <motion.main key="goodnight" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <Goodnight onDone={startNewSitting} />
+          </motion.main>
+        ) : about ? (
           <motion.main key="about" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <AboutScreen
               onBack={() => showAbout(false)}
@@ -94,6 +117,12 @@ export function App() {
               onHelp={openHelp}
               tipRead={saved.tipsRead.includes(place.id)}
               onTipRead={() => update((s) => ({ ...s, tipsRead: [...s.tipsRead, place.id] }))}
+              onCardDone={onCardDone}
+              onGoodnight={() => {
+                if (location.hash) history.replaceState(null, "", location.pathname);
+                setLinked(null);
+                setGoodnight(true);
+              }}
               onBack={() => {
                 if (location.hash) history.replaceState(null, "", location.pathname);
                 setLinked(null);

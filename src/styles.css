@@ -337,8 +337,9 @@ button {
   border-radius: 14px;
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
 }
-.pass-fan {
-  margin-top: 6px;
+.fan-foot {
+  display: flex;
+  justify-content: center;
 }
 
 .card-back {
@@ -1089,4 +1090,166 @@ button {
 .kinds dd {
   margin: 0;
   font-size: 0.95rem;
+}
+
+/* ---------- Turns, starters and the table (phase 1–2) ---------- */
+.table-link {
+  min-height: 44px;
+  margin-top: 10px;
+  color: var(--on-night-soft);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.grownup-note {
+  margin: 10px 0 0;
+  max-width: 32ch;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--on-night-soft);
+}
+
+.starters {
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.starter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 14px 6px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--hand);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+.starter-icon {
+  flex: none;
+}
+
+.table-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--night);
+  overflow: auto;
+}
+.table-mode:focus {
+  outline: none;
+}
+.table-card {
+  width: min(100%, 560px);
+  padding: 14px 18px 20px;
+  background-color: var(--card-paper);
+  color: var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.table-card-art {
+  width: min(62%, 300px);
+  margin: 0 auto;
+}
+.table-prompt {
+  margin: 10px 2px 0;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 8.5vw, 2.8rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.table-caption {
+  margin: 12px 2px 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: color-mix(in srgb, var(--accent) 75%, var(--ink));
+}
+.table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.rest {
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 0 0;
+}
+.rest-hazel {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--night), 0 0 0 6px var(--mustard);
+}
+.rest-title {
+  margin: 18px 0 6px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--paper);
+}
+.rest-body {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 1.08rem;
+}
+
+.goodnight {
+  text-align: center;
+}
+.goodnight-art {
+  width: 100%;
+  height: min(46dvh, 110vw);
+  object-fit: cover;
+  object-position: 50% 40%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+.goodnight-body {
+  margin-top: -36px;
+  padding: 0 20px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.goodnight-acorn {
+  position: relative;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.4));
+}
+.goodnight-title {
+  margin: 12px 0 14px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.3rem;
+  line-height: 1.05;
+}
+.goodnight-lede {
+  margin: 0;
+  color: var(--on-night-soft);
+}
+.goodnight-question {
+  margin: 6px 0 26px;
+  max-width: 22ch;
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--paper);
 }

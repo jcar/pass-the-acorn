@@ -106,14 +106,25 @@ export function AboutScreen({ onBack, onPlay, onHelp }: { onBack: () => void; on
             <Depth depth={1} size={15} /> is light, <Depth depth={3} size={15} /> is deep.
           </li>
           <li>
-            <b>Whoever has the acorn answers.</b> Then tap <i>Pass the acorn</i> and the other person answers the same
-            card. Usually the kid goes first, sometimes you do. At Badger’s Burrow the kid asks and you answer.
+            <b>Whoever has the acorn answers.</b> Then tap <i>Pass the acorn</i> and the other person answers. Usually
+            the kid goes first, sometimes you do. Some cards turn the question round for the second person, and a few
+            are for one of you only. At Badger’s Burrow the kid asks and you answer.
           </li>
           <li>
-            <b>Keep it going.</b> Tap <i>Show a follow-up question</i> for ideas, then ask your own about what they said.
+            <b>Keep it going.</b> Under the card are follow-up questions for whoever is asking. When the kid asks, there
+            are pictures of simple questions to point at, too. Then ask your own about what they said.
           </li>
           <li>
-            <b>Anyone can pass.</b> Nobody has to answer a card. Tap <i>Pass</i> for three new ones.
+            <b>Anyone can pass.</b> Nobody has to answer a card. Tap <i>None of these</i> for three new ones, or{" "}
+            <i>Pass on this one</i> once it’s turned over.
+          </li>
+          <li>
+            <b>Put the phone down.</b> Tap <i>Lay it on the table</i> for a big card with nothing to press, and{" "}
+            <i>Turn it around</i> so the person across from you can read it.
+          </li>
+          <li>
+            <b>Stop while it’s good.</b> After a few cards, Hazel offers to put the acorn away. One more is always
+            fine.
           </li>
         </ol>
         <h3 className="about-h3">Cards with a label</h3>
