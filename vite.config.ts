@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Served from https://jcar.github.io/pass-the-acorn/
+// Served from https://passtheacorn.com/
 export default defineConfig({
-  base: "/pass-the-acorn/",
+  base: "/",
   plugins: [react()],
 });

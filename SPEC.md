@@ -1,6 +1,6 @@
 # Pass the Acorn — v1 spec
 
-A free conversation-prompt app for families. It takes a 522-card library and puts it in an illustrated woodland world. Static site on GitHub Pages at `jcar.github.io/pass-the-acorn`. No accounts, no tracking, no ads.
+A free conversation-prompt app for families. It takes a 522-card library and puts it in an illustrated woodland world. Static site on GitHub Pages at `passtheacorn.com`. No accounts, no tracking, no ads.
 
 ## What makes it better than a paper deck
 
