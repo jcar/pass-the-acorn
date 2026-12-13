@@ -42,6 +42,23 @@ describe("playersOf", () => {
     expect(playersOf({ kids: [sam], table: [{ id: "k", kind: "kid", kidId: "s1" }, { id: "g", kind: "grownup", name: "" }] })[1].avatar).toBe("olwen");
   });
 
+  it("gives everyone at a full table of six their own animal", () => {
+    const rosa: Kid = { id: "r1", name: "Rosa", band: "9-12", avatar: "hazel", seen: [] };
+    const sami: Kid = { ...sam, avatar: "pip" };
+    const players = playersOf({
+      kids: [maya, sami, rosa],
+      table: [
+        { id: "a", kind: "kid", kidId: "m1" },
+        { id: "b", kind: "grownup", name: "" },
+        { id: "c", kind: "kid", kidId: "s1" },
+        { id: "d", kind: "grownup", name: "" },
+        { id: "e", kind: "kid", kidId: "r1" },
+        { id: "f", kind: "grownup", name: "" },
+      ],
+    });
+    expect(new Set(players.map((p) => p.avatar)).size).toBe(6);
+  });
+
   it("names grown-ups by nickname, or numbers the unnamed ones, in seat order", () => {
     const players = playersOf({
       kids: [maya, sam],

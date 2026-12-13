@@ -2,6 +2,9 @@
 // src/art.json (the manifest the app reads to know which images exist and at what widths).
 //
 //   npm run art:publish
+//   npm run art:publish -- --only avatar-thistle,hero-goodnight
+//       publish just these ids, keeping every other published image and manifest entry; use this on a
+//       machine whose art/_raw/ doesn't hold every render, since a full publish rebuilds public/art/ from it
 //
 // What to publish is set in art/publish.json:
 //   { "sources": [{ "dir": "world" }, { "dir": "cards-pro" }], "picks": { "hero-day": 2 } }
@@ -10,6 +13,7 @@
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { RAW, ROOT } from "./lib.mjs";
 
@@ -70,9 +74,11 @@ async function publishOne(id, file) {
   return { widths, ratio: +(meta.width / meta.height).toFixed(4) };
 }
 
-await rm(OUT, { recursive: true, force: true });
+const only = parseArgs({ options: { only: { type: "string" } } }).values.only?.split(",");
+const MANIFEST = path.join(ROOT, "src/art.json");
+const manifest = only ? JSON.parse(await readFile(MANIFEST, "utf8")) : {};
+if (!only) await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
-const manifest = {};
 for (const { dir } of config.sources) {
   const full = path.join(RAW, dir);
   if (!existsSync(full)) {
@@ -80,7 +86,7 @@ for (const { dir } of config.sources) {
     continue;
   }
   const files = (await readdir(full)).filter((f) => /--v\d+\.(png|jpg)$/.test(f));
-  const ids = [...new Set(files.map((f) => f.split("--v")[0]))];
+  const ids = [...new Set(files.map((f) => f.split("--v")[0]))].filter((id) => !only || only.includes(id));
   for (const id of ids) {
     const v = config.picks?.[id] ?? 1;
     const file = files.find((f) => f.startsWith(`${id}--v${v}.`));
@@ -92,5 +98,10 @@ for (const { dir } of config.sources) {
   }
   console.log(`  ✓ ${dir}: ${ids.length} images`);
 }
-await writeFile(path.join(ROOT, "src/art.json"), JSON.stringify(manifest, null, 2) + "\n");
-console.log(`Published ${Object.keys(manifest).length} images to public/art/ and wrote src/art.json`);
+const missing = only?.filter((id) => !(id in manifest)) ?? [];
+if (missing.length) {
+  console.error(`Not found in art/_raw/: ${missing.join(", ")}`);
+  process.exitCode = 1;
+}
+await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
+console.log(`${only ? `Published ${only.length} of` : "Published"} ${Object.keys(manifest).length} images to public/art/ and wrote src/art.json`);

@@ -3876,5 +3876,19 @@
       900
     ],
     "ratio": 1.3393
+  },
+  "avatar-thistle": {
+    "widths": [
+      120,
+      240
+    ],
+    "ratio": 1
+  },
+  "hero-goodnight": {
+    "widths": [
+      600,
+      896
+    ],
+    "ratio": 0.7467
   }
 }
