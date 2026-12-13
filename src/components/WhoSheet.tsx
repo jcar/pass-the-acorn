@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AVATAR_NAMES, AVATARS, type Avatar } from "../art";
 import { BANDS, type Band } from "../data";
-import { bandOf, type Saved } from "../store";
+import { MAX_SEATS, newId, playersOf, tableReady, type Saved, type SeatDef } from "../store";
 import { Art } from "./Art";
 
 type Props = {
@@ -13,21 +13,46 @@ type Props = {
   onAbout: () => void;
 };
 
+/**
+ * Who's at the table. The first time it's one kid and one grown-up, and picking the kid's age is all it takes.
+ * Anyone can add more kids (by nickname, so their cards don't repeat) and more grown-ups, up to six in all.
+ */
 export function WhoSheet({ saved, update, forgetEverything, onClose, onAbout }: Props) {
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState<null | "kid" | "new-kid">(null);
   const [confirmForget, setConfirmForget] = useState(false);
-  const band = bandOf(saved);
+  const players = playersOf(saved);
+  const ready = tableReady(players);
   const ref = useRef<HTMLDivElement>(null);
+  const firstTime = saved.kids.length === 0 && !ready;
+  const kidSeats = saved.table.filter((s) => s.kind === "kid");
+  const full = saved.table.length >= MAX_SEATS;
 
+  // Focus the sheet once when it opens; doing it on every render would pull focus out of a nickname box mid-word.
   useEffect(() => {
     ref.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && band && onClose();
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && ready && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [band, onClose]);
+  }, [ready, onClose]);
+
+  const setTable = (fn: (t: SeatDef[]) => SeatDef[]) => update((s) => ({ ...s, table: fn(s.table) }));
+
+  /** Seats a kid. If the only kid so far is the blank first-run one, this kid takes their place. */
+  const seatKid = (seat: SeatDef) =>
+    setTable((t) => {
+      const kids = t.filter((s) => s.kind === "kid");
+      const blank = kids.length === 1 && !("kidId" in kids[0]) && kids[0].kind === "kid" && !kids[0].band ? kids[0] : null;
+      return blank ? t.map((s) => (s === blank ? seat : s)) : [...t, seat];
+    });
+
+  const seatedKidIds = new Set(saved.table.flatMap((s) => ("kidId" in s ? [s.kidId] : [])));
+  const unseated = saved.kids.filter((k) => !seatedKidIds.has(k.id));
+  const hasBandKid = kidSeats.some((s) => !("kidId" in s));
 
   return (
-    <div className="sheet-backdrop" onClick={() => band && onClose()}>
+    <div className="sheet-backdrop" onClick={() => ready && onClose()}>
       <motion.div
         ref={ref}
         tabIndex={-1}
@@ -44,71 +69,129 @@ export function WhoSheet({ saved, update, forgetEverything, onClose, onAbout }: 
         <h2 id="who-title" className="sheet-title">
           Who's at the table?
         </h2>
-        {saved.kids.length === 0 && !band && (
+        {firstTime && (
           <p className="sheet-intro">
-            Conversation cards for a kid and a grown-up.{" "}
+            Conversation cards for a kid and a grown-up, or a whole table.{" "}
             <button className="link-btn" onClick={onAbout}>
               New here? See how it works.
             </button>
           </p>
         )}
 
-        {saved.kids.length > 0 && (
-          <div className="kid-list" role="radiogroup" aria-label="Who's picking">
-            {saved.kids.map((k) => (
-              <button
-                key={k.id}
-                role="radio"
-                aria-checked={saved.activeKid === k.id}
-                className="kid-row"
-                onClick={() => update((s) => ({ ...s, activeKid: k.id }))}
-              >
-                <Art id={`avatar-${k.avatar}`} sizes="48px" className="kid-avatar" />
-                <span className="kid-name">{k.name}</span>
-                <span className="kid-band">{BANDS.find((b) => b.id === k.band)?.label}</span>
-              </button>
-            ))}
-            <button
-              role="radio"
-              aria-checked={saved.activeKid === null}
-              className="kid-row"
-              onClick={() => update((s) => ({ ...s, activeKid: null }))}
-            >
-              <span className="kid-avatar kid-avatar-none" aria-hidden="true" />
-              <span className="kid-name">Someone else</span>
-            </button>
-          </div>
-        )}
+        <ul className="seat-list">
+          {saved.table.map((seat) => {
+            const p = players.find((x) => x.id === seat.id);
+            const remove = saved.table.length > 2 || (seat.kind === "kid" && "kidId" in seat) ? () => setTable((t) => t.filter((s) => s.id !== seat.id)) : null;
+            if (seat.kind === "grownup") {
+              return (
+                <li key={seat.id} className="seat-row">
+                  <Art id={`avatar-${p?.avatar ?? "bramble"}`} sizes="48px" className="kid-avatar" />
+                  <input
+                    className="seat-name"
+                    value={seat.name}
+                    placeholder={p?.label ?? "Grown-up"}
+                    aria-label="Grown-up's nickname (optional)"
+                    maxLength={16}
+                    autoComplete="off"
+                    onChange={(e) => setTable((t) => t.map((s) => (s.id === seat.id ? { ...seat, name: e.target.value } : s)))}
+                  />
+                  {remove && <RemoveButton label={p?.label ?? "grown-up"} onClick={remove} />}
+                </li>
+              );
+            }
+            if ("kidId" in seat) {
+              return (
+                <li key={seat.id} className="seat-row">
+                  <Art id={`avatar-${p?.avatar ?? "hazel"}`} sizes="48px" className="kid-avatar" />
+                  <span className="kid-name">{p?.label}</span>
+                  <span className="kid-band">{BANDS.find((b) => b.id === p?.band)?.label}</span>
+                  {remove && <RemoveButton label={p?.label ?? "kid"} onClick={remove} />}
+                </li>
+              );
+            }
+            return (
+              <li key={seat.id} className="seat-row seat-row-band">
+                <fieldset className="field">
+                  <legend>{kidSeats.length > 1 ? "How old is the kid without a nickname?" : "How old is the kid picking cards?"}</legend>
+                  <BandChips value={seat.band} onChange={(b) => setTable((t) => t.map((s) => (s.id === seat.id ? { ...seat, band: b } : s)))} />
+                </fieldset>
+                {remove && <RemoveButton label="the kid" onClick={remove} />}
+              </li>
+            );
+          })}
+        </ul>
 
-        {!saved.activeKid && !adding && (
-          <fieldset className="field">
-            <legend>How old is the kid picking cards?</legend>
-            <BandChips value={saved.band} onChange={(b) => update((s) => ({ ...s, band: b }))} />
-          </fieldset>
-        )}
-
-        {adding ? (
+        {adding === "new-kid" ? (
           <AddKid
-            onCancel={() => setAdding(false)}
-            onAdd={(name, kidBand, avatar) => {
-              const id = Math.random().toString(36).slice(2, 9);
-              update((s) => ({ ...s, kids: [...s.kids, { id, name, band: kidBand, avatar, seen: [] }], activeKid: id }));
-              setAdding(false);
+            onCancel={() => setAdding(null)}
+            onAdd={(name, band, avatar) => {
+              const id = newId();
+              update((s) => ({ ...s, kids: [...s.kids, { id, name, band, avatar, seen: [] }] }));
+              seatKid({ id: newId(), kind: "kid", kidId: id });
+              setAdding(null);
             }}
           />
+        ) : adding === "kid" ? (
+          <div className="add-form" role="group" aria-label="Add a kid">
+            {unseated.length > 0 && (
+              <div className="kid-list">
+                {unseated.map((k) => (
+                  <button
+                    key={k.id}
+                    className="kid-row"
+                    onClick={() => {
+                      seatKid({ id: newId(), kind: "kid", kidId: k.id });
+                      setAdding(null);
+                    }}
+                  >
+                    <Art id={`avatar-${k.avatar}`} sizes="48px" className="kid-avatar" />
+                    <span className="kid-name">{k.name}</span>
+                    <span className="kid-band">{BANDS.find((b) => b.id === k.band)?.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="add-actions">
+              <button className="btn btn-ghost" onClick={() => setAdding(null)}>
+                Cancel
+              </button>
+              {!hasBandKid && (
+                <button
+                  className="btn btn-ghost"
+                  onClick={() => {
+                    seatKid({ id: newId(), kind: "kid", band: null });
+                    setAdding(null);
+                  }}
+                >
+                  Just an age
+                </button>
+              )}
+              <button className="btn btn-acorn" onClick={() => setAdding("new-kid")}>
+                New kid
+              </button>
+            </div>
+          </div>
         ) : (
-          <button className="btn btn-quiet add-kid" onClick={() => setAdding(true)}>
-            Add a kid
-          </button>
+          !full && (
+            <div className="add-seats">
+              <button className="btn btn-quiet" onClick={() => (saved.kids.length || hasBandKid ? setAdding("kid") : setAdding("new-kid"))}>
+                + Kid
+              </button>
+              <button className="btn btn-quiet" onClick={() => setTable((t) => [...t, { id: newId(), kind: "grownup", name: "" }])}>
+                + Grown-up
+              </button>
+            </div>
+          )
         )}
 
         <p className="sheet-small">
-          Adding kids is optional. It keeps track of the cards each one has seen, so they don't repeat. It's saved on
-          this device only.
+          A kid with a nickname gets cards that don't repeat, even across sittings. Everything here is saved on this device
+          only.
         </p>
+        {!ready && !firstTime && <p className="sheet-small sheet-warn">Add a kid and a grown-up to play.</p>}
 
         <div className="sheet-foot">
-          {(saved.kids.length > 0 || saved.band) &&
+          {(saved.kids.length > 0 || ready) &&
             (confirmForget ? (
               <button
                 className="btn btn-ghost danger"
@@ -124,12 +207,20 @@ export function WhoSheet({ saved, update, forgetEverything, onClose, onAbout }: 
                 Forget everything
               </button>
             ))}
-          <button className="btn btn-acorn" disabled={!band} onClick={onClose}>
+          <button className="btn btn-acorn" disabled={!ready} onClick={onClose}>
             Done
           </button>
         </div>
       </motion.div>
     </div>
+  );
+}
+
+function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button className="seat-remove" onClick={onClick} aria-label={`Remove ${label} from the table`}>
+      <span aria-hidden="true">×</span>
+    </button>
   );
 }
 

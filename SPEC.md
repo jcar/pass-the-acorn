@@ -67,6 +67,14 @@ Cast sheets are approved and live in `art/refs/cast/`. Every render that shows a
 8. **Lay it on the table.** Any card can open full-screen with nothing to press, the screen kept awake, and **Turn it around** to face the person across the table.
 9. **Put the acorn away.** After four finished cards, Hazel offers to stop ("That's a good sitting"), with **One more** beside it; she asks again every two cards after that. Stopping ends on one shared closing question. The count is never shown.
 
+### The table
+
+- Two people, one kid and one grown-up, is the classic game, and plays exactly as described above. A test replays every card in the library at a two-person table against the original two-person rules.
+- Up to six can sit at the table, in any mix, as long as there's at least one kid and one grown-up. Grown-ups can have a nickname ("Dad", "Gran"); unnamed ones are "the grown-up", then "grown-up 2".
+- **Picking.** Kids with an age take turns picking, in seat order; the turn moves on with each finished card. Cards come from the picker's age band. If a younger kid is at the table, depth-3 cards are left out.
+- **Answering.** Everyone who can answer a card does, one at a time. The picker goes first (a grown-up about one card in four; always a grown-up at Badger's Burrow). *Pass the acorn* sends it to the next person round the table who hasn't answered; with three or more, tapping someone's seat passes it to them instead. Anyone who'd rather not answer just passes it on. *Next card* ends a card early.
+- **One-way cards.** A card's own words are for the side it was written for, and its turned-round words (`swap`) for the other side. `none` cards are answered only by the side they're written for. Whoever passed the acorn asks, unless the words need someone else: the card's own words are asked by the other side, and turned-round words by the card's own side. That keeps a sibling from asking a sibling "What do I do that makes you mad?".
+
 ### Age and depth
 
 - **Age band** (5–8, 9–12, 13+) filters the deck. Without profiles, a one-tap picker sits on the map ("Who's here?"). Cards from one band younger are mixed in at a lower rate, since most prompts also work one band up.
@@ -75,9 +83,9 @@ Cast sheets are approved and live in `art/refs/cast/`. Every render that shows a
 ### Profiles (optional, on-device only)
 
 - Add a kid with a nickname, age band, and the animal they pick as their avatar. No birthdays, no last names, no photos.
-- Remembers which cards each kid has seen or passed and avoids repeats until the deck runs out.
+- Remembers which cards each kid has seen or passed and avoids repeats until the deck runs out. With several kids at the table, a card picked counts as seen for all of them.
 - Stored in `localStorage` on the device only. "Forget everything" is one tap in settings.
-- With no profiles, nothing is stored except the last age band picked.
+- With no profiles, nothing is stored except who's at the table: the age picked and any grown-ups' nicknames. Saved data from before tables is carried over on first load.
 
 ## Data
 
@@ -138,7 +146,7 @@ The only thing sent to Gemini is prompt text, briefs, and reference images. The 
 - Pure static build. GitHub Actions builds and deploys to Pages on push to `main`
 - Mobile-first: one phone at a table is the main use. Works on tablets and desktop
 - Respects reduced-motion settings, and the cards stay readable at large text sizes
-- The rules of a card in play (turns, swaps, follow-ups, when to offer a rest) live in `src/play.ts` as plain functions and a reducer, tested with Vitest (`npm test`) alongside the deal and the card checker. The deploy runs the tests before building
+- The rules of a card in play (who answers, who asks, swaps, follow-ups, when to offer a rest) live in `src/play.ts`, and who's at the table in `src/store.ts`, as plain functions and a reducer, tested with Vitest (`npm test`) alongside the deal and the card checker. The deploy runs the tests before building
 - No analytics, cookies, or third-party scripts at runtime
 
 ## Not in v1 (planned later)

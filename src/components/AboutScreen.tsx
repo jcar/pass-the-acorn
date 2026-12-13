@@ -95,20 +95,21 @@ export function AboutScreen({ onBack, onPlay, onHelp }: { onBack: () => void; on
         <ol className="steps">
           <li>
             <b>Say who’s at the table.</b> Pick the kid’s age, or add each kid by nickname so their cards don’t repeat.
-            It’s saved on this device only.
+            More kids and grown-ups can join, up to six of you. It’s saved on this device only.
           </li>
           <li>
             <b>Pick a place in the wood.</b> Each of the thirteen places holds a different kind of question. Not sure? Tap{" "}
             <i>Surprise me</i>.
           </li>
           <li>
-            <b>The kid picks a card.</b> Three are dealt face down. The acorns on the back show how deep it goes:{" "}
+            <b>The kid picks a card.</b> With more than one kid, they take turns. Three are dealt face down. The acorns on the back show how deep it goes:{" "}
             <Depth depth={1} size={15} /> is light, <Depth depth={3} size={15} /> is deep.
           </li>
           <li>
             <b>Whoever has the acorn answers.</b> Then tap <i>Pass the acorn</i> and the other person answers. Usually
             the kid goes first, sometimes you do. Some cards turn the question round for the second person, and a few
-            are for one of you only. At Badger’s Burrow the kid asks and you answer.
+            are for one of you only. At Badger’s Burrow the kid asks and you answer. With three or more, the acorn goes
+            round the table, or tap someone to pass it to them, and anyone can pass it on without answering.
           </li>
           <li>
             <b>Keep it going.</b> Under the card are follow-up questions for whoever is asking. When the kid asks, there

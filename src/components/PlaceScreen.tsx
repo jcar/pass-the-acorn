@@ -1,9 +1,22 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { hasArt, type Avatar } from "../art";
-import { ACCENT, deal, firstAnswerer, KINDS, type Band, type Card, type Place } from "../data";
-import { captionFor, currentTurn, isLastTurn, playReducer, questionsFor, startCard, startHand, turnsFor, type Who } from "../play";
-import type { Kid } from "../store";
+import { hasArt } from "../art";
+import { ACCENT, deal, KINDS, type Card, type Place } from "../data";
+import {
+  answerFor,
+  captionFor,
+  currentAnswer,
+  firstAnswer,
+  maxDepthFor,
+  nextInLine,
+  playReducer,
+  questionsFor,
+  startCard,
+  startHand,
+  waiting,
+  type Seat,
+} from "../play";
+import type { Player } from "../store";
 import { Acorn, Depth } from "./Acorn";
 import { Art } from "./Art";
 import { Starters } from "./Starters";
@@ -11,8 +24,12 @@ import { TableMode } from "./TableMode";
 
 type Props = {
   place: Place;
-  band: Band;
-  kid: Kid | null;
+  /** Everyone at the table, in seat order. One kid and one grown-up is the classic game. */
+  players: Player[];
+  /** Whose turn it is to pick when this place opens. */
+  firstPicker: Player;
+  /** Moves the pick on to the next kid and returns them. */
+  advancePicker: () => Player;
   seen: Set<string>;
   markSeen: (id: string) => void;
   nextDealNumber: () => number;
@@ -27,12 +44,21 @@ type Props = {
 };
 
 export function PlaceScreen(props: Props) {
-  const { place, band, kid, seen, markSeen, nextDealNumber, onHelp, tipRead, onTipRead, onBack, onCardDone, onGoodnight, initialCard } = props;
+  const { place, players, firstPicker, advancePicker, seen, markSeen, nextDealNumber, onHelp, tipRead, onTipRead, onBack, onCardDone, onGoodnight, initialCard } =
+    props;
+  const seats: Seat[] = players;
+  const many = players.length > 2;
+  const kidsWhoPick = players.filter((p) => p.kind === "kid" && p.band);
+  const [picker, setPicker] = useState(firstPicker);
+
+  const dealFor = (who: Player, avoid: string[] = []) =>
+    deal(place, who.band!, seen, nextDealNumber(), { avoid, maxDepth: maxDepthFor(who.band!, kidsWhoPick.map((k) => k.band!)) });
+
   const [state, dispatch] = useReducer(playReducer, null, () =>
-    initialCard ? startCard(initialCard, turnsFor(initialCard, place, firstAnswerer(place))) : startHand(deal(place, band, seen, nextDealNumber())),
+    initialCard ? startCard(initialCard, firstAnswer(initialCard, place, seats, firstPicker.id)) : startHand(dealFor(firstPicker)),
   );
-  const { hand, chosen } = state;
-  const turn = currentTurn(state);
+  const { hand, chosen, answers } = state;
+  const answer = currentAnswer(state);
   const [onTable, setOnTable] = useState(false);
   const [resting, setResting] = useState(false);
   const tableRef = useRef<HTMLElement>(null);
@@ -48,17 +74,28 @@ export function PlaceScreen(props: Props) {
     return () => clearTimeout(t);
   }, [chosen, resting]);
 
-  const newHand = (avoid: string[]) => {
+  const newHand = (avoid: string[], who: Player = picker) => {
     // A shared #card= link has done its job once the next hand is dealt.
     if (location.hash.startsWith("#card=")) history.replaceState(null, "", location.pathname);
-    dispatch({ type: "deal", hand: deal(place, band, seen, nextDealNumber(), avoid) });
+    dispatch({ type: "deal", hand: dealFor(who, avoid) });
   };
 
   const pick = (c: Card) => {
     markSeen(c.id);
-    dispatch({ type: "pick", card: c, turns: turnsFor(c, place, firstAnswerer(place)) });
+    dispatch({ type: "pick", card: c, first: firstAnswer(c, place, seats, picker.id) });
   };
 
+  const left = chosen ? waiting(chosen, place, seats, answers) : [];
+  const passTo = (seat: Seat) => {
+    if (!chosen || !answer) return;
+    dispatch({ type: "pass", next: answerFor(chosen, place, seats, seat, answer.seat, picker.id) });
+  };
+  const passAlong = () => {
+    const next = answer && nextInLine(seats, left, answer.seat);
+    if (next) passTo(next);
+  };
+
+  // Passing on a card deals the same picker three others: it was their pick to pass on.
   const passOnCard = () => {
     if (chosen) markSeen(chosen.id);
     newHand(hand.map((c) => c.id));
@@ -66,8 +103,10 @@ export function PlaceScreen(props: Props) {
 
   const nextCard = () => {
     if (!chosen) return;
+    const who = advancePicker();
+    setPicker(who);
     if (onCardDone()) setResting(true);
-    else newHand([chosen.id]);
+    else newHand([chosen.id], who);
   };
 
   const oneMore = () => {
@@ -77,11 +116,15 @@ export function PlaceScreen(props: Props) {
 
   const closeTable = useCallback(() => setOnTable(false), []);
 
-  const kidName = kid?.name ?? "the kid";
-  const nameOf = (w: Who) => (w === "kid" ? kidName : "the grown-up");
-  const caption = turn && chosen ? captionFor(chosen, place, turn, state.step, state.turns.length, kidName) : "";
-  const asks = chosen && turn ? questionsFor(chosen, turn) : null;
+  const byId = (id: string) => players.find((p) => p.id === id);
+  const called = (id: string) => byId(id)?.called ?? "";
+  const holder = answer ? byId(answer.seat) : undefined;
+  const asker = answer ? byId(answer.asker) : undefined;
+  const caption = chosen && answer ? captionFor(chosen, place, answer, answers.length - 1, answers.length + left.length, seats, called, picker.id) : "";
+  const asks = chosen && answer ? questionsFor(chosen, answer, asker?.kind === "kid") : null;
   const how = chosen?.cue ?? (chosen?.kind ? KINDS[chosen.kind].how : null);
+  const soleKid = players.filter((p) => p.kind === "kid");
+  const restName = soleKid.length === 1 ? soleKid[0].kid?.name : undefined;
 
   return (
     <div className="place" style={{ "--accent": ACCENT[place.id] } as React.CSSProperties}>
@@ -118,10 +161,10 @@ export function PlaceScreen(props: Props) {
       <section className="table" aria-live="polite" ref={tableRef}>
         <AnimatePresence mode="popLayout">
           {resting ? (
-            <Rest key="rest" kid={kid} onAway={onGoodnight} onMore={oneMore} />
-          ) : !chosen || !turn ? (
+            <Rest key="rest" name={restName} onAway={onGoodnight} onMore={oneMore} />
+          ) : !chosen || !answer || !holder ? (
             <motion.div key={hand.map((c) => c.id).join()} className="fan-wrap" exit={{ opacity: 0 }}>
-              <p className="fan-hint">Pick a card.</p>
+              <p className="fan-hint">{kidsWhoPick.length > 1 ? `${picker.label} picks a card.` : "Pick a card."}</p>
               <div className="fan">
                 {hand.map((c, i) => (
                   <motion.button
@@ -158,7 +201,7 @@ export function PlaceScreen(props: Props) {
                   <div className="face face-back">
                     <CardBack place={place} depth={chosen.depth} />
                   </div>
-                  <CardFront place={place} card={chosen} prompt={turn.prompt} />
+                  <CardFront place={place} card={chosen} prompt={answer.prompt} />
                 </motion.div>
               </motion.div>
 
@@ -166,11 +209,18 @@ export function PlaceScreen(props: Props) {
                 Lay it on the table
               </button>
 
-              <TurnSeats kid={kid} answering={turn.answering} caption={caption} />
+              <TurnSeats
+                players={players}
+                holder={answer.seat}
+                answered={answers.map((a) => a.seat)}
+                canPassTo={many ? left.map((s) => s.id) : []}
+                onPassTo={(id) => passTo(byId(id)!)}
+                caption={caption}
+              />
 
-              {how && state.step === 0 && <p className="how-note">{how}</p>}
+              {how && answers.length === 1 && <p className="how-note">{how}</p>}
 
-              {turn.answering === "grownup" && chosen.depth >= 2 && (
+              {holder.kind === "grownup" && chosen.depth >= 2 && (
                 <p className="grownup-note">Answer for real, at a size they can carry.</p>
               )}
 
@@ -185,8 +235,8 @@ export function PlaceScreen(props: Props) {
 
               {asks && (
                 <AnimatePresence mode="wait">
-                  <motion.div key={state.step} className="followups" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                    <p className="followups-label">For {nameOf(turn.asking)} to ask</p>
+                  <motion.div key={answers.length} className="followups" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                    <p className="followups-label">For {called(answer.asker)} to ask</p>
                     {asks.followUps.map((f) => (
                       <p key={f} className="followup">
                         {f}
@@ -199,20 +249,27 @@ export function PlaceScreen(props: Props) {
               )}
 
               <div className="actions">
-                {isLastTurn(state) ? (
+                {left.length ? (
+                  <button className="btn btn-acorn" onClick={passAlong}>
+                    <Acorn size={20} /> Pass the acorn
+                  </button>
+                ) : (
                   <button className="btn btn-acorn" onClick={nextCard}>
                     Next card
                   </button>
-                ) : (
-                  <button className="btn btn-acorn" onClick={() => dispatch({ type: "passAcorn" })}>
-                    <Acorn size={20} /> Pass the acorn
-                  </button>
                 )}
-                {/* Whoever answers first can always pass, and a passed card doesn't count toward the sitting. */}
-                {state.step === 0 && (
+                {/* Whoever answers first can always pass on the card, and a passed card doesn't count toward the sitting.
+                    Later on, anyone who'd rather not answer just passes the acorn along. */}
+                {answers.length === 1 ? (
                   <button className="btn btn-ghost" onClick={passOnCard}>
                     Pass on this one
                   </button>
+                ) : (
+                  left.length > 0 && (
+                    <button className="btn btn-ghost" onClick={nextCard}>
+                      Next card
+                    </button>
+                  )
                 )}
               </div>
             </motion.div>
@@ -224,7 +281,7 @@ export function PlaceScreen(props: Props) {
       </section>
 
       <AnimatePresence>
-        {onTable && chosen && turn && <TableMode place={place} card={chosen} prompt={turn.prompt} caption={caption} onClose={closeTable} />}
+        {onTable && chosen && answer && <TableMode place={place} card={chosen} prompt={answer.prompt} caption={caption} onClose={closeTable} />}
       </AnimatePresence>
     </div>
   );
@@ -267,46 +324,81 @@ function CardFront({ place, card, prompt }: { place: Place; card: Card; prompt: 
   );
 }
 
-function TurnSeats({ kid, answering, caption }: { kid: Kid | null; answering: Who; caption: string }) {
-  const seat = (who: Who, avatar: Avatar, label: string) => (
-    <div className={`seat ${answering === who ? "seat-on" : ""}`}>
-      <div className="seat-acorn">
-        {answering === who && (
-          <motion.span
-            layoutId="acorn"
-            className="acorn-token"
-            transition={{ type: "spring", stiffness: 300, damping: 14 }}
-            initial={{ y: -26, rotate: -40 }}
-            animate={{ y: 0, rotate: 0 }}
-          >
-            <Acorn size={30} />
-          </motion.span>
-        )}
-      </div>
-      <Art id={`avatar-${avatar}`} sizes="64px" className="seat-avatar" eager />
-      <span className="seat-label">{label}</span>
-    </div>
-  );
+/**
+ * Everyone at the table, with the acorn on whoever answers now. With three or more, anyone still to answer
+ * can be tapped to pass them the acorn, and whoever has answered is marked with a small acorn.
+ */
+function TurnSeats({
+  players,
+  holder,
+  answered,
+  canPassTo,
+  onPassTo,
+  caption,
+}: {
+  players: Player[];
+  holder: string;
+  answered: string[];
+  canPassTo: string[];
+  onPassTo: (id: string) => void;
+  caption: string;
+}) {
+  const many = players.length > 2;
   return (
     <div className="turn">
-      <div className="seats">
-        {seat("kid", kid?.avatar ?? "hazel", kid?.name ?? "Kid")}
-        <span className="seat-path" aria-hidden="true" />
-        {seat("grownup", kid?.avatar === "bramble" ? "olwen" : "bramble", "Grown-up")}
+      <div className={`seats ${many ? "seats-many" : ""}`}>
+        {players.map((p, i) => {
+          const on = p.id === holder;
+          const done = many && !on && answered.includes(p.id);
+          const tappable = canPassTo.includes(p.id);
+          const inner = (
+            <>
+              <div className="seat-acorn">
+                {on && (
+                  <motion.span
+                    layoutId="acorn"
+                    className="acorn-token"
+                    transition={{ type: "spring", stiffness: 300, damping: 14 }}
+                    initial={{ y: -26, rotate: -40 }}
+                    animate={{ y: 0, rotate: 0 }}
+                  >
+                    <Acorn size={many ? 24 : 30} />
+                  </motion.span>
+                )}
+                {done && <Acorn size={14} empty className="seat-done-mark" />}
+              </div>
+              <Art id={`avatar-${p.avatar}`} sizes="64px" className="seat-avatar" eager />
+              <span className="seat-label">{p.label}</span>
+            </>
+          );
+          return (
+            <div key={p.id} className="seat-slot">
+              {i > 0 && !many && <span className="seat-path" aria-hidden="true" />}
+              {tappable ? (
+                <button className="seat seat-tap" onClick={() => onPassTo(p.id)} aria-label={`Pass the acorn to ${p.label}`}>
+                  {inner}
+                </button>
+              ) : (
+                <div className={`seat ${on ? "seat-on" : ""} ${done ? "seat-done" : ""}`}>{inner}</div>
+              )}
+            </div>
+          );
+        })}
       </div>
       <p className="turn-caption">{caption}</p>
+      {canPassTo.length > 1 && <p className="seat-hint">Tap someone to pass them the acorn.</p>}
     </div>
   );
 }
 
 /** Hazel offers to stop while it still feels good. Stopping is the big button; one more is always there. */
-function Rest({ kid, onAway, onMore }: { kid: Kid | null; onAway: () => void; onMore: () => void }) {
+function Rest({ name, onAway, onMore }: { name?: string; onAway: () => void; onMore: () => void }) {
   return (
     <motion.div className="rest" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
       <Art id="avatar-hazel" sizes="120px" className="rest-hazel" eager />
       <h2 className="rest-title">That's a good sitting.</h2>
       <p className="rest-body">
-        You could stop here, while it still feels good{kid ? `, ${kid.name}` : ""}. The acorn will be here next time.
+        You could stop here, while it still feels good{name ? `, ${name}` : ""}. The acorn will be here next time.
       </p>
       <div className="actions">
         <button className="btn btn-acorn" onClick={onAway}>

@@ -86,20 +86,20 @@ const YOUNGER: Record<Band, Band | null> = { "5-8": null, "9-12": "5-8", "13+": 
  * Deals three cards for a place. The age band filters the deck, with cards from one band
  * younger mixed in less often. Early in a sitting it leans toward light cards, later toward
  * deeper ones, but any depth can turn up. Cards already seen are rare until the deck runs dry.
+ * maxDepth leaves out the deepest cards, for a table with a kid younger than the picker.
  */
 export function deal(
   place: Place,
   band: Band,
   seen: Set<string>,
   dealsSoFar: number,
-  avoid: string[] = [],
-  rand: () => number = Math.random,
+  { avoid = [], rand = Math.random, maxDepth = 3 }: { avoid?: string[]; rand?: () => number; maxDepth?: number } = {},
 ): Card[] {
   const depthWeight = (d: number) =>
     dealsSoFar < 2 ? [1, 0.55, 0.25][d - 1] : dealsSoFar < 5 ? [1, 1, 0.6][d - 1] : [0.8, 1, 1][d - 1];
   const pool = place.cards
     .filter((c) => c.age === band || c.age === YOUNGER[band])
-    .filter((c) => !avoid.includes(c.id))
+    .filter((c) => !avoid.includes(c.id) && c.depth <= maxDepth)
     .map((c) => ({
       c,
       w: (c.age === band ? 1 : 0.35) * depthWeight(c.depth) * (seen.has(c.id) ? 0.04 : 1),
@@ -112,10 +112,4 @@ export function deal(
     hand.push(pool.splice(i < 0 ? pool.length - 1 : i, 1)[0].c);
   }
   return hand;
-}
-
-/** Who holds the acorn first: usually the kid, about one card in four the grown-up. */
-export function firstAnswerer(place: Place, rand: () => number = Math.random): "kid" | "grownup" {
-  if (place.asker === "kid") return "grownup";
-  return rand() < 0.25 ? "grownup" : "kid";
 }

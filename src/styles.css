@@ -1253,3 +1253,132 @@ button {
   line-height: 1.25;
   color: var(--paper);
 }
+
+/* ---------- The table (phase 3) ---------- */
+.seat-slot {
+  display: flex;
+  align-items: flex-end;
+}
+.seats-many {
+  flex-wrap: wrap;
+  gap: 4px 2px;
+}
+.seats-many .seat {
+  width: 70px;
+}
+.seats-many .seat-avatar {
+  width: 48px;
+  height: 48px;
+}
+.seats-many .seat-acorn {
+  height: 32px;
+}
+.seats-many .seat-label {
+  font-size: 0.85rem;
+}
+.seat-tap {
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0.8;
+}
+.seat-tap .seat-avatar {
+  box-shadow: 0 0 0 2px var(--night), 0 0 0 4px rgba(243, 234, 211, 0.4);
+}
+.seat-tap:hover,
+.seat-tap:focus-visible {
+  opacity: 1;
+}
+.seat-done {
+  opacity: 0.4;
+}
+.seat-done-mark {
+  margin: 0 auto 4px;
+  color: var(--on-night);
+}
+.seat-hint {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--on-night-soft);
+}
+
+.seat-list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 6px 6px 6px;
+  border-radius: 14px;
+  background: rgba(42, 33, 24, 0.05);
+}
+.seat-row-band {
+  align-items: flex-start;
+  padding: 10px 6px 4px 12px;
+}
+.seat-row-band .field {
+  flex: 1;
+  margin-bottom: 8px;
+}
+.seat-name {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 2px solid rgba(42, 33, 24, 0.2);
+  border-radius: 10px;
+}
+.seat-name::placeholder {
+  color: rgba(42, 33, 24, 0.55);
+}
+.seat-name:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+.seat-remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: rgba(42, 33, 24, 0.6);
+}
+.seat-remove:hover {
+  background: rgba(42, 33, 24, 0.08);
+  color: var(--ink);
+}
+.add-seats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.add-seats .btn {
+  flex: 1;
+}
+.sheet-warn {
+  font-weight: 700;
+  opacity: 1;
+  color: #8f2c19;
+}
+
+.who-stack {
+  display: inline-flex;
+}
+.who-stack .who-avatar + .who-avatar {
+  margin-left: -14px;
+}
