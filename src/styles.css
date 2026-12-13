@@ -1382,3 +1382,7 @@ button {
 .who-stack .who-avatar + .who-avatar {
   margin-left: -14px;
 }
+.sheet-tip {
+  font-weight: 700;
+  opacity: 1;
+}

@@ -189,6 +189,9 @@ export function WhoSheet({ saved, update, forgetEverything, onClose, onAbout }: 
           only.
         </p>
         {!ready && !firstTime && <p className="sheet-small sheet-warn">Add a kid and a grown-up to play.</p>}
+        {kidSeats.length > 1 && hasBandKid && (
+          <p className="sheet-small sheet-tip">Give every kid a nickname, so you can tell who’s picking and their cards don’t repeat.</p>
+        )}
 
         <div className="sheet-foot">
           {(saved.kids.length > 0 || ready) &&

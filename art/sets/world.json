@@ -147,6 +147,15 @@
       "scene": "Full-page picture-book scene at dusk inside a great hollow log lit by fireflies in glass lanterns. Fern the teen fox (blue-and-mustard striped sweater) and Hazel the young red squirrel (mustard neckerchief) lean over a wooden game table moving carved pieces, both laughing, while Pip the tiny mouse in a red pompom cap sits nose to nose with a small brass clockwork beetle. Behind them a magic-lantern show glows on a stretched leaf, showing simple shapes of a moon and a leaping fish. Playful and glowing. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
     },
     {
+      "id": "hero-goodnight",
+      "place": "you-and-me",
+      "aspectRatio": "3:4",
+      "cast": [
+        "hazel"
+      ],
+      "scene": "Full-page picture-book scene late at night inside the snug hollow-tree nook, the fire burned down to glowing embers. Hazel the young red squirrel (mustard neckerchief), sleepy and content, tucks a big acorn into a small carved wooden box on a shelf beside the hearth, closing the lid gently. A knitted blanket over the empty armchairs, a crescent moon in the round window. Quiet, warm, settled: the end of a good evening. The scene fills the entire frame edge to edge with continuous detail; no blank, empty or vignetted areas."
+    },
+    {
       "id": "badge-warmups",
       "place": "warmups",
       "aspectRatio": "1:1",
@@ -281,6 +290,15 @@
       ],
       "template": "Round portrait medallion for a player avatar: {scene}, head and shoulders, facing the viewer. Circular composition with a simple printed ring border, isolated on plain cream paper. Only this one character, no text.",
       "scene": "Olwen the elderly brown owl with round spectacles and a mustard shawl, kindly amused"
+    },
+    {
+      "id": "avatar-thistle",
+      "aspectRatio": "1:1",
+      "cast": [
+        "thistle"
+      ],
+      "template": "Round portrait medallion for a player avatar: {scene}, head and shoulders, facing the viewer. Circular composition with a simple printed ring border, isolated on plain cream paper. Only this one character, no text.",
+      "scene": "Thistle the hedgehog in an ink-blue apron, a calm, wry smile"
     }
   ]
 }

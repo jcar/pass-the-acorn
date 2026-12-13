@@ -106,7 +106,7 @@ export function App() {
       <AnimatePresence mode="wait">
         {goodnight ? (
           <motion.main key="goodnight" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <Goodnight onDone={startNewSitting} />
+            <Goodnight onDone={startNewSitting} people={players.length} />
           </motion.main>
         ) : about ? (
           <motion.main key="about" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

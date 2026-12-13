@@ -88,7 +88,8 @@ export function useSaved() {
  */
 export type Player = { id: string; kind: Who; label: string; called: string; avatar: Avatar; band: Band | null; kid: Kid | null };
 
-const GROWNUP_AVATARS: Avatar[] = ["bramble", "olwen", "fern", "pip", "hazel"];
+// The badger first, then the owl, as the two-person game always had it; the rest only for bigger tables.
+const GROWNUP_AVATARS = (["bramble", "olwen", "thistle", "fern", "pip", "hazel"] as const).filter((a) => AVATARS.includes(a));
 
 export function playersOf(saved: Pick<Saved, "kids" | "table">): Player[] {
   const kidOf = (seat: SeatDef) => ("kidId" in seat ? saved.kids.find((k) => k.id === seat.kidId) : undefined);

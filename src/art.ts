@@ -18,12 +18,15 @@ export function artSrc(id: string) {
   };
 }
 
-export const AVATARS = ["hazel", "fern", "pip", "olwen", "bramble"] as const;
-export type Avatar = (typeof AVATARS)[number];
+const ALL_AVATARS = ["hazel", "fern", "pip", "olwen", "bramble", "thistle"] as const;
+export type Avatar = (typeof ALL_AVATARS)[number];
+/** The animals anyone can be. One only joins the list once its portrait is published, so new animals can wait on their art. */
+export const AVATARS: readonly Avatar[] = ALL_AVATARS.filter((a) => hasArt(`avatar-${a}`));
 export const AVATAR_NAMES: Record<Avatar, string> = {
   hazel: "Squirrel",
   fern: "Fox",
   pip: "Mouse",
   olwen: "Owl",
   bramble: "Badger",
+  thistle: "Hedgehog",
 };
