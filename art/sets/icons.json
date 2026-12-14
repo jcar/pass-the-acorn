@@ -1,0 +1,44 @@
+{
+  "note": "App icon explorations: the favicon and the home-screen icon. Each must read at 16px, so one bold subject on a flat field. The chosen one is cropped and resized into public/ by scripts/art/icons.mjs.",
+  "aspectRatio": "1:1",
+  "template": "Square app icon, designed to be recognisable when shrunk to the size of a fingernail. {scene} One bold, simple, centred subject with a thick dark carved outline, filling about two thirds of the square. The background is a single flat field of {field} ink that covers the entire square right to all four edges: no cream border, no margin, no frame, no paper edge, no rounded corners, no drop shadow. Very few shapes, strong contrast, no small details, no scenery.",
+  "jobs": [
+    {
+      "id": "icon-glow",
+      "inks": "deep forest green, acorn gold, chestnut brown, cream",
+      "field": "deep forest green",
+      "scene": "A single plump golden acorn with a chestnut-brown cross-hatched cap and a short curved stem, standing upright. Short carved gouge lines radiate from it like a soft glow."
+    },
+    {
+      "id": "icon-paws",
+      "inks": "deep forest green, acorn gold, chestnut brown, rust red, cream",
+      "field": "deep forest green",
+      "scene": "A golden acorn being passed from one paw to another: a small russet squirrel paw reaching up from the bottom left corner and a larger grey badger paw with a white shirt cuff reaching down from the top right corner, the acorn held between them in the exact centre."
+    },
+    {
+      "id": "icon-hazel",
+      "cast": ["hazel"],
+      "inks": "mustard yellow, rust red, chestnut brown, deep forest green, cream",
+      "field": "mustard yellow",
+      "scene": "Close-up of Hazel the young red squirrel, head and shoulders only, hugging one enormous acorn to her chest with both paws and grinning, bright eyes, tufted ears, mustard neckerchief. The acorn is as big as her head."
+    },
+    {
+      "id": "icon-wreath",
+      "inks": "rust red, acorn gold, chestnut brown, deep forest green, cream",
+      "field": "rust red",
+      "scene": "A golden acorn with a chestnut-brown hatched cap in the centre, circled by a simple wreath of six bold cream-and-green oak leaves."
+    },
+    {
+      "id": "icon-night",
+      "inks": "midnight blue, acorn gold, chestnut brown, cream",
+      "field": "midnight blue",
+      "scene": "A golden acorn glowing like a lantern in the night, with a chestnut-brown hatched cap, and five small carved cream stars scattered around it."
+    },
+    {
+      "id": "icon-talk",
+      "inks": "deep forest green, acorn gold, chestnut brown, cream",
+      "field": "deep forest green",
+      "scene": "A big cream speech bubble with a little tail at the bottom left, and inside it a single golden acorn with a chestnut-brown hatched cap. The bubble has a thick carved outline."
+    }
+  ]
+}

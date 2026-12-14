@@ -1,0 +1,20 @@
+{
+  "name": "Pass the Acorn",
+  "short_name": "Pass the Acorn",
+  "description": "Free conversation cards for families, in an illustrated woodland.",
+  "start_url": ".",
+  "background_color": "#16201a",
+  "theme_color": "#16201a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

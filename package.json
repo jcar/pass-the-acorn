@@ -15,6 +15,7 @@
     "art:qa": "node --env-file-if-exists=.env scripts/art/qa.mjs",
     "art:briefs": "node --env-file-if-exists=.env scripts/art/briefs.mjs",
     "art:publish": "node scripts/art/publish.mjs",
+    "art:icons": "node scripts/art/icons.mjs",
     "test": "vitest run",
     "content:check": "node scripts/content/check.mjs"
   },
