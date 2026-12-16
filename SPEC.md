@@ -70,22 +70,22 @@ Cast sheets are approved and live in `art/refs/cast/`. Every render that shows a
 ### The table
 
 - Two people, one kid and one grown-up, is the classic game, and plays exactly as described above. A test replays every card in the library at a two-person table against the original two-person rules.
-- Up to six can sit at the table, in any mix, as long as there's at least one kid and one grown-up. Grown-ups can have a nickname ("Dad", "Gran"); unnamed ones are "the grown-up", then "grown-up 2".
+- Up to six can sit at the table, in any mix, as long as there's at least one kid and one grown-up. Everyone is a row on the "Who's at the table?" sheet, changed in place: a kid has an animal, a name and an age; a grown-up an animal and a name. Names are optional. An unnamed grown-up is "the grown-up", then "grown-up 2". A lone unnamed kid is "the kid"; with several kids, an unnamed one goes by their animal ("the fox").
 - **Picking.** Kids with an age take turns picking, in seat order; the turn moves on with each finished card. Cards come from the picker's age band. If a younger kid is at the table, depth-3 cards are left out.
 - **Answering.** Everyone who can answer a card does, one at a time. The picker goes first (a grown-up about one card in four; always a grown-up at Badger's Burrow). *Pass the acorn* sends it to the next person round the table who hasn't answered; with three or more, tapping someone's seat passes it to them instead. Anyone who'd rather not answer just passes it on. *Next card* ends a card early.
 - **One-way cards.** A card's own words are for the side it was written for, and its turned-round words (`swap`) for the other side. `none` cards are answered only by the side they're written for. Whoever passed the acorn asks, unless the words need someone else: the card's own words are asked by the other side, and turned-round words by the card's own side. That keeps a sibling from asking a sibling "What do I do that makes you mad?".
 
 ### Age and depth
 
-- **Age band** (5–8, 9–12, 13+) filters the deck. Without profiles, a one-tap picker sits on the map ("Who's here?"). Cards from one band younger are mixed in at a lower rate, since most prompts also work one band up.
+- **Age band** (5–8, 9–12, 13+) filters the deck. Each kid has their own, picked on the "Who's at the table?" sheet; picking the first kid's age is all a new family has to do. Cards from one band younger are mixed in at a lower rate, since most prompts also work one band up.
 - **Depth** is always shown on the card as one to three acorns. All depths are available and the kid chooses. Each set of three face-down cards leans toward depth 1 early in a sitting and toward deeper cards as it goes on, but never hides any.
 
-### Profiles (optional, on-device only)
+### Kids (on-device only)
 
-- Add a kid with a nickname, age band, and the animal they pick as their avatar. No birthdays, no last names, no photos.
+- Every kid at the table is saved with an age band, the animal they pick as their avatar, and a name if they give one. No birthdays, no last names, no photos. All three can be changed later on the same sheet.
 - Remembers which cards each kid has seen or passed and avoids repeats until the deck runs out. With several kids at the table, a card picked counts as seen for all of them.
 - Stored in `localStorage` on the device only. "Forget everything" is one tap in settings.
-- With no profiles, nothing is stored except who's at the table: the age picked and any grown-ups' nicknames. Saved data from before tables is carried over on first load.
+- Taking a named kid off the table keeps them saved, so they can come back with their cards remembered; a kid without a name is forgotten when they leave. Saved data from older versions is carried over on first load.
 
 ## Data
 

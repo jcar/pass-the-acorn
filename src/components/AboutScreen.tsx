@@ -94,7 +94,7 @@ export function AboutScreen({ onBack, onPlay, onHelp }: { onBack: () => void; on
         </h2>
         <ol className="steps">
           <li>
-            <b>Say who’s at the table.</b> Pick the kid’s age, or add each kid by nickname so their cards don’t repeat.
+            <b>Say who’s at the table.</b> Give each kid an age, and a name and an animal if you like. Each kid’s cards won’t repeat.
             More kids and grown-ups can join, up to six of you. It’s saved on this device only.
           </li>
           <li>

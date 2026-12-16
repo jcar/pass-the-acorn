@@ -2,7 +2,7 @@ import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { BANDS, PLACES, type Card, type Place } from "./data";
 import { restDue } from "./play";
-import { firstTable, pickers, playersOf, tableReady, useSaved, type Player } from "./store";
+import { blankKid, firstTable, pickers, playersOf, tableReady, useSaved, type Player } from "./store";
 import { AboutScreen } from "./components/AboutScreen";
 import { Goodnight } from "./components/Goodnight";
 import { Art } from "./components/Art";
@@ -29,8 +29,7 @@ export function App() {
   // A shared card can open before anyone has said who's at the table: play it as a kid of that card's age and a grown-up.
   const players = useMemo(() => {
     if (saidWho || !linked) return playersOf(saved);
-    const table = firstTable().map((seat) => (seat.kind === "kid" ? { id: seat.id, kind: "kid" as const, band: linked.card.age } : seat));
-    return playersOf({ kids: saved.kids, table });
+    return playersOf({ kids: [{ ...blankKid("kid"), band: linked.card.age }], table: firstTable() });
   }, [saved, saidWho, linked]);
   const ready = tableReady(players);
   const [about, setAbout] = useState(() => location.hash === "#about");
@@ -162,22 +161,21 @@ export function App() {
 }
 
 /**
- * The button at the bottom of the map. With one kid and one grown-up it reads as it always has: the kid's name,
- * or their age. With more at the table it shows everyone's picture.
+ * The button at the bottom of the map. With one kid and one grown-up it shows the kid's animal and their name,
+ * or their age if they have no name. With more at the table it shows everyone's picture.
  */
 function WhoButton({ players, ready, onClick }: { players: Player[]; ready: boolean; onClick: () => void }) {
   const kids = players.filter((p) => p.kind === "kid");
   const two = players.length === 2 && kids.length === 1;
   let body: React.ReactNode;
   if (!ready) body = <span>Who's here?</span>;
-  else if (two && kids[0].kid)
+  else if (two)
     body = (
       <>
         <Art id={`avatar-${kids[0].avatar}`} sizes="40px" className="who-avatar" />
-        <span>{kids[0].label}</span>
+        <span>{kids[0].kid?.name.trim() ? kids[0].label : `Ages ${BANDS.find((b) => b.id === kids[0].band)?.label}`}</span>
       </>
     );
-  else if (two) body = <span>Ages {BANDS.find((b) => b.id === kids[0].band)?.label}</span>;
   else
     body = (
       <>

@@ -635,91 +635,27 @@ button {
   background: var(--ink);
   color: var(--paper);
 }
-.kid-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 16px;
-}
-.kid-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 56px;
-  padding: 6px 12px 6px 6px;
-  border: 2px solid transparent;
-  border-radius: 14px;
-  background: rgba(42, 33, 24, 0.05);
-  text-align: left;
-}
-.kid-row[aria-checked="true"] {
-  border-color: var(--ink);
-  background: rgba(214, 162, 58, 0.22);
-}
 .kid-avatar {
   width: 44px;
   height: 44px;
   flex: none;
 }
-.kid-avatar-none {
-  border-radius: 50%;
-  border: 2px dashed rgba(42, 33, 24, 0.35);
-}
-.kid-name {
-  flex: 1;
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-.kid-band {
-  font-size: 0.95rem;
-  opacity: 0.7;
-}
-.add-kid {
-  width: 100%;
-  margin-bottom: 12px;
-}
-.add-form {
-  margin: 4px 0 12px;
-  padding: 16px;
-  border: 2px dashed rgba(42, 33, 24, 0.3);
-  border-radius: 16px;
-}
-.avatars {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px;
-}
-.avatar-pick {
-  width: 52px;
-  height: 52px;
-  flex: none;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  opacity: 0.75;
-  transition: transform 0.12s, opacity 0.12s;
-}
-.avatar-pick[aria-checked="true"] {
-  opacity: 1;
-  transform: scale(1.08);
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink);
-}
-.add-actions,
 .sheet-foot {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   gap: 10px;
-}
-.sheet-foot {
-  justify-content: space-between;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .sheet-foot .btn-acorn {
   margin-left: auto;
+}
+/* What's still needed before Done works. Empty once nothing is, but it keeps its line so the buttons don't jump. */
+.sheet-todo {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-weight: 700;
+  text-align: right;
 }
 .sheet .btn-ghost {
   color: rgba(42, 33, 24, 0.75);
@@ -1311,21 +1247,114 @@ button {
   gap: 6px;
 }
 .seat-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 6px 6px 6px 6px;
+  padding: 6px;
   border-radius: 14px;
   background: rgba(42, 33, 24, 0.05);
 }
-.seat-row-band {
-  align-items: flex-start;
-  padding: 10px 6px 4px 12px;
+.seat-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
 }
-.seat-row-band .field {
+.seat-animal {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.seat-animal[aria-expanded="true"] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.seat-animal-mark {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 1.5px rgba(42, 33, 24, 0.45);
+}
+.seat-age {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 2px 2px 6px;
+}
+.seat-age-label {
+  flex: none;
+  width: 42px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.seat-age .chips {
   flex: 1;
-  margin-bottom: 8px;
+  gap: 8px;
+}
+.seat-age .chip {
+  min-height: 44px;
+  font-size: 1.05rem;
+}
+.animals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 2px 4px;
+}
+.animal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 6px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.animal img {
+  width: 56px;
+  height: 56px;
+}
+.animal[aria-checked="true"] {
+  border-color: var(--ink);
+  background: rgba(214, 162, 58, 0.22);
+}
+.away {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.away-label {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.away-kid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 14px 4px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(42, 33, 24, 0.07);
+  font-weight: 700;
+}
+.away-avatar {
+  width: 32px;
+  height: 32px;
 }
 .seat-name {
   flex: 1;
@@ -1369,20 +1398,13 @@ button {
 }
 .add-seats .btn {
   flex: 1;
+  padding-inline: 6px;
+  font-size: 0.97rem;
+  white-space: nowrap;
 }
-.sheet-warn {
-  font-weight: 700;
-  opacity: 1;
-  color: #8f2c19;
-}
-
 .who-stack {
   display: inline-flex;
 }
 .who-stack .who-avatar + .who-avatar {
   margin-left: -14px;
-}
-.sheet-tip {
-  font-weight: 700;
-  opacity: 1;
 }

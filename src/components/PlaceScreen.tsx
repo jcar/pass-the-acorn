@@ -124,7 +124,7 @@ export function PlaceScreen(props: Props) {
   const asks = chosen && answer ? questionsFor(chosen, answer, asker?.kind === "kid") : null;
   const how = chosen?.cue ?? (chosen?.kind ? KINDS[chosen.kind].how : null);
   const soleKid = players.filter((p) => p.kind === "kid");
-  const restName = soleKid.length === 1 ? soleKid[0].kid?.name : undefined;
+  const restName = soleKid.length === 1 ? soleKid[0].kid?.name.trim() || undefined : undefined;
 
   return (
     <div className="place" style={{ "--accent": ACCENT[place.id] } as React.CSSProperties}>
