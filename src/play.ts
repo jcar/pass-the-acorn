@@ -102,9 +102,22 @@ export function questionsFor(card: Card, answer: Pick<Answer, "swapped">, askerI
   return { followUps, starters: askerIsKid || followUps.length === 0 };
 }
 
+/** A card where whoever holds the acorn makes up the questions, and the other person does the answering. */
+const holderAsks = (card: Card) => card.kind === "ask" && card.swap === "none";
+
+/**
+ * The last line under the follow-ups: a nudge to follow up on the answer itself, naming whoever gave it.
+ * Left off the cards where the asker isn't asking as they go: "You're the boss", and "You ask" cards where
+ * the acorn holder makes up the questions.
+ */
+export function ownQuestionFor(card: Card, answererCalled: string): string | null {
+  if (card.kind === "boss" || holderAsks(card)) return null;
+  return `Then ask your own question about what ${answererCalled} said.`;
+}
+
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** The line under the seats: who answers now, and at Badger's Burrow, that the kid is the one asking. */
+/** The line under the seats: who answers now, and at Badger's Burrow or on a "You ask" card, who is the one asking. */
 export function captionFor(
   card: Card,
   place: Place,
@@ -119,7 +132,9 @@ export function captionFor(
   const askerKind = seats.find((s) => s.id === answer.asker)?.kind;
   if (step === 0 && askerKind === "kid" && place.asker === "kid") return `${cap(called(answer.asker))} asks. ${cap(called(answer.seat))} answers.`;
   if (step > 0) return `Now ${called(answer.seat)}.`;
-  return answerCount > 1 ? `${cap(called(answer.seat))} goes first.` : `${cap(called(answer.seat))} answers this one.`;
+  if (answerCount > 1) return `${cap(called(answer.seat))} goes first.`;
+  // On their own with a "You ask" card, they're the one asking: "answers this one" would say the opposite of the card.
+  return holderAsks(card) ? `${cap(called(answer.seat))} asks the questions.` : `${cap(called(answer.seat))} answers this one.`;
 }
 
 // ---------- Mixed ages ----------

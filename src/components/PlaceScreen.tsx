@@ -10,6 +10,7 @@ import {
   maxDepthFor,
   nextInLine,
   playReducer,
+  ownQuestionFor,
   questionsFor,
   startCard,
   startHand,
@@ -122,6 +123,7 @@ export function PlaceScreen(props: Props) {
   const asker = answer ? byId(answer.asker) : undefined;
   const caption = chosen && answer ? captionFor(chosen, place, answer, answers.length - 1, answers.length + left.length, seats, called, picker.id) : "";
   const asks = chosen && answer ? questionsFor(chosen, answer, asker?.kind === "kid") : null;
+  const ownQuestion = chosen && answer ? ownQuestionFor(chosen, called(answer.seat)) : null;
   const how = chosen?.cue ?? (chosen?.kind ? KINDS[chosen.kind].how : null);
   const soleKid = players.filter((p) => p.kind === "kid");
   const restName = soleKid.length === 1 ? soleKid[0].kid?.name.trim() || undefined : undefined;
@@ -243,7 +245,7 @@ export function PlaceScreen(props: Props) {
                       </p>
                     ))}
                     {asks.starters && <Starters />}
-                    <p className="followup followup-own">Then ask your own about what they said.</p>
+                    {ownQuestion && <p className="followup followup-own">{ownQuestion}</p>}
                   </motion.div>
                 </AnimatePresence>
               )}

@@ -113,7 +113,7 @@ export function AboutScreen({ onBack, onPlay, onHelp }: { onBack: () => void; on
           </li>
           <li>
             <b>Keep it going.</b> Under the card are follow-up questions for whoever is asking. When the kid asks, there
-            are pictures of simple questions to point at, too. Then ask your own about what they said.
+            are pictures of simple questions to point at, too. Then ask your own question about what they said.
           </li>
           <li>
             <b>Anyone can pass.</b> Nobody has to answer a card. Tap <i>None of these</i> for three new ones, or{" "}

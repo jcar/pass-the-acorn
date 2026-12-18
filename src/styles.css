@@ -551,6 +551,7 @@ button {
   font-style: italic;
   font-size: 1.35rem;
   color: var(--mustard);
+  text-wrap: balance;
 }
 .actions {
   display: flex;

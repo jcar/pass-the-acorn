@@ -17,12 +17,12 @@ export const KINDS: Record<Kind, { label: string; how: string }> = {
   choice: { label: "This or that", how: "Pick one, then say why." },
   guess: { label: "Guess first", how: "Guess their answer. Then hear the real one, and swap." },
   story: { label: "Tell the story", how: "Tell it from the start. Listener: add a detail you remember, or ask for more." },
-  draw: { label: "Draw it", how: "Grab paper and something to draw with. Both of you draw." },
+  draw: { label: "Draw it", how: "Grab paper and something to draw with. Everyone draws." },
   act: { label: "Act it", how: "Show it with your face and body before you explain it." },
   starter: { label: "Finish this", how: "Say the first ending that comes to mind." },
   checkin: { label: "Check-in", how: "Give a quick answer first. The why can come after." },
   ask: { label: "You ask", how: "Whoever holds the acorn makes up the questions." },
-  boss: { label: "You're the boss", how: "Grown-up: say what you see, copy what they do, and ask no questions." },
+  boss: { label: "You're the boss", how: "Grown-up: say what you see, copy what they do, and save your questions for after." },
 };
 export type Place = {
   id: string;

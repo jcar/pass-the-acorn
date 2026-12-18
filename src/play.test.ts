@@ -8,6 +8,7 @@ import {
   maxDepthFor,
   nextInLine,
   playReducer,
+  ownQuestionFor,
   questionsFor,
   restDue,
   startHand,
@@ -67,7 +68,10 @@ const legacy = {
     if (c.kind === "boss") return `${cap(kidName)} is the boss.`;
     if (step === 0 && t.asking === "kid" && p.asker === "kid") return `${cap(kidName)} asks. The grown-up answers.`;
     if (step > 0) return `Now ${name(t.answering)}.`;
-    return count > 1 ? `${cap(name(t.answering))} goes first.` : `${cap(name(t.answering))} answers this one.`;
+    if (count > 1) return `${cap(name(t.answering))} goes first.`;
+    // The one line reworded since: a "You ask" card answered by one person used to say they "answer this one".
+    if (c.kind === "ask" && c.swap === "none") return `${cap(name(t.answering))} asks the questions.`;
+    return `${cap(name(t.answering))} answers this one.`;
   },
 };
 
@@ -96,6 +100,25 @@ describe("one kid and one grown-up", () => {
       }
     }
     expect(checked).toBe(PLACES.reduce((n, p) => n + p.cards.length, 0) * 2);
+  });
+
+  it("ends the follow-ups with a whole sentence that names whoever answered", () => {
+    expect(ownQuestionFor(card(), "Mom")).toBe("Then ask your own question about what Mom said.");
+    expect(ownQuestionFor(card(), "the kid")).toBe("Then ask your own question about what the kid said.");
+  });
+
+  it("leaves that nudge off cards where the asker isn't asking as they go", () => {
+    expect(ownQuestionFor(card({ kind: "boss", swap: "none" }), "Maya")).toBeNull();
+    expect(ownQuestionFor(card({ kind: "ask", swap: "none" }), "Maya")).toBeNull();
+    // A "You ask" card that both people answer is still a question with an answer to follow up on.
+    expect(ownQuestionFor(card({ kind: "ask", swap: "What is a question you wish kids would ask you?" }), "Maya")).not.toBeNull();
+  });
+
+  it("says who asks, not who answers, on a card where the acorn holder makes up the questions", () => {
+    const c = card({ kind: "ask", swap: "none", prompt: "Ask me three questions I have to answer honestly." });
+    const [only, ...rest] = playThrough(c, place(), two, "k", () => 0.9);
+    expect(rest).toEqual([]);
+    expect(captionFor(c, place(), only, 0, 1, two, called, "k")).toBe("Maya asks the questions.");
   });
 
   it("offers the same questions as before", () => {

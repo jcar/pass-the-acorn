@@ -61,7 +61,7 @@ Cast sheets are approved and live in `art/refs/cast/`. Every render that shows a
 2. **Pick.** Three face-down cards fan out (illustrated backs in that place's style). The kid taps one.
 3. **Flip.** The card flips to show its vignette, the prompt, and its depth (one to three acorns).
 4. **Acorn.** The acorn shows who answers first. It's usually the kid; about one card in four, the grown-up goes first. Family lore cards flip this: the kid reads the question to the grown-up.
-5. **Follow-ups.** The asker's follow-ups show under the card straight away, ending with "Then ask your own about what they said." A kid asking gets picture starters too.
+5. **Follow-ups.** The asker's follow-ups show under the card straight away, ending with a nudge that names whoever answered: "Then ask your own question about what Maya said." A kid asking gets picture starters too.
 6. **Pass the acorn.** One tap hands the turn over. The other person answers the same card, or the card's turned-round `swap` question. Some cards have only one answer.
 7. **Next.** **Next card** deals three new cards in the same place. **Pass on this one** is there until the last answer, and **None of these** before a card is picked.
 8. **Lay it on the table.** Any card can open full-screen with nothing to press, the screen kept awake, and **Turn it around** to face the person across the table.
