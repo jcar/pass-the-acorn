@@ -461,6 +461,8 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* Never shrink: Safari sizes the slot without the dashed path, and a shrinking seat squeezed the picture to the width of a short name. */
+  flex: none;
   width: 92px;
   transition: opacity 0.3s;
   opacity: 0.55;
@@ -478,8 +480,10 @@ button {
   filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.4));
 }
 .seat-avatar {
+  flex: none;
   width: 60px;
   height: 60px;
+  max-width: none;
   margin-top: 4px;
   border-radius: 50%;
   transition: box-shadow 0.3s;
@@ -497,7 +501,8 @@ button {
   white-space: nowrap;
 }
 .seat-path {
-  flex: 0 0 64px;
+  flex: none;
+  width: 64px;
   align-self: center;
   margin-top: 30px;
   border-top: 2px dashed rgba(243, 234, 211, 0.3);
